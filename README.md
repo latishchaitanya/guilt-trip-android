@@ -14,15 +14,15 @@ In English, Telugu or Hinglish. A new roast every minute. Harsher the longer you
 ![No internet](https://img.shields.io/badge/internet%20permission-none-2ea44f)
 ![APK size](https://img.shields.io/badge/APK-~80%20KB-blue)
 
-</div>
+<br/>
 
 <a href="https://github.com/latishchaitanya/guilt-trip-android/raw/main/download/GuiltTrip.apk"><img src="https://img.shields.io/badge/Download%20APK-v0.3.1-ff5a4e?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/></a>
 
+<br/><br/>
+
+*"2h 15m. Goal ne divorce maang liya."*  ·  *"Amma ki call cheyyadaniki time ledu, kani phone ki 3h undha?"*  ·  *"Your thumbs filed a complaint."*
+
 </div>
-
-<div align="center">
-
-> *"2h 15m. Goal ne divorce maang liya."*  ·  *"Amma ki call cheyyadaniki time ledu, kani phone ki 3h undha?"*  ·  *"Your thumbs filed a complaint."*
 
 ---
 
@@ -47,19 +47,13 @@ In English, Telugu or Hinglish. A new roast every minute. Harsher the longer you
 
 ## 📸 Screenshots
 
-<div align="center">
-
-| First-run setup | Dashboard | Zero-goal mode | Apps that don't count |
-|:-:|:-:|:-:|:-:|
-| <img src="docs/screenshots/setup.png" width="200"/> | <img src="docs/screenshots/dashboard.png" width="200"/> | <img src="docs/screenshots/zero-goal.png" width="200"/> | <img src="docs/screenshots/allow-list.png" width="200"/> |
+<img src="docs/showcase.png" alt="Setup, dashboard, zero-goal mode and the allow-list screen" width="100%"/>
 
 <details>
 <summary><b>See the whole dashboard</b></summary>
 <br/>
-<img src="docs/screenshots/dashboard-full.png" width="320"/>
+<div align="center"><img src="docs/screenshots/dashboard-full.png" width="320"/></div>
 </details>
-
-</div>
 
 ---
 
@@ -109,7 +103,7 @@ In English, Telugu or Hinglish. A new roast every minute. Harsher the longer you
 Click a language to expand.
 
 <details>
-<summary><b>🇬🇧 English</b></summary>
+<summary><b>English</b></summary>
 
 | Level | Gentle | Savage | Pro Max |
 |:-:|---|---|---|
@@ -122,7 +116,7 @@ Click a language to expand.
 </details>
 
 <details>
-<summary><b>🎬 Telugu (English letters)</b></summary>
+<summary><b>Telugu</b> (in English letters)</summary>
 
 | Level | Gentle | Savage | Pro Max |
 |:-:|---|---|---|
@@ -135,7 +129,7 @@ Click a language to expand.
 </details>
 
 <details>
-<summary><b>🍛 Hinglish</b></summary>
+<summary><b>Hinglish</b></summary>
 
 | Level | Gentle | Savage | Pro Max |
 |:-:|---|---|---|
