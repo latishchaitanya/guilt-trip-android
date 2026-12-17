@@ -1,51 +1,462 @@
-# Guilt Trip (Android)
+<div align="center">
 
-Shows a small pill just under the status bar with today's screen time and a guilt
-message that gets harsher the further past your daily goal you are.
+<img src="docs/hero.svg" alt="Guilt Trip: a pill under the status bar that roasts your screen time" width="100%"/>
 
-## v0.3
-- Roasts live in `app/src/main/assets/roasts/{en,te,hi}.json` (English, Telugu in English
-  letters, Hinglish): 4 tones (gentle/honest/savage/promax) x 5 levels, plus app roasts,
-  late-night/morning, unlocks, real-world equivalents, streaks and report-card lines.
-  Placeholders: %t total, %o over goal, %g goal, %a top app, %d its time, %u unlocks,
-  %s streak days, %M movies, %E episodes, %K km, %P pages, %G grade.
-- `RoastPicker` (plain Java) picks a new line every rotation period (default 1 min),
-  weighted across pools, skipping the last 40 shown.
-- Unlocks = KEYGUARD_HIDDEN usage events. Streak = finished days under goal, cached in
-  the "history" prefs. Allow-listed apps are ignored when counting.
-- Nightly report card: inexact alarm at 22:00 (`ReportReceiver`).
-- Restarts after updates (MY_PACKAGE_REPLACED) and asks for battery-optimisation exemption,
-  with brand-specific autostart screens in `KeepAlive`.
+# Guilt Trip 📱🔥
 
-## How it works
-- `ScreenTime.java`: reads today's foreground time since midnight from `UsageStatsManager`
-  events (needs Usage Access). Home screen time isn't counted, and overlapping activities are counted once.
-- `Guilt.java`: message lines per tone (Gentle / Honest / Savage) and tier
-  (<50%, <100%, <150%, <200%, 200%+ of goal). Edit the `LINES` table to change the copy.
-- `OverlayService.java`: foreground service that draws the pill with
-  `TYPE_APPLICATION_OVERLAY` (needs "Display over other apps"), refreshes every 30 s,
-  pauses when the screen is off, and has a "Hide 15 min" notification action.
-  The pill is set to not take touches, with alpha 0.8, so Android 12+ lets taps pass through it.
-- `MainActivity.java`: setup screen (permissions, goal slider, tone, on/off). The UI is built in code.
-- `BootReceiver.java`: restarts the pill after a reboot if it was on.
+**A tiny pill under your status bar that roasts you for your screen time.**
+In English, Telugu or Hinglish. A new roast every minute. Harsher the longer you scroll.
 
-## Battery design (v0.2)
-- Runs only while the phone is unlocked: screen off or lock screen = timer stopped, pill removed.
-- Updates every 30 s, but `ScreenTime` reads only the events since the last update
-  (`UsageCounter` keeps running totals); a full recount runs once an hour as a safety net.
-- Home-screen apps and app names are looked up once a day and cached.
-- The pill and notification are redrawn only when their text changes.
-- The pill hides in landscape, and when the status bar is hidden (full-screen video/games),
-  detected by an invisible 1x1 overlay listening to window insets.
+![Android 8+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
+![Version](https://img.shields.io/badge/version-0.3-ff5a4e)
+![Roasts](https://img.shields.io/badge/roasts-726-8e44ad)
+![Languages](https://img.shields.io/badge/languages-English%20%C2%B7%20Telugu%20%C2%B7%20Hinglish-orange)
+![No internet](https://img.shields.io/badge/internet%20permission-none-2ea44f)
+![APK size](https://img.shields.io/badge/APK-~55%20KB-blue)
 
-## Build
-Open in Android Studio, or: `./gradlew assembleRelease` (set `sdk.dir` in local.properties).
-minSdk 26, targetSdk 34. No third-party dependencies.
+</div>
 
-The signing key is not in this repo. To build APKs that install over existing test builds,
-put `guilttrip.keystore` and a `keystore.properties` file (storePassword, keyAlias,
-keyPassword) in `app/`. Without them, release builds are signed with the debug key.
+> *"2h 15m. Goal ne divorce maang liya."*  ·  *"Amma ki call cheyyadaniki time ledu, kani phone ki 3h undha?"*  ·  *"Your thumbs filed a complaint."*
 
-## Before Play Store
-Google reviews apps that use Usage Access and overlay permissions. Expect to fill in
-a permissions declaration and to justify the `specialUse` foreground service.
+---
+
+## 📚 Contents
+
+- [What it does](#-what-it-does)
+- [Pick your poison: tones and levels](#-pick-your-poison-tones-and-levels)
+- [Roast samples](#-roast-samples)
+- [Install](#-install)
+- [Permissions, explained](#-permissions-explained)
+- [Privacy](#-privacy)
+- [Battery](#-battery)
+- [How it works](#%EF%B8%8F-how-it-works)
+- [Build from source](#%EF%B8%8F-build-from-source)
+- [Add or fix roasts](#%EF%B8%8F-add-or-fix-roasts)
+- [Roadmap](#%EF%B8%8F-roadmap)
+- [FAQ](#-faq)
+- [Version history](#-version-history)
+
+---
+
+## ✨ What it does
+
+| | Feature | Details |
+|---|---|---|
+| 💊 | **The pill** | Sits just under the status bar, over every app. Never blocks your taps. |
+| 🔁 | **Fresh roast every minute** | Or every 30 s / 2 min / 5 min. Lines are never repeated until the pool runs out. |
+| 🗣️ | **3 languages** | English, Telugu (in English letters) and Hinglish. 242 roasts each. |
+| 🌶️ | **4 tones** | Gentle → Honest → Savage → **Pro Max**. |
+| 🎨 | **5 levels** | Colour and harshness climb as you go past your daily goal. |
+| 🎯 | **App-specific roasts** | Instagram, YouTube, WhatsApp, Facebook, Snapchat, X, Netflix/Hotstar/Prime/JioCinema, and games. |
+| 🔓 | **Unlock counter** | *"87 unlocks. Your fridge gets opened less."* |
+| 🎬 | **Real-world equivalents** | *"5h. That's 2 full movies. With interval."* |
+| 🔥 | **Streaks** | Days in a row under your goal, and a special roast when you break one. |
+| 📝 | **Nightly report card** | A grade from A to F at 10 pm, with your worst app of the day. |
+| ✅ | **Allow-list** | Calls, Maps, music (Amazon Music, Spotify, JioSaavn…) and UPI apps don't count. |
+| 🙈 | **Knows when to hide** | Screen off, lock screen, landscape, full-screen videos and games. Or snooze it for 15 min. |
+| 🎚️ | **Only when over goal** | Optional: keep the pill hidden until you've earned it. |
+
+---
+
+## 🌶️ Pick your poison: tones and levels
+
+**Tones** (you choose)
+
+| Gentle 🌱 | Honest 🪞 | Savage 🔪 | Pro Max 🔥 |
+|---|---|---|---|
+| Kind nudges and stretch breaks | Facts, delivered dryly | Mean, but funny | Brutal. No swearing, no low blows, just painfully true |
+
+**Levels** (your screen time decides)
+
+| Level | When | Pill colour |
+|:-:|---|:-:|
+| 1 | Under half your goal | ![](https://img.shields.io/badge/-%20%20%20%20%20%20-1B5E20) green |
+| 2 | Half to full goal | ![](https://img.shields.io/badge/-%20%20%20%20%20%20-8D6E00) amber |
+| 3 | Up to 1.5× your goal | ![](https://img.shields.io/badge/-%20%20%20%20%20%20-D84315) orange |
+| 4 | 1.5× to 2× | ![](https://img.shields.io/badge/-%20%20%20%20%20%20-C62828) red |
+| 5 | More than double | ![](https://img.shields.io/badge/-%20%20%20%20%20%20-6A1B9A) purple |
+
+---
+
+## 🗣️ Roast samples
+
+Click a language to expand.
+
+<details>
+<summary><b>🇬🇧 English</b></summary>
+
+| Level | Gentle | Savage | Pro Max |
+|:-:|---|---|---|
+| 1 | *Only 25m. Your eyes say thank you.* | *25m. Don't get cocky.* | *Only 25m? Is your phone dead or are you sick?* |
+| 2 | *1h 30m on screen. A glass of water sounds nice.* | *1h 30m. Instagram doesn't love you back.* | *1h 30m. The algorithm knows you better than your mother.* |
+| 3 | *20m over. A short walk might feel good.* | *2h 20m. Discipline left the chat.* | *2h 20m. Your goal called. It wants a divorce.* |
+| 4 | *3h 10m. How about some fresh air?* | *3h 10m. Your thumbs filed a complaint.* | *3h 10m. A sloth gets more done than you.* |
+| 5 | *4h 40m today. The world outside misses you.* | *4h 40m. Your screen should charge you rent.* | *4h 40m. Archaeologists will find you still scrolling.* |
+
+</details>
+
+<details>
+<summary><b>🎬 Telugu (English letters)</b></summary>
+
+| Level | Gentle | Savage | Pro Max |
+|:-:|---|---|---|
+| 1 | *Ivvala 25m matrame. Super!* | *25m. Ekkuva happy avvaku ra.* | *Only 25m? Phone dead aa, leka neeku fever aa?* |
+| 2 | *1h 30m screen meeda. Oka glass water tagu.* | *1h 30m. Instagram ninnu thirigi love cheyyadu ra.* | *1h 30m. Amma kanna algorithm ki ninnu baga telusu.* |
+| 3 | *20m ekkuva ayindi. Konchem nadavu, bagunttundi.* | *2h 20m. Pakkana. Pettu. Ra.* | *2h 20m. Nee goal divorce adugutondi ra.* |
+| 4 | *3h 10m. Bayataki velli fresh air teesko.* | *3h 10m. Nee thumbs complaint ichayi.* | *Ee screen time ni marks ga techukunte, eepatiki doctor ayyevadivi.* |
+| 5 | *4h 40m ayindi. Bayata prapancham ninnu miss avtondi.* | *4h 40m. Ekkado oka book edustondi.* | *2h 40m ekkuva. Nee life buffering lo undi. Please wait.* |
+
+</details>
+
+<details>
+<summary><b>🍛 Hinglish</b></summary>
+
+| Level | Gentle | Savage | Pro Max |
+|:-:|---|---|---|
+| 1 | *Aaj sirf 25m. Badhiya!* | *25m. Zyada khush mat ho.* | *Sirf 25m? Phone dead hai ya bukhaar hai?* |
+| 2 | *1h 30m screen pe. Ek glass paani pi lo.* | *1h 30m. Instagram tumse pyaar nahi karta.* | *1h 30m. Algorithm tumhe mummy se better jaanta hai.* |
+| 3 | *20m zyada. Thoda tehel lo, accha lagega.* | *2h 20m. Rakh. Do. Phone.* | *2h 20m. Goal ne divorce maang liya.* |
+| 4 | *3h 10m. Bahar jaake fresh hawa lo.* | *3h 10m. Thumbs ne complaint file ki hai.* | *Itna time padhai mein lagaya hota toh IAS ban jaate.* |
+| 5 | *4h 40m ho gaye. Bahar ki duniya tumhe miss kar rahi hai.* | *4h 40m. Kahin ek kitaab ro rahi hai.* | *4h 40m. Aaj dhoop se zyada ads dekhe.* |
+
+</details>
+
+<details>
+<summary><b>🎯 Bonus roasts</b> (apps, late night, unlocks, streaks, report card)</summary>
+
+| Trigger | Example |
+|---|---|
+| Top app is Instagram (20+ min) | *1h 10m of Reels. Your attention span just packed its bags.* |
+| Top app is YouTube | *50m on YouTube. Autoplay is not a life plan.* |
+| Top app is WhatsApp | *40m on WhatsApp. Forwarding good-morning messages isn't a job.* |
+| A game | *2h of gaming. Your rank went up. Your life didn't.* |
+| 11 pm – 5 am | *Sleep is free. You're still scrolling.* |
+| 5 – 9 am | *Phone before breakfast? Bold.* |
+| 30+ unlocks | *64 unlocks. Separation anxiety, but for a phone.* |
+| 1 h+ total | *3h. You could've read 90 pages. You read captions.* |
+| Streak going | *4 days clean. One bad scroll and it's gone.* |
+| Streak broken | *You threw away a 5-day streak for this?* |
+| 10 pm report, grade F | *F. Phone wins. You lose.* |
+
+</details>
+
+---
+
+## 📲 Install
+
+> Guilt Trip isn't on the Play Store yet, so it's installed from an APK file.
+
+1. **Get the APK** (`GuiltTrip-v0.3.apk`) onto your phone, for example by sending it to yourself on WhatsApp or email.
+2. **Open it** and allow installing from that source when Android asks.
+3. **Open Guilt Trip** and tap through the setup steps (see [permissions](#-permissions-explained)).
+4. Pick your **language**, **tone** and **daily goal**.
+5. Tap **Start the guilt**. 🔥
+
+<details>
+<summary><b>"Usage access" is greyed out?</b></summary>
+
+Newer Android versions block some settings for apps installed outside the Play Store.
+Go to **Settings › Apps › Guilt Trip › ⋮ (top right) › Allow restricted settings**, then try again.
+</details>
+
+<details>
+<summary><b>Updating from an older version</b></summary>
+
+Just install the new APK over the old one. Settings and permissions are kept, and from v0.3 the pill restarts by itself after an update.
+</details>
+
+---
+
+## 🔐 Permissions, explained
+
+| Permission | Why it's needed |
+|---|---|
+| **Usage access** | To read *how long* apps were open today. It can't see what's inside them. |
+| **Display over other apps** | To draw the pill on top of whatever you're using. |
+| **Notifications** | Android requires a small notification for anything that keeps running. It also carries the *Hide 15 min* button and the nightly report card. |
+| **Run in the background** | Stops the battery saver from quietly killing the pill. |
+| **Brand autostart** *(Xiaomi, Samsung, Oppo, Realme, OnePlus, Vivo)* | These phones have an extra battery killer. The app opens the right screen for you. |
+| **Start at boot** | Brings the pill back after a restart, if it was on. |
+
+---
+
+## 🔒 Privacy
+
+- **No internet permission.** The app physically cannot send anything anywhere.
+- No accounts, no analytics, no ads, no trackers.
+- Everything (your screen time, streaks, settings) stays on your phone.
+
+---
+
+## 🔋 Battery
+
+Guilt Trip was built to be the lightest app on your phone:
+
+- 😴 **Screen off or locked = zero work.** The timer only runs while the phone is unlocked.
+- ➕ **Counts only what's new.** Each 30-second update reads the last 30 seconds, not the whole day.
+- 🧠 **Remembers instead of re-checking.** App names, your home screen and past days are cached.
+- 🖌️ **Redraws only when the text changes.**
+- 📦 **~55 KB APK**, no libraries.
+
+---
+
+## ⚙️ How it works
+
+```mermaid
+flowchart LR
+    U([📱 Phone unlocked]) --> T[⏱️ Every 30 s:<br/>read new usage events]
+    T --> C[📊 Today's total,<br/>top app, unlocks]
+    C --> L{How far past<br/>your goal?}
+    L -->|level 1–5| P[🎲 Pick a roast<br/>language · tone · level ·<br/>app · time of day · streak]
+    P --> D{Text changed?}
+    D -->|yes| R[💊 Redraw the pill]
+    D -->|no| S[Do nothing]
+    O([🔒 Screen off / locked]) --> Z[😴 Everything stops]
+    F([🎬 Full screen / landscape]) --> H[🙈 Pill hides]
+    N([🌙 10 pm]) --> G[📝 Report card A–F]
+```
+
+<details>
+<summary><b>How a roast is chosen</b></summary>
+
+Every rotation period (default 1 minute) the app builds a set of pools and picks one by weight:
+
+| Pool | When it's eligible | Weight |
+|---|---|:-:|
+| Level lines | Always | 6 |
+| Late night | 11 pm – 5 am | 4 |
+| Morning | 5 am – 9 am | 3 |
+| App roast | Top app has 20+ min and you're past level 1 | 3 |
+| Streak broken | You had a 2+ day streak and are over goal today | 3 |
+| Unlocks | 30+ unlocks today | 2 |
+| Real-world equivalents | 1 h+ today | 2 |
+| Streak going | 2+ day streak and still under goal | 2 |
+
+Then it picks a random line from that pool, skipping the last 40 shown.
+Gentle/Honest use the *mild* version of the bonus pools; Savage/Pro Max use the *harsh* one.
+</details>
+
+<details>
+<summary><b>How the report card is graded</b></summary>
+
+| Grade | Screen time vs goal |
+|:-:|---|
+| **A** | ≤ 75% |
+| **B** | ≤ 100% |
+| **C** | ≤ 125% |
+| **D** | ≤ 150% |
+| **F** | more than 150% |
+</details>
+
+<details>
+<summary><b>Project structure</b></summary>
+
+```
+app/src/main/
+├── assets/roasts/
+│   ├── en.json            English roasts
+│   ├── te.json            Telugu (English letters)
+│   └── hi.json            Hinglish
+├── java/com/guilttrip/app/
+│   ├── MainActivity.java      Main screen: stats, setup, settings
+│   ├── AllowListActivity.java Apps that don't count
+│   ├── OverlayService.java    The pill: draws, hides, updates every 30 s
+│   ├── ScreenTime.java        Reads usage, caches, streak history
+│   ├── UsageCounter.java      Pure counting logic (testable)
+│   ├── RoastPicker.java       Pure roast-picking logic (testable)
+│   ├── RoastBook.java         One language's roasts in memory
+│   ├── Guilt.java             Loads roast files, gathers today's facts
+│   ├── ReportReceiver.java    10 pm report card
+│   ├── BootReceiver.java      Restart after reboot / update
+│   ├── KeepAlive.java         Battery-saver exemptions per brand
+│   └── Prefs.java             Settings
+└── AndroidManifest.xml
+```
+</details>
+
+---
+
+## 🛠️ Build from source
+
+Requirements: JDK 17+ and the Android SDK (platform 34). No other dependencies.
+
+```bash
+git clone https://github.com/latishchaitanya/guilt-trip-android.git
+cd guilt-trip-android
+echo "sdk.dir=/path/to/Android/sdk" > local.properties
+./gradlew assembleRelease
+# APK: app/build/outputs/apk/release/app-release.apk
+```
+
+Or open the folder in **Android Studio** and press ▶️.
+
+<details>
+<summary><b>Signing</b></summary>
+
+The signing key is **not** in this repo. To build APKs that install over existing test builds, put these two files in `app/`:
+
+- `guilttrip.keystore`
+- `keystore.properties`:
+  ```properties
+  storePassword=...
+  keyAlias=...
+  keyPassword=...
+  ```
+
+Without them, release builds are signed with the debug key (fine for trying it out, but they won't install over a build signed with the real key).
+</details>
+
+---
+
+## ✍️ Add or fix roasts
+
+All roasts live in plain JSON, so **no coding is needed**. Edit `app/src/main/assets/roasts/<lang>.json`:
+
+```jsonc
+{
+  "tiers": {
+    "promax": [
+      ["level 1 lines…"],
+      ["level 2 lines…"],
+      ["%o over. Your excuses are buffering.", "…"],   // level 3
+      ["…"], ["…"]
+    ]
+  },
+  "apps":   { "instagram": { "mild": ["…"], "harsh": ["%d on Instagram. …"] } },
+  "night":  { "mild": ["…"], "harsh": ["…"] }
+}
+```
+
+<details>
+<summary><b>Placeholders you can use</b></summary>
+
+| Placeholder | Becomes | Example |
+|:-:|---|---|
+| `%t` | Today's screen time | `3h 10m` |
+| `%o` | Time over goal *(levels 3–5 only)* | `1h 10m` |
+| `%g` | Daily goal | `2h` |
+| `%a` | Most-used app | `Instagram` |
+| `%d` | Time in that app *(app roasts)* | `1h 5m` |
+| `%u` | Unlocks today | `64` |
+| `%s` | Streak days | `4` |
+| `%M` / `%E` | Movies (2.5 h) / episodes (45 min) worth | `2` / `4` |
+| `%K` / `%P` | Km you could've walked / pages you could've read | `15` / `95` |
+| `%G` | Report card grade | `F` |
+
+Lines whose placeholders don't make sense right now (e.g. `%a` before any app has 5 minutes) are skipped automatically.
+</details>
+
+**House rules for roasts:** brutal is fine, but no swear words, no jokes about looks, and nothing about anyone's family honour. Keep them short enough to fit the pill (about 45 characters).
+
+---
+
+## 🗺️ Roadmap
+
+**v0.1 – v0.3** ✅
+- [x] The pill, with today's screen time
+- [x] Battery-optimised counting, hides in full screen and on the lock screen
+- [x] 726 roasts in English, Telugu and Hinglish, 4 tones, changing every minute
+- [x] App roasts, late-night and morning roasts, unlock counter, real-world equivalents
+- [x] Streaks and the nightly report card
+- [x] Allow-list and "only when over goal"
+- [x] Auto-restart after updates, keep-alive on Xiaomi, Samsung, Oppo, Vivo and more
+
+**v0.4** 🚧
+- [ ] 📸 Shareable roast card for WhatsApp status and Instagram stories
+- [ ] ⏳ Phone-down challenge: the pill becomes a countdown
+- [ ] 🌀 Doomscroll detector: *"25 minutes of nonstop Reels. Blink."*
+- [ ] 💓 Escalating pill: pulses when way over, vibrates when you cross your goal
+- [ ] ✋ "Are you sure?" screen before opening Instagram or YouTube once you're over
+- [ ] ⏱️ Per-app limits
+
+**Later** 💭
+- [ ] Accountability buddy and friends leaderboard
+- [ ] Play Store release
+
+---
+
+## ❓ FAQ
+
+<details>
+<summary><b>Does listening to music count?</b></summary>
+
+No. Only time with an app **on screen** counts. Music with the screen off, or playing behind another app, doesn't count. Music apps are also on the allow-list by default.
+</details>
+
+<details>
+<summary><b>Will it drain my battery?</b></summary>
+
+It shouldn't. It does nothing while the screen is off or locked, and each update while you're using the phone takes a few milliseconds. See [Battery](#-battery).
+</details>
+
+<details>
+<summary><b>The pill disappeared after a few hours</b></summary>
+
+Your phone's battery saver probably killed it. Open Guilt Trip and complete setup steps 4 and 5 (run in the background, plus your brand's autostart setting).
+</details>
+
+<details>
+<summary><b>Does it show over YouTube or games in full screen?</b></summary>
+
+No. It hides in landscape and whenever an app goes full screen, then comes back when you exit.
+</details>
+
+<details>
+<summary><b>Why doesn't my number match Digital Wellbeing exactly?</b></summary>
+
+Guilt Trip doesn't count your home screen or allow-listed apps, and counts overlapping screens once. Small differences are normal.
+</details>
+
+<details>
+<summary><b>Can the pill block my taps?</b></summary>
+
+No. Taps go straight through it.
+</details>
+
+<details>
+<summary><b>Is there an iPhone version?</b></summary>
+
+Not yet. iOS doesn't let apps draw over other apps, so an iPhone version would have to work differently (for example, through the Dynamic Island).
+</details>
+
+<details>
+<summary><b>Telugu in Telugu script?</b></summary>
+
+Not yet. Roasts are written in English letters the way most people text. Telugu script could be added as another language file.
+</details>
+
+---
+
+## 📜 Version history
+
+<details>
+<summary><b>v0.3</b> · roasts, languages, streaks, report card</summary>
+
+- English, Telugu (English letters) and Hinglish, 242 roasts each
+- Pro Max tone; roast changes every 30 s / 1 / 2 / 5 min
+- App-specific, late-night, morning, unlock, equivalent and streak roasts
+- Unlock counter, streaks, nightly report card (A–F)
+- Allow-list, "only when over goal"
+- Auto-restart after updates, battery-saver exemptions per brand
+</details>
+
+<details>
+<summary><b>v0.2</b> · battery optimisation</summary>
+
+- Only works while unlocked; reads only new events; caches lookups
+- Redraws only on change; hides in landscape and full screen
+</details>
+
+<details>
+<summary><b>v0.1</b> · first version</summary>
+
+- The pill, today's screen time, 3 tones, daily goal, snooze
+</details>
+
+---
+
+<div align="center">
+
+Made with guilt in India 🇮🇳 · *Now put your phone down.*
+
+</div>
