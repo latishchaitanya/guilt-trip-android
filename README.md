@@ -47,19 +47,13 @@ In English, Telugu or Hinglish. A new roast every minute. Harsher the longer you
 
 ## 📸 Screenshots
 
-<div align="center">
-
-| First-run setup | Dashboard | Zero-goal mode | Apps that don't count |
-|:-:|:-:|:-:|:-:|
-| <img src="docs/screenshots/setup.png" width="200"/> | <img src="docs/screenshots/dashboard.png" width="200"/> | <img src="docs/screenshots/zero-goal.png" width="200"/> | <img src="docs/screenshots/allow-list.png" width="200"/> |
+<img src="docs/showcase.png" alt="Setup, dashboard, zero-goal mode and the allow-list screen" width="100%"/>
 
 <details>
 <summary><b>See the whole dashboard</b></summary>
 <br/>
-<img src="docs/screenshots/dashboard-full.png" width="320"/>
+<div align="center"><img src="docs/screenshots/dashboard-full.png" width="320"/></div>
 </details>
-
-</div>
 
 ---
 
