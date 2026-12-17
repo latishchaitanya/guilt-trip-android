@@ -16,7 +16,7 @@ In English, Telugu or Hinglish. A new roast every minute. Harsher the longer you
 
 </div>
 
-<a href="https://github.com/latishchaitanya/guilt-trip-android/releases/latest/download/GuiltTrip.apk"><img src="https://img.shields.io/badge/Download%20APK-v0.3.1-ff5a4e?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/></a>
+<a href="https://github.com/latishchaitanya/guilt-trip-android/raw/main/download/GuiltTrip.apk"><img src="https://img.shields.io/badge/Download%20APK-v0.3.1-ff5a4e?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/></a>
 
 </div>
 
@@ -174,7 +174,7 @@ Click a language to expand.
 
 > Guilt Trip isn't on the Play Store yet, so it's installed from an APK file.
 
-1. **[Download the APK](https://github.com/latishchaitanya/guilt-trip-android/releases/latest/download/GuiltTrip.apk)** on your phone (or grab it from the [Releases page](https://github.com/latishchaitanya/guilt-trip-android/releases)).
+1. **[Download the APK](https://github.com/latishchaitanya/guilt-trip-android/raw/main/download/GuiltTrip.apk)** on your phone (it's also in the [`download/`](download/) folder of this repo).
 2. **Open it** and allow installing from that source when Android asks.
 3. **Open Guilt Trip** and tap through the setup steps (see [permissions](#-permissions-explained)).
 4. Pick your **language**, **tone** and **daily goal** (anything from zero to 6 hours).
