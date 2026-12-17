@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Signing key is kept out of git. Put guilttrip.keystore and keystore.properties in app/
+// (storePassword, keyAlias, keyPassword). Without them, release builds use the debug key.
+def keystoreProps = new Properties()
+def keystorePropsFile = file("keystore.properties")
+if (keystorePropsFile.exists()) keystorePropsFile.withInputStream { keystoreProps.load(it) }
+def hasReleaseKey = keystorePropsFile.exists() && file("guilttrip.keystore").exists()
+
+android {
+    namespace 'com.guilttrip.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.guilttrip.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 3
+        versionName "0.3"
+    }
+
+    signingConfigs {
+        release {
+            if (hasReleaseKey) {
+                storeFile file("guilttrip.keystore")
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

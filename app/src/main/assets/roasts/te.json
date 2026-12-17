@@ -1,0 +1,101 @@
+{
+  "language": "Telugu (English letters)",
+  "tiers": {
+    "gentle": [
+      ["Ivvala %t matrame. Super!", "Inthavaraku %t. Bagundi, ilage continue cheyyi.", "%t only. Nee kallu thanks cheptunnayi.", "Light day: %t. Keep it up!", "%t matrame. Life ni enjoy chestunnav, nice.", "%t. Balance perfect ga undi.", "%t. Phone ki kuda manchi rest dorikindi.", "Ivvala %t. Ilaage undali."],
+      ["%t ayindi. Konchem stretch cheyyi.", "%t screen meeda. Oka glass water tagu.", "%t ayindi. Goal lo sagam ayipoyindi.", "%t. Chinna break teesko, bagunttundi.", "%t. 20 seconds dooranga edaina choodu, kallaki rest.", "%t ayindi, ekkuva %a lone.", "%t. Bhujalu konchem stretch adugutunnayi.", "%t. Oka friend ni direct ga kalisi matladochu kada?"],
+      ["%g goal daatesav. Chinna break teesukundama?", "%t ayindi. Kallaki rest kavali.", "%o ekkuva ayindi. Konchem nadavu, bagunttundi.", "%t. Phone konchem sepu pakkana pettu.", "Goal eppudo ayipoyindi. Thumbs ki rest ivvu.", "%t. Konchem fresh air teesko.", "Goal kanna %o ekkuva. Tension ledu, just gurthu chestunna.", "%t. Goal cheptondi, ippudu oka pause."],
+      ["%t ayindi, ekkuva %a lone. Konchem break teesko?", "Goal kanna %o ekkuva. Kallani jagrattaga chusuko.", "%t. Bayataki velli fresh air teesko.", "%t. Nee body ki stretch kavali.", "%o ekkuva. Friend ki call cheyyochu kada?", "%t. Oka nijamaina break teesukundam.", "%t. Phone lekunda oka chai?", "%o ekkuva. Nee kallu chala kashtapaddayi."],
+      ["%t ayindi. Bayata prapancham ninnu miss avtondi.", "%t screen meeda. Ika rest teesko, friend.", "%o ekkuva. Ishtamaina vallaki call cheyyi.", "%t. Nee kallu nijamga alisipoyayi.", "Goal ki double ayindi. Repu kotha start.", "%t. Ivvalatiki phone ki bye cheppu.", "%t. Neeku oka break kavali, nijamga.", "%o ekkuva. Navvu teppinche edaina pani cheyyi."]
+    ],
+    "honest": [
+      ["%t matrame? Suspicious ga productive.", "%t. Ilaage unchu.", "Only %t. Asalu nuvvu evaru?", "Inthavaraku %t. Paadu cheyyaku.", "%t. Ippatiki okay.", "%t. Enjoy cheyyi, eppativaraku untado chuddam.", "%t. Nuvvu cheyyagalav ani proof.", "%t. Numbers takkuva. Alaage unchu."],
+      ["%t ayindi. %a gelustondi.", "%t, inka counting.", "%t. Idi ekkadiki veltundo neeku telusu.", "%t. Nee limit lo sagam ayipoyindi.", "%t. Idi time ki best use aa?", "Appude %t. Roju inka aipoledu.", "%t. Just adugutunna: nijamga enjoy chestunnava?", "%t. Nee goal lo sagam, gone."],
+      ["Goal kanna %o ekkuva. Aa goal pettindi nuvve.", "%t. Malli %a aa?", "Goal: %g. Nuvvu: %t.", "%t. Goal nee idea eh kada.", "%o ekkuva. Entha fast ayipoyindo chudu.", "%t ayindi. Inka scroll chestunnava?", "%g eppudo daatesav. Just cheptunna.", "%t. Goal miss. Scrolling continue."],
+      ["%t ayindi. Oka full movie. Leda rendu.", "%o ekkuva. Nee thumbs ki union kavali.", "%t, ekkuva %a lone. Worth aa?", "%t. Oka office day antha scroll lone.", "%o ekkuva. Honest ga cheppali ante, bagaledu.", "%t. Neeku hobbies undevi, gurtunnaya?", "%t. Ee time malli kavali anipistundi. Raadu.", "%o ekkuva. Idi alavaatu avtondi."],
+      ["%t. Oka kotha language nerchukune vaadivi.", "%t. Battery kuda give up chesindi.", "%o ekkuva. Idi help kosam arupu.", "Goal ki double. Impressive, kani worst way lo.", "%t. Suryudu kanna screen ninnu ekkuva chusindi.", "%t. Edo okati marali ika.", "%t. Idi screen time kaadu, full shift.", "%o ekkuva. Repu kotha plan kavali."]
+    ],
+    "savage": [
+      ["%t. Ekkuva happy avvaku ra.", "Only %t. Nenu chustunna.", "%t. Suspicious. Emi daachestunnav?", "%t. Roju inka modalaindi, nee downfall kuda.", "%t. Enjoy cheyyi, ekkuva sepu undadu.", "%t. Oka gantalo crack avtav, naaku telusu.", "%t. Cute. Chuddam entha sepu untavo.", "%t. Nee thumb ippude stretch chestondi."],
+      ["%t. %a ninnu thirigi love cheyyadu ra.", "%t. Nee mokkalaki neellu kavali.", "%t. Scroll pilustondi. Pattinchukoku.", "%t. Siggu padadaniki sagam daari vachesav.", "%t. Nee thumb disaster ki warm up avtondi.", "%t. Inko reel, tarvata regret.", "%t. Embarrassing avvakamunde pakkana pettu.", "%t. Nee to-do list mulana koorchuni edustondi."],
+      ["%o ekkuva. Nee goal just suggestion anukunta.", "%t. Amma chuste disappoint avtundi.", "%t. Pakkana. Pettu. Ra.", "%o ekkuva. Asalu goal pettadam enduku?", "%t. Discipline group nundi left ayyindi.", "Goal: %g. Reality: %t. Ayyo.", "%t. Nee phone kuda neetho tired ayipoyindi.", "%o ekkuva. Nee self-control silent mode lo undi."],
+      ["%t. Ekkuva %a lone. Bayataki velli gaddi touch chey.", "%t. Nee thumbs complaint ichayi.", "%o ekkuva. Impressive. Manchi vishayam lo kaadu.", "%t. Algorithm kuda neetho bore ayipoyindi.", "%t. Future nuvvu ippudu cringe avtunnav.", "%t. Idi habit kaadu, lifestyle.", "%t. Nee meda daya adugutondi.", "%o ekkuva. Ippudu phone ninnu own chestondi."],
+      ["%t. Jeetham leni part-time job idi.", "%t. Ekkado oka book edustondi.", "%t, ekkuva %a lone. Asalu control ledu.", "%t. Nee screen neeku rent vesthe better.", "Goal ki double. Ippudu phone ninnu vaadukuntondi.", "%t. Nee kallu transfer ki apply chesayi.", "%t. Sofa kuda ninnu vadilesindi.", "%o ekkuva. Idi hostage situation."]
+    ],
+    "promax": [
+      ["%t. Nee manchi rojulu kuda suspicious ga untayi.", "Only %t? Phone dead aa, leka neeku fever aa?", "%t. Celebrate cheyyaku, nee history naaku telusu.", "%t. Oka manchi morning nee paapalni cheripeyyadu.", "%t. Thumb ippude warm up avtondi, naaku telusu.", "%t. Ippatiki clean. Parole meeda first day laaga.", "%t. Score takkuva. Ainaa nuvvu suspect eh.", "%t. Screenshot teesi pettukuntunna, taruvatha chuddam."],
+      ["%t. Nee family kanna phone ninnu ekkuva chusindi.", "%t. Amma kanna algorithm ki ninnu baga telusu.", "%t. Inka konchem aithe nuvve oka warning story.", "%t. Scroll chesthe dabbulu vasthe, nuvvu ippatiki crorepati.", "%t. Nee attention span building vadilesi vellipoyindi.", "%t. Nee kanna nee thumb ekkuva exercise chesindi.", "%t. Nee free labour ki %a thanks cheptondi.", "%t. Nuvvu break antav, phone date antundi."],
+      ["%o ekkuva. Nee rule nuvve break chesav. Malli.", "%t. Nee goal divorce adugutondi ra.", "Goal %g, reality %t. Worst speedrun.", "%t. Nee willpower airplane mode lo undi.", "%o ekkuva. Charger kuda alisipoyindi.", "%t. Ee phone eh nee nijamaina full-time job.", "Amma ki call cheyyadaniki time ledu, kani phone ki %t undha?", "%t. Nee screen-time graph eppudu crash avvani stock laaga undi."],
+      ["%t. Nee thumb ki employee of the month ivvali.", "%t, ekkuva %a lone. Vaalla shareholders ninnu premistunnaru.", "%o ekkuva. Nuvvu phone vaadatledu, phone ninnu vaadukuntondi.", "%t. Nattha kuda nee kanna fast ga pani chestundi.", "%t. Nee brain lo ippudu reels matrame unnayi.", "%t. Scrolling oka sport aithe, neeku gold medal.", "Ee screen time ni marks ga techukunte, eepatiki doctor ayyevadivi.", "%o ekkuva. Nee excuses buffering lo unnayi."],
+      ["%t. Idi full-time job. Jeetham ledu. Paapam.", "%t. Archaeologists ninnu scroll chestu kanukkuntaru.", "%t. Tech billionaires nee attention tho yachts konnaru.", "%t. Nuvve nee phone ki salary ivvali.", "Goal ki double. Legendary. Siggu padalsina vishayam, kani legendary.", "%t. Nee phone kuda neenundi break adugutondi.", "%t. Ivvala sunlight kanna ads ekkuva chusav.", "%o ekkuva. Nee life buffering lo undi. Please wait."]
+    ]
+  },
+  "apps": {
+    "instagram": {
+      "mild": ["%d Instagram lo. Ivvalatiki reels chaalu.", "%d Instagram. Feed repu kuda untundi."],
+      "harsh": ["%d Instagram lo. Aa janalu ninnu assalu gurtu pettukoru.", "%d Reels. Nee attention span bags sardukundi.", "%d Instagram lo. Prapancham lo unna anni dog videos chusesav.", "Instagram lo %d. Nee life kanna reels ekkuva scroll chesav."]
+    },
+    "youtube": {
+      "mild": ["%d YouTube lo. Migathavi taruvatha chudu.", "%d YouTube. Autoplay compulsory kaadu."],
+      "harsh": ["%d YouTube lo. Autoplay life plan kaadu ra.", "%d YouTube. Oka video kosam vachav, kada?", "%d Shorts. Nee brain ippudu 60 seconds matrame."]
+    },
+    "whatsapp": {
+      "mild": ["%d WhatsApp lo. Direct ga call cheyyochu kada?", "%d WhatsApp. Chala catch up undi anukunta."],
+      "harsh": ["%d WhatsApp lo. Good morning forwards job kaadu ra.", "%d WhatsApp. Group chat nuvvu lekunda kuda bratukutundi.", "%d WhatsApp lo. Typing… gantala tarabadi?"]
+    },
+    "facebook": {
+      "mild": ["%d Facebook lo. Malli 2012 aa?", "%d Facebook. Babai posts wait chestayi."],
+      "harsh": ["%d Facebook lo. Malli strangers tho godavalu aa?", "%d Facebook. Nee parents kuda aa app vadilesaru."]
+    },
+    "snapchat": {
+      "mild": ["%d Snapchat lo. Streaks emi kaavu, tension padaku."],
+      "harsh": ["%d Snapchat. Nee streak nee attention span kanna podavu.", "%d Snapchat. Filters ee screen time ni fix cheyyalevu."]
+    },
+    "x": {
+      "mild": ["%d X lo. News taruvatha kuda bad gaane untundi."],
+      "harsh": ["%d X lo. Bots tho godava aa?", "%d X lo. Aa argument evaru gelavaledu."]
+    },
+    "binge": {
+      "mild": ["%d streaming. Inko episode eh kada?", "%d shows. Kallu blink cheyyadam marchipoku."],
+      "harsh": ["%d binge. Characters life nee kanna better ga undi.", "%d streaming. 'Are you still watching?' Avunu. Dhuradrushtavasaattu.", "%d episodes. Sofa lo nee shape padipoyindi."]
+    },
+    "game": {
+      "mild": ["%d gaming. Last match aa?"],
+      "harsh": ["%d gaming. Rank perigindi, life perugaledu.", "%d gaming. NPCs kuda nee kanna ekkuva bayataki veltaru.", "%d %a lo. 'Inko match' ani andaru antaru."]
+    }
+  },
+  "night": {
+    "mild": ["Late ayindi. Ivvala %t. Paduko.", "Bedtime daatipoyindi. Kallaki rest kavali.", "Late night scrolling. Repu alasipotav."],
+    "harsh": ["Midnight daatindi. Screen lo manchidi emi ledu ra.", "Nidra free. Nuvvu inka scroll chestunnav.", "Night owl kaadu. Phone zombie.", "Konni gantallo alarm. All the best.", "Memes kuda padukunnayi. Velli paduko."]
+  },
+  "morning": {
+    "mild": ["Good morning. Feed kanna mundu tiffin?", "Morning! Roju screen tho kaakunda start cheyyi."],
+    "harsh": ["Tiffin kanna mundu phone aa? Dhairyam ekkuva.", "Kallu sariga terichaledu, appude scroll.", "Inka brush cheyyaledu kada?", "Roju ippude start ayindi, appude odipotunnav."]
+  },
+  "unlocks": {
+    "mild": ["Ivvala %u saarlu unlock chesav. Phone ki demand ekkuva.", "%u saarlu phone teesav. Konchem taggiddama?"],
+    "harsh": ["%u saarlu unlock chesav. Fridge kuda inni saarlu open avvadu.", "%u unlocks. Asalu emi vetukutunnav?", "%u saarlu. Phone ekkadiki vellipodu, relax.", "%u unlocks. Phone meeda inta prema aa?"]
+  },
+  "equiv": {
+    "mild": ["%t. Book lo %P pages chadivevadivi.", "%t ante %K km walk. Just cheptunna."],
+    "harsh": ["%t. Interval tho kalipi %M full movies.", "%t. %P pages chadavochu. Nuvvu captions chadivav.", "%t. %E episodes ki saripoye time.", "%t. %K km nadavochu. Nuvvu charger varaku nadichav."]
+  },
+  "streak": {
+    "mild": ["%s rojulu goal lopala. Proud of you!", "%s-day streak. Continue cheyyi."],
+    "harsh": ["%s-day streak. Paadu chesav ante chustanu.", "%s rojulu clean. Oka bad scroll chalu, antha pothundi."]
+  },
+  "streak_broken": {
+    "mild": ["%s-day streak undedi. Repu kotha start."],
+    "harsh": ["%s-day streak ni deeni kosam vadilesava?", "%s-day streak, gone. Worth anukunta.", "%s rojula discipline. Nee thumb paadu chesindi."]
+  },
+  "report": {
+    "A": ["Grade A. Ivvala phone ki nuvvu sariga teliyave ledu.", "A. Rare. Frame kattinchuko."],
+    "B": ["B. Bad kaadu. Great kaadu. Okay.", "B. Goal daggaraga. Repu inka better."],
+    "C": ["C. Goal daatesav. Average manishi behaviour.", "C. Mid. Nijamga mid."],
+    "D": ["D. Nee thumb ivvala overtime chesindi.", "D. Algorithm ninnu chusi proud. Inkevvaru kaadu."],
+    "F": ["F. Phone gelichindi. Nuvvu odipoyav.", "F. Ivvala oka screen-time documentary."]
+  },
+  "report_title": "Ivvati report card: %G",
+  "report_summary": "%t screen time · %u unlocks · ekkuva waste: %a (%d)",
+  "report_summary_noapp": "%t screen time · %u unlocks"
+}
