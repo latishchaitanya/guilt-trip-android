@@ -106,18 +106,30 @@ public class PhoneScreenshotTest {
         paparazzi.snapshot(sc.view(), "setup", 0L);
     }
 
+    /** A stand-in app icon: rounded tile in the app's colour with its first letter. */
+    private static Drawable appIcon(Context c, String name, String color) {
+        int s = 120;
+        android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(s, s, android.graphics.Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas cv = new android.graphics.Canvas(b);
+        android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        p.setColor(android.graphics.Color.parseColor(color));
+        cv.drawRoundRect(new android.graphics.RectF(0, 0, s, s), 34, 34, p);
+        p.setColor(0xFFFFFFFF);
+        p.setTextSize(58);
+        p.setFakeBoldText(true);
+        p.setTextAlign(android.graphics.Paint.Align.CENTER);
+        android.graphics.Paint.FontMetrics fm = p.getFontMetrics();
+        cv.drawText(name.substring(0, 1), s / 2f, s / 2f - (fm.ascent + fm.descent) / 2f, p);
+        return new android.graphics.drawable.BitmapDrawable(c.getResources(), b);
+    }
+
     @Test public void allowList() {
         Context c = paparazzi.getContext();
         String[][] apps = {{"Amazon Music", "#00A8E1"}, {"Google Maps", "#34A853"}, {"Phone", "#1A73E8"},
                 {"PhonePe", "#5F259F"}, {"Spotify", "#1DB954"}, {"Chrome", "#FBBC04"}, {"Instagram", "#E1306C"},
                 {"Netflix", "#E50914"}, {"WhatsApp", "#25D366"}, {"YouTube", "#FF0000"}};
         List<AllowListScreen.App> list = new ArrayList<>();
-        for (String[] a : apps) {
-            GradientDrawable d = new GradientDrawable();
-            d.setColor(android.graphics.Color.parseColor(a[1]));
-            d.setCornerRadius(28);
-            list.add(new AllowListScreen.App(a[0], a[0], d));
-        }
+        for (String[] a : apps) list.add(new AllowListScreen.App(a[0], a[0], appIcon(c, a[0], a[1])));
         AllowListScreen s = new AllowListScreen(c, list,
                 new HashSet<>(Arrays.asList("Amazon Music", "Google Maps", "Phone", "PhonePe", "Spotify")),
                 new AllowListScreen.Actions() { public void onBack() {} public void onChanged() {} });
