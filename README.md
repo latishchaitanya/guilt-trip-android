@@ -8,13 +8,19 @@
 In English, Telugu or Hinglish. A new roast every minute. Harsher the longer you scroll.
 
 ![Android 8+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.3-ff5a4e)
-![Roasts](https://img.shields.io/badge/roasts-726-8e44ad)
+![Version](https://img.shields.io/badge/version-0.3.1-ff5a4e)
+![Roasts](https://img.shields.io/badge/roasts-834-8e44ad)
 ![Languages](https://img.shields.io/badge/languages-English%20%C2%B7%20Telugu%20%C2%B7%20Hinglish-orange)
 ![No internet](https://img.shields.io/badge/internet%20permission-none-2ea44f)
-![APK size](https://img.shields.io/badge/APK-~55%20KB-blue)
+![APK size](https://img.shields.io/badge/APK-~80%20KB-blue)
 
 </div>
+
+<a href="https://github.com/latishchaitanya/guilt-trip-android/raw/main/download/GuiltTrip.apk"><img src="https://img.shields.io/badge/Download%20APK-v0.3.1-ff5a4e?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/></a>
+
+</div>
+
+<div align="center">
 
 > *"2h 15m. Goal ne divorce maang liya."*  ·  *"Amma ki call cheyyadaniki time ledu, kani phone ki 3h undha?"*  ·  *"Your thumbs filed a complaint."*
 
@@ -22,6 +28,7 @@ In English, Telugu or Hinglish. A new roast every minute. Harsher the longer you
 
 ## 📚 Contents
 
+- [Screenshots](#-screenshots)
 - [What it does](#-what-it-does)
 - [Pick your poison: tones and levels](#-pick-your-poison-tones-and-levels)
 - [Roast samples](#-roast-samples)
@@ -38,15 +45,34 @@ In English, Telugu or Hinglish. A new roast every minute. Harsher the longer you
 
 ---
 
+## 📸 Screenshots
+
+<div align="center">
+
+| First-run setup | Dashboard | Zero-goal mode | Apps that don't count |
+|:-:|:-:|:-:|:-:|
+| <img src="docs/screenshots/setup.png" width="200"/> | <img src="docs/screenshots/dashboard.png" width="200"/> | <img src="docs/screenshots/zero-goal.png" width="200"/> | <img src="docs/screenshots/allow-list.png" width="200"/> |
+
+<details>
+<summary><b>See the whole dashboard</b></summary>
+<br/>
+<img src="docs/screenshots/dashboard-full.png" width="320"/>
+</details>
+
+</div>
+
+---
+
 ## ✨ What it does
 
 | | Feature | Details |
 |---|---|---|
 | 💊 | **The pill** | Sits just under the status bar, over every app. Never blocks your taps. |
 | 🔁 | **Fresh roast every minute** | Or every 30 s / 2 min / 5 min. Lines are never repeated until the pool runs out. |
-| 🗣️ | **3 languages** | English, Telugu (in English letters) and Hinglish. 242 roasts each. |
+| 🗣️ | **3 languages** | English, Telugu (in English letters) and Hinglish. 278 roasts each. |
 | 🌶️ | **4 tones** | Gentle → Honest → Savage → **Pro Max**. |
 | 🎨 | **5 levels** | Colour and harshness climb as you go past your daily goal. |
+| 0️⃣ | **Zero-goal mode** | Set your goal to zero and every minute gets roasted, with its own set of lines. |
 | 🎯 | **App-specific roasts** | Instagram, YouTube, WhatsApp, Facebook, Snapchat, X, Netflix/Hotstar/Prime/JioCinema, and games. |
 | 🔓 | **Unlock counter** | *"87 unlocks. Your fridge gets opened less."* |
 | 🎬 | **Real-world equivalents** | *"5h. That's 2 full movies. With interval."* |
@@ -66,7 +92,7 @@ In English, Telugu or Hinglish. A new roast every minute. Harsher the longer you
 |---|---|---|---|
 | Kind nudges and stretch breaks | Facts, delivered dryly | Mean, but funny | Brutal. No swearing, no low blows, just painfully true |
 
-**Levels** (your screen time decides)
+**Levels** (your screen time decides; with a **zero goal** they follow actual time: under 15 min, 15–45 min, 45 min–1.5 h, 1.5–3 h, 3 h+)
 
 | Level | When | Pill colour |
 |:-:|---|:-:|
@@ -126,6 +152,8 @@ Click a language to expand.
 
 | Trigger | Example |
 |---|---|
+| Zero goal, 1h 10m used | *Goal: zero. Reality: 1h 10m. Bade sapne the.* |
+| Nothing used yet today | *Clean so far. I'm watching.* |
 | Top app is Instagram (20+ min) | *1h 10m of Reels. Your attention span just packed its bags.* |
 | Top app is YouTube | *50m on YouTube. Autoplay is not a life plan.* |
 | Top app is WhatsApp | *40m on WhatsApp. Forwarding good-morning messages isn't a job.* |
@@ -146,10 +174,10 @@ Click a language to expand.
 
 > Guilt Trip isn't on the Play Store yet, so it's installed from an APK file.
 
-1. **Get the APK** (`GuiltTrip-v0.3.apk`) onto your phone, for example by sending it to yourself on WhatsApp or email.
+1. **[Download the APK](https://github.com/latishchaitanya/guilt-trip-android/raw/main/download/GuiltTrip.apk)** on your phone (it's also in the [`download/`](download/) folder of this repo).
 2. **Open it** and allow installing from that source when Android asks.
 3. **Open Guilt Trip** and tap through the setup steps (see [permissions](#-permissions-explained)).
-4. Pick your **language**, **tone** and **daily goal**.
+4. Pick your **language**, **tone** and **daily goal** (anything from zero to 6 hours).
 5. Tap **Start the guilt**. 🔥
 
 <details>
@@ -196,7 +224,7 @@ Guilt Trip was built to be the lightest app on your phone:
 - ➕ **Counts only what's new.** Each 30-second update reads the last 30 seconds, not the whole day.
 - 🧠 **Remembers instead of re-checking.** App names, your home screen and past days are cached.
 - 🖌️ **Redraws only when the text changes.**
-- 📦 **~55 KB APK**, no libraries.
+- 📦 **~80 KB APK**, no libraries.
 
 ---
 
@@ -241,11 +269,11 @@ Gentle/Honest use the *mild* version of the bonus pools; Savage/Pro Max use the 
 
 | Grade | Screen time vs goal |
 |:-:|---|
-| **A** | ≤ 75% |
-| **B** | ≤ 100% |
-| **C** | ≤ 125% |
-| **D** | ≤ 150% |
-| **F** | more than 150% |
+| **A** | ≤ 75% (zero goal: ≤ 30 min) |
+| **B** | ≤ 100% (zero goal: ≤ 1 h) |
+| **C** | ≤ 125% (zero goal: ≤ 2 h) |
+| **D** | ≤ 150% (zero goal: ≤ 3 h) |
+| **F** | more than 150% (zero goal: over 3 h) |
 </details>
 
 <details>
@@ -258,7 +286,14 @@ app/src/main/
 │   ├── te.json            Telugu (English letters)
 │   └── hi.json            Hinglish
 ├── java/com/guilttrip/app/
-│   ├── MainActivity.java      Main screen: stats, setup, settings
+│   ├── ui/                    Design system and screens
+│   │   ├── Ui.java                Colours, type, cards, buttons
+│   │   ├── DashboardScreen.java   Main screen
+│   │   ├── SetupScreen.java       First-run permissions
+│   │   ├── AllowListScreen.java   Apps that don't count
+│   │   ├── RingView.java          Progress ring
+│   │   └── Segmented.java         Segmented control
+│   ├── MainActivity.java      Switches between setup and dashboard
 │   ├── AllowListActivity.java Apps that don't count
 │   ├── OverlayService.java    The pill: draws, hides, updates every 30 s
 │   ├── ScreenTime.java        Reads usage, caches, streak history
@@ -289,6 +324,12 @@ echo "sdk.dir=/path/to/Android/sdk" > local.properties
 ```
 
 Or open the folder in **Android Studio** and press ▶️.
+
+**Screenshots** of every screen are rendered without an emulator using [Paparazzi](https://github.com/cashapp/paparazzi):
+
+```bash
+./gradlew recordPaparazziRelease   # images land in app/src/test/snapshots/images
+```
 
 <details>
 <summary><b>Signing</b></summary>
@@ -327,6 +368,8 @@ All roasts live in plain JSON, so **no coding is needed**. Edit `app/src/main/as
 }
 ```
 
+Other sections: `zero` (5 levels of mild/harsh lines used when the goal is zero), `clean` (nothing used yet today), `night`, `morning`, `unlocks`, `equiv`, `streak`, `streak_broken`, `report`.
+
 <details>
 <summary><b>Placeholders you can use</b></summary>
 
@@ -360,6 +403,8 @@ Lines whose placeholders don't make sense right now (e.g. `%a` before any app ha
 - [x] Streaks and the nightly report card
 - [x] Allow-list and "only when over goal"
 - [x] Auto-restart after updates, keep-alive on Xiaomi, Samsung, Oppo, Vivo and more
+- [x] Production UI: setup screen, dashboard with progress ring, tone cards
+- [x] Zero-goal mode with its own roasts
 
 **v0.4** 🚧
 - [ ] 📸 Shareable roast card for WhatsApp status and Instagram stories
@@ -428,6 +473,15 @@ Not yet. Roasts are written in English letters the way most people text. Telugu 
 ---
 
 ## 📜 Version history
+
+<details>
+<summary><b>v0.3.1</b> · new design, zero-goal mode</summary>
+
+- Redesigned app: first-run setup screen, dashboard with progress ring, stat tiles, tone cards, grouped settings
+- Daily goal can now be set to zero, with its own roasts in all three languages
+- "Nothing yet" roasts for the start of the day (never shows "0m")
+- Screenshot tests with Paparazzi
+</details>
 
 <details>
 <summary><b>v0.3</b> · roasts, languages, streaks, report card</summary>

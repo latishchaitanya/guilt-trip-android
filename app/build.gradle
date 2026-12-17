@@ -1,5 +1,6 @@
 plugins {
     id 'com.android.application'
+    id 'app.cash.paparazzi' // screenshot tests: ./gradlew recordPaparazziRelease
 }
 
 // Signing key is kept out of git. Put guilttrip.keystore and keystore.properties in app/
@@ -17,8 +18,8 @@ android {
         applicationId "com.guilttrip.app"
         minSdk 26
         targetSdk 34
-        versionCode 3
-        versionName "0.3"
+        versionCode 4
+        versionName "0.3.1"
     }
 
     signingConfigs {
@@ -47,4 +48,8 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
 }

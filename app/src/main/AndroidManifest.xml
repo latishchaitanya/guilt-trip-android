@@ -27,7 +27,7 @@
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="Guilt Trip"
-        android:theme="@android:style/Theme.Material.NoActionBar">
+        android:theme="@style/Theme.GuiltTrip">
 
         <activity
             android:name=".MainActivity"

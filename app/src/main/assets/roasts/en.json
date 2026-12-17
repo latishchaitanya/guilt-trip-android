@@ -2,98 +2,462 @@
   "language": "English",
   "tiers": {
     "gentle": [
-      ["%t today. Nice and light.", "%t so far. You're doing great.", "Only %t. Your eyes say thank you.", "%t today. Balanced, as all things should be.", "Light day: %t. Keep it up.", "%t so far. Look at you, living life.", "%t. Your phone is getting a well-earned rest.", "%t today. This is what balance looks like."],
-      ["%t today. Maybe stretch a bit?", "%t on screen. A glass of water sounds nice.", "%t so far. Halfway to your goal.", "%t. A short break would feel good.", "%t today. Look at something far away for 20 seconds.", "%t. Your shoulders could use a stretch.", "%t so far, mostly %a.", "%t. Maybe check on a friend in person?"],
-      ["Past your %g goal. Small break?", "%t today. Your eyes would like a rest.", "%o over. A short walk might feel good.", "%t. Maybe put it down for a few minutes?", "Goal reached a while ago. Rest your thumbs?", "%t today. Some fresh air might help.", "%o past your goal. No stress, just a nudge.", "%t. Your goal says it's time for a pause."],
-      ["%t today, mostly %a. Put it down for a bit?", "%o over your goal. Be kind to your eyes.", "%t. How about some fresh air?", "%t today. Your body would love a stretch.", "%o over. Call a friend instead?", "%t. Let's take a real break.", "%t. A cup of tea without the phone?", "%o over. Your eyes have been working hard."],
-      ["%t today. The world outside misses you.", "%t on screen. Time to rest, friend.", "%o over. Call someone you love instead?", "%t today. Your eyes are tired. Really.", "Double your goal. Tomorrow's a fresh start.", "%t. Let's call it a day for the phone.", "%t. You deserve a break from this.", "%o over. Go do something that makes you smile."]
+      [
+        "%t today. Nice and light.",
+        "%t so far. You're doing great.",
+        "Only %t. Your eyes say thank you.",
+        "%t today. Balanced, as all things should be.",
+        "Light day: %t. Keep it up.",
+        "%t so far. Look at you, living life.",
+        "%t. Your phone is getting a well-earned rest.",
+        "%t today. This is what balance looks like."
+      ],
+      [
+        "%t today. Maybe stretch a bit?",
+        "%t on screen. A glass of water sounds nice.",
+        "%t so far. Halfway to your goal.",
+        "%t. A short break would feel good.",
+        "%t today. Look at something far away for 20 seconds.",
+        "%t. Your shoulders could use a stretch.",
+        "%t so far, mostly %a.",
+        "%t. Maybe check on a friend in person?"
+      ],
+      [
+        "Past your %g goal. Small break?",
+        "%t today. Your eyes would like a rest.",
+        "%o over. A short walk might feel good.",
+        "%t. Maybe put it down for a few minutes?",
+        "Goal reached a while ago. Rest your thumbs?",
+        "%t today. Some fresh air might help.",
+        "%o past your goal. No stress, just a nudge.",
+        "%t. Your goal says it's time for a pause."
+      ],
+      [
+        "%t today, mostly %a. Put it down for a bit?",
+        "%o over your goal. Be kind to your eyes.",
+        "%t. How about some fresh air?",
+        "%t today. Your body would love a stretch.",
+        "%o over. Call a friend instead?",
+        "%t. Let's take a real break.",
+        "%t. A cup of tea without the phone?",
+        "%o over. Your eyes have been working hard."
+      ],
+      [
+        "%t today. The world outside misses you.",
+        "%t on screen. Time to rest, friend.",
+        "%o over. Call someone you love instead?",
+        "%t today. Your eyes are tired. Really.",
+        "Double your goal. Tomorrow's a fresh start.",
+        "%t. Let's call it a day for the phone.",
+        "%t. You deserve a break from this.",
+        "%o over. Go do something that makes you smile."
+      ]
     ],
     "honest": [
-      ["%t today. Suspiciously productive.", "%t. Keep it that way.", "Only %t. Who are you?", "%t so far. Don't ruin it.", "%t. Respectable. For now.", "%t today. Enjoy this while it lasts.", "%t. Proof that you can, actually.", "%t. Low numbers. Keep them low."],
-      ["%t today. %a is winning.", "%t and counting.", "%t. You know where this is heading.", "%t. Halfway to your own limit.", "%t today. Is this the best use of it?", "%t already. The day isn't over.", "%t. Just checking: are you actually enjoying this?", "%t. Half your goal, gone."],
-      ["%o over your goal. You set that goal.", "%t. %a again?", "Goal: %g. You: %t.", "%t. The goal was your idea.", "%o over. Funny how fast that went.", "%t today. Still scrolling?", "You passed %g a while ago. Just saying.", "%t. Goal missed. Scrolling continues."],
-      ["%t today. That's a whole movie. Or two.", "%o over. Your thumbs need a union.", "%t, mostly %a. Was it worth it?", "%t. That's a workday of scrolling.", "%o over goal. Honestly? Not great.", "%t. Remember when you had hobbies?", "%t. You'll want this time back. You won't get it.", "%o over. This is becoming a pattern."],
-      ["%t. You could've learned a language.", "%t today. Even your battery gave up.", "%o over goal. This is a cry for help.", "Double your goal. Impressive, in the worst way.", "%t. Your screen has seen more of you than the sun.", "%t today. Something has to change.", "%t. That's not screen time, that's a shift.", "%o over. Tomorrow needs a different plan."]
+      [
+        "%t today. Suspiciously productive.",
+        "%t. Keep it that way.",
+        "Only %t. Who are you?",
+        "%t so far. Don't ruin it.",
+        "%t. Respectable. For now.",
+        "%t today. Enjoy this while it lasts.",
+        "%t. Proof that you can, actually.",
+        "%t. Low numbers. Keep them low."
+      ],
+      [
+        "%t today. %a is winning.",
+        "%t and counting.",
+        "%t. You know where this is heading.",
+        "%t. Halfway to your own limit.",
+        "%t today. Is this the best use of it?",
+        "%t already. The day isn't over.",
+        "%t. Just checking: are you actually enjoying this?",
+        "%t. Half your goal, gone."
+      ],
+      [
+        "%o over your goal. You set that goal.",
+        "%t. %a again?",
+        "Goal: %g. You: %t.",
+        "%t. The goal was your idea.",
+        "%o over. Funny how fast that went.",
+        "%t today. Still scrolling?",
+        "You passed %g a while ago. Just saying.",
+        "%t. Goal missed. Scrolling continues."
+      ],
+      [
+        "%t today. That's a whole movie. Or two.",
+        "%o over. Your thumbs need a union.",
+        "%t, mostly %a. Was it worth it?",
+        "%t. That's a workday of scrolling.",
+        "%o over goal. Honestly? Not great.",
+        "%t. Remember when you had hobbies?",
+        "%t. You'll want this time back. You won't get it.",
+        "%o over. This is becoming a pattern."
+      ],
+      [
+        "%t. You could've learned a language.",
+        "%t today. Even your battery gave up.",
+        "%o over goal. This is a cry for help.",
+        "Double your goal. Impressive, in the worst way.",
+        "%t. Your screen has seen more of you than the sun.",
+        "%t today. Something has to change.",
+        "%t. That's not screen time, that's a shift.",
+        "%o over. Tomorrow needs a different plan."
+      ]
     ],
     "savage": [
-      ["%t. Don't get cocky.", "Only %t. I'm watching.", "%t. Suspicious. What are you hiding?", "%t so far. The day is young. So is your downfall.", "%t. Enjoy it. It won't last.", "%t. I give it an hour before you crack.", "%t. Cute. Let's see you keep it.", "%t. Your thumb is just stretching."],
-      ["%t. %a doesn't love you back.", "%t today. Your plants are thirsty.", "%t. The scroll is calling. Ignore it.", "%t. Halfway to shame.", "%t. Your thumb is warming up for disaster.", "%t. You're one reel away from regret.", "%t. Put it down before it gets embarrassing.", "%t. Your to-do list is crying in a corner."],
-      ["%o over. Your goal was a suggestion, apparently.", "%t. Your mom would be disappointed.", "%t. Put. It. Down.", "%o over. Bold of you to set a goal at all.", "%t. Discipline left the chat.", "Goal: %g. Reality: %t. Yikes.", "%t. Your phone is tired of you.", "%o over. Your self-control is on silent mode."],
-      ["%t. Mostly %a. Touch grass.", "%t. Your thumbs filed a complaint.", "%o over goal. Impressive. Not in a good way.", "%t. Even the algorithm is bored of you.", "%t. Your future self is cringing.", "%t. This isn't a habit, it's a lifestyle.", "%t. Your neck is begging for mercy.", "%o over. At this point the phone owns you."],
-      ["%t. That's a part-time job with no salary.", "%t today. Somewhere, a book is crying.", "%t, mostly %a. Unhinged.", "%t. Your screen should charge you rent.", "Double your goal. The phone is using you now.", "%t. Your eyes are applying for a transfer.", "%t. Your couch has given up on you.", "%o over. This is a hostage situation."]
+      [
+        "%t. Don't get cocky.",
+        "Only %t. I'm watching.",
+        "%t. Suspicious. What are you hiding?",
+        "%t so far. The day is young. So is your downfall.",
+        "%t. Enjoy it. It won't last.",
+        "%t. I give it an hour before you crack.",
+        "%t. Cute. Let's see you keep it.",
+        "%t. Your thumb is just stretching."
+      ],
+      [
+        "%t. %a doesn't love you back.",
+        "%t today. Your plants are thirsty.",
+        "%t. The scroll is calling. Ignore it.",
+        "%t. Halfway to shame.",
+        "%t. Your thumb is warming up for disaster.",
+        "%t. You're one reel away from regret.",
+        "%t. Put it down before it gets embarrassing.",
+        "%t. Your to-do list is crying in a corner."
+      ],
+      [
+        "%o over. Your goal was a suggestion, apparently.",
+        "%t. Your mom would be disappointed.",
+        "%t. Put. It. Down.",
+        "%o over. Bold of you to set a goal at all.",
+        "%t. Discipline left the chat.",
+        "Goal: %g. Reality: %t. Yikes.",
+        "%t. Your phone is tired of you.",
+        "%o over. Your self-control is on silent mode."
+      ],
+      [
+        "%t. Mostly %a. Touch grass.",
+        "%t. Your thumbs filed a complaint.",
+        "%o over goal. Impressive. Not in a good way.",
+        "%t. Even the algorithm is bored of you.",
+        "%t. Your future self is cringing.",
+        "%t. This isn't a habit, it's a lifestyle.",
+        "%t. Your neck is begging for mercy.",
+        "%o over. At this point the phone owns you."
+      ],
+      [
+        "%t. That's a part-time job with no salary.",
+        "%t today. Somewhere, a book is crying.",
+        "%t, mostly %a. Unhinged.",
+        "%t. Your screen should charge you rent.",
+        "Double your goal. The phone is using you now.",
+        "%t. Your eyes are applying for a transfer.",
+        "%t. Your couch has given up on you.",
+        "%o over. This is a hostage situation."
+      ]
     ],
     "promax": [
-      ["%t. Even your good days look suspicious.", "Only %t? Is your phone dead or are you sick?", "%t. Don't celebrate. I've seen your history.", "%t. One good morning doesn't erase your crimes.", "%t. Your thumb is just warming up, I know it.", "%t. Clean so far. Like a criminal on day one of parole.", "%t. Low score. Still a suspect.", "%t. Don't make me screenshot this for later."],
-      ["%t. Your phone has seen more of you than your family.", "%t. The algorithm knows you better than your mother.", "%t. Halfway to becoming a cautionary tale.", "%t. If scrolling paid, you'd be rich. It doesn't.", "%t. Your attention span has left the building.", "%t. Your thumb has done more cardio than you.", "%t. %a thanks you for your free labour.", "%t. You call this a break? Your phone calls it a date."],
-      ["%o over. You broke your own rule. Again.", "%t. Your goal called. It wants a divorce.", "Goal %g, reality %t. Pathetic speedrun.", "%t. Your willpower is on airplane mode.", "%o over. Even your charger is exhausted.", "%t. This phone is your real full-time job.", "No time to call your mom, but %t for your phone?", "%t. Your screen-time graph looks like a stock that never crashes."],
-      ["%t. Your thumb deserves employee of the month.", "%t, mostly %a. Their shareholders love you.", "%o over. You're not using the phone, the phone is using you.", "%t. A sloth gets more done than you.", "%t. Your brain is mostly reels now.", "%t. If doomscrolling were a sport, you'd have a medal.", "%t. Your eyes have filed for divorce.", "%o over. Your excuses are buffering."],
-      ["%t. That's a full-time job. Unpaid. Sad.", "%t. Archaeologists will find you still scrolling.", "%t. Tech billionaires buy yachts with your attention.", "%t. You should be paying your phone a salary.", "Double your goal. Legendary. Embarrassing, but legendary.", "%t. Even your phone wants a break from you.", "%t. You've seen more ads today than sunlight.", "%o over. Your life is buffering. Please wait."]
+      [
+        "%t. Even your good days look suspicious.",
+        "Only %t? Is your phone dead or are you sick?",
+        "%t. Don't celebrate. I've seen your history.",
+        "%t. One good morning doesn't erase your crimes.",
+        "%t. Your thumb is just warming up, I know it.",
+        "%t. Clean so far. Like a criminal on day one of parole.",
+        "%t. Low score. Still a suspect.",
+        "%t. Don't make me screenshot this for later."
+      ],
+      [
+        "%t. Your phone has seen more of you than your family.",
+        "%t. The algorithm knows you better than your mother.",
+        "%t. Halfway to becoming a cautionary tale.",
+        "%t. If scrolling paid, you'd be rich. It doesn't.",
+        "%t. Your attention span has left the building.",
+        "%t. Your thumb has done more cardio than you.",
+        "%t. %a thanks you for your free labour.",
+        "%t. You call this a break? Your phone calls it a date."
+      ],
+      [
+        "%o over. You broke your own rule. Again.",
+        "%t. Your goal called. It wants a divorce.",
+        "Goal %g, reality %t. Pathetic speedrun.",
+        "%t. Your willpower is on airplane mode.",
+        "%o over. Even your charger is exhausted.",
+        "%t. This phone is your real full-time job.",
+        "No time to call your mom, but %t for your phone?",
+        "%t. Your screen-time graph looks like a stock that never crashes."
+      ],
+      [
+        "%t. Your thumb deserves employee of the month.",
+        "%t, mostly %a. Their shareholders love you.",
+        "%o over. You're not using the phone, the phone is using you.",
+        "%t. A sloth gets more done than you.",
+        "%t. Your brain is mostly reels now.",
+        "%t. If doomscrolling were a sport, you'd have a medal.",
+        "%t. Your eyes have filed for divorce.",
+        "%o over. Your excuses are buffering."
+      ],
+      [
+        "%t. That's a full-time job. Unpaid. Sad.",
+        "%t. Archaeologists will find you still scrolling.",
+        "%t. Tech billionaires buy yachts with your attention.",
+        "%t. You should be paying your phone a salary.",
+        "Double your goal. Legendary. Embarrassing, but legendary.",
+        "%t. Even your phone wants a break from you.",
+        "%t. You've seen more ads today than sunlight.",
+        "%o over. Your life is buffering. Please wait."
+      ]
+    ]
+  },
+  "zero": [
+    {
+      "mild": [
+        "Goal: zero. So far: %t. Nice.",
+        "%t today. Almost phone-free!",
+        "Zero-minute goal, %t used. Still impressive."
+      ],
+      "harsh": [
+        "Goal: zero. You: %t. Already slipping.",
+        "%t. Zero means zero, you know.",
+        "%t on a zero-minute goal. Bold start."
+      ]
+    },
+    {
+      "mild": [
+        "%t today. Zero goal, remember?",
+        "%t on screen. Maybe put it away now?",
+        "Goal was zero. You're at %t. Still time to stop."
+      ],
+      "harsh": [
+        "Zero goal. %t used. Math isn't on your side.",
+        "%t. You set zero. Zero.",
+        "%t on a zero goal. Confidence was high."
+      ]
+    },
+    {
+      "mild": [
+        "%t today. Your zero goal is drifting away.",
+        "%t. Let's take a long break now.",
+        "Zero was the plan. %t is the reality."
+      ],
+      "harsh": [
+        "%t. Your zero goal didn't survive lunch.",
+        "Goal: zero. Reality: %t. Ambitious, weren't we?",
+        "%t. Zero-minute goal, full-time scroller."
+      ]
+    },
+    {
+      "mild": [
+        "%t today. Zero is far behind now. Rest your eyes.",
+        "%t. Tomorrow, try zero again?",
+        "%t on a zero goal. Be kind to yourself and put it down."
+      ],
+      "harsh": [
+        "%t. You set a zero goal just to ignore it?",
+        "%t. Zero goal, hero-level scrolling.",
+        "%t. Your zero goal filed a missing person report."
+      ]
+    },
+    {
+      "mild": [
+        "%t today. The zero goal can wait for tomorrow.",
+        "%t. Time for a proper phone break.",
+        "%t. Let's call it a day, phone."
+      ],
+      "harsh": [
+        "%t on a zero goal. Legendary hypocrisy.",
+        "%t. Zero goal? You meant zero self-control.",
+        "%t. Your zero goal is now a joke you tell yourself."
+      ]
+    }
+  ],
+  "clean": {
+    "mild": [
+      "Zero minutes so far. Perfect.",
+      "Nothing yet. Keep it that way."
+    ],
+    "harsh": [
+      "Zero so far. Suspicious.",
+      "Clean so far. I'm watching."
     ]
   },
   "apps": {
     "instagram": {
-      "mild": ["%d on Instagram. Maybe that's enough reels for today.", "%d of Instagram. Your feed will still be there tomorrow."],
-      "harsh": ["%d on Instagram. Those people aren't thinking about you.", "%d of Reels. Your attention span just packed its bags.", "%d on Instagram. You've seen every dog video ever made.", "%d of Instagram. Their lives look better because they're not on their phone."]
+      "mild": [
+        "%d on Instagram. Maybe that's enough reels for today.",
+        "%d of Instagram. Your feed will still be there tomorrow."
+      ],
+      "harsh": [
+        "%d on Instagram. Those people aren't thinking about you.",
+        "%d of Reels. Your attention span just packed its bags.",
+        "%d on Instagram. You've seen every dog video ever made.",
+        "%d of Instagram. Their lives look better because they're not on their phone."
+      ]
     },
     "youtube": {
-      "mild": ["%d on YouTube. Maybe save the rest for later?", "%d of YouTube. Autoplay is optional."],
-      "harsh": ["%d on YouTube. Autoplay is not a life plan.", "%d of YouTube. You came for one video, didn't you?", "%d of Shorts. Your brain is now 60 seconds long."]
+      "mild": [
+        "%d on YouTube. Maybe save the rest for later?",
+        "%d of YouTube. Autoplay is optional."
+      ],
+      "harsh": [
+        "%d on YouTube. Autoplay is not a life plan.",
+        "%d of YouTube. You came for one video, didn't you?",
+        "%d of Shorts. Your brain is now 60 seconds long."
+      ]
     },
     "whatsapp": {
-      "mild": ["%d on WhatsApp. Maybe call them instead?", "%d of WhatsApp. Lots to catch up on, huh?"],
-      "harsh": ["%d on WhatsApp. Forwarding good-morning messages isn't a job.", "%d of WhatsApp. The group chat will survive without you.", "%d on WhatsApp. Typing… for hours?"]
+      "mild": [
+        "%d on WhatsApp. Maybe call them instead?",
+        "%d of WhatsApp. Lots to catch up on, huh?"
+      ],
+      "harsh": [
+        "%d on WhatsApp. Forwarding good-morning messages isn't a job.",
+        "%d of WhatsApp. The group chat will survive without you.",
+        "%d on WhatsApp. Typing… for hours?"
+      ]
     },
     "facebook": {
-      "mild": ["%d on Facebook. Is it 2012 again?", "%d of Facebook. Your uncle's posts can wait."],
-      "harsh": ["%d on Facebook. Arguing with strangers again?", "%d of Facebook. Even your parents left that app."]
+      "mild": [
+        "%d on Facebook. Is it 2012 again?",
+        "%d of Facebook. Your uncle's posts can wait."
+      ],
+      "harsh": [
+        "%d on Facebook. Arguing with strangers again?",
+        "%d of Facebook. Even your parents left that app."
+      ]
     },
     "snapchat": {
-      "mild": ["%d on Snapchat. Your streaks will survive."],
-      "harsh": ["%d on Snapchat. Your streak is longer than your attention span.", "%d of Snapchat. Filters can't fix this screen time."]
+      "mild": [
+        "%d on Snapchat. Your streaks will survive."
+      ],
+      "harsh": [
+        "%d on Snapchat. Your streak is longer than your attention span.",
+        "%d of Snapchat. Filters can't fix this screen time."
+      ]
     },
     "x": {
-      "mild": ["%d on X. The news will still be bad later."],
-      "harsh": ["%d on X. Arguing with bots, are we?", "%d on X. Nobody won that argument."]
+      "mild": [
+        "%d on X. The news will still be bad later."
+      ],
+      "harsh": [
+        "%d on X. Arguing with bots, are we?",
+        "%d on X. Nobody won that argument."
+      ]
     },
     "binge": {
-      "mild": ["%d of streaming. One more episode, right?", "%d of shows. Remember to blink."],
-      "harsh": ["%d of binge-watching. The characters have better lives than you.", "%d of streaming. 'Are you still watching?' Yes. Sadly.", "%d of episodes. Your couch has your shape now."]
+      "mild": [
+        "%d of streaming. One more episode, right?",
+        "%d of shows. Remember to blink."
+      ],
+      "harsh": [
+        "%d of binge-watching. The characters have better lives than you.",
+        "%d of streaming. 'Are you still watching?' Yes. Sadly.",
+        "%d of episodes. Your couch has your shape now."
+      ]
     },
     "game": {
-      "mild": ["%d of gaming. Maybe one last match?"],
-      "harsh": ["%d of gaming. Your rank went up. Your life didn't.", "%d of gaming. NPCs touch more grass than you.", "%d on %a. 'Just one more match,' said everyone ever."]
+      "mild": [
+        "%d of gaming. Maybe one last match?"
+      ],
+      "harsh": [
+        "%d of gaming. Your rank went up. Your life didn't.",
+        "%d of gaming. NPCs touch more grass than you.",
+        "%d on %a. 'Just one more match,' said everyone ever."
+      ]
     }
   },
   "night": {
-    "mild": ["It's late. %t today. Time to sleep.", "Past bedtime. Your eyes need rest.", "Late-night scrolling. Tomorrow-you will be tired."],
-    "harsh": ["It's past midnight. Nothing good is on that screen.", "Sleep is free. You're still scrolling.", "Night owl? No. Phone zombie.", "Your alarm rings in a few hours. Good luck.", "Even the memes are asleep. Go to bed."]
+    "mild": [
+      "It's late. %t today. Time to sleep.",
+      "Past bedtime. Your eyes need rest.",
+      "Late-night scrolling. Tomorrow-you will be tired."
+    ],
+    "harsh": [
+      "It's past midnight. Nothing good is on that screen.",
+      "Sleep is free. You're still scrolling.",
+      "Night owl? No. Phone zombie.",
+      "Your alarm rings in a few hours. Good luck.",
+      "Even the memes are asleep. Go to bed."
+    ]
   },
   "morning": {
-    "mild": ["Good morning. Maybe breakfast before the feed?", "Morning! Start the day with something that isn't a screen."],
-    "harsh": ["Phone before breakfast? Bold.", "Eyes barely open and already scrolling.", "You haven't brushed yet, have you?", "The day just started and you're already losing."]
+    "mild": [
+      "Good morning. Maybe breakfast before the feed?",
+      "Morning! Start the day with something that isn't a screen."
+    ],
+    "harsh": [
+      "Phone before breakfast? Bold.",
+      "Eyes barely open and already scrolling.",
+      "You haven't brushed yet, have you?",
+      "The day just started and you're already losing."
+    ]
   },
   "unlocks": {
-    "mild": ["%u unlocks today. Your phone is popular.", "Picked up your phone %u times. Maybe fewer?"],
-    "harsh": ["%u unlocks. Your fridge gets opened less.", "%u unlocks today. What are you even looking for?", "%u times. Relax, your phone isn't going anywhere.", "%u unlocks. Separation anxiety, but for a phone."]
+    "mild": [
+      "%u unlocks today. Your phone is popular.",
+      "Picked up your phone %u times. Maybe fewer?"
+    ],
+    "harsh": [
+      "%u unlocks. Your fridge gets opened less.",
+      "%u unlocks today. What are you even looking for?",
+      "%u times. Relax, your phone isn't going anywhere.",
+      "%u unlocks. Separation anxiety, but for a phone."
+    ]
   },
   "equiv": {
-    "mild": ["%t today. That's about %P pages of a book.", "%t. That's a %K km walk. Just saying."],
-    "harsh": ["%t. That's %M full movies. With interval.", "%t. You could've read %P pages. You read captions.", "%t. That's %E episodes' worth of your life.", "%t. Enough time to walk %K km. You walked to the charger."]
+    "mild": [
+      "%t today. That's about %P pages of a book.",
+      "%t. That's a %K km walk. Just saying."
+    ],
+    "harsh": [
+      "%t. That's %M full movies. With interval.",
+      "%t. You could've read %P pages. You read captions.",
+      "%t. That's %E episodes' worth of your life.",
+      "%t. Enough time to walk %K km. You walked to the charger."
+    ]
   },
   "streak": {
-    "mild": ["%s days under your goal. Proud of you.", "%s-day streak. Keep it going."],
-    "harsh": ["%s-day streak. Don't you dare ruin it.", "%s days clean. One bad scroll and it's gone."]
+    "mild": [
+      "%s days under your goal. Proud of you.",
+      "%s-day streak. Keep it going."
+    ],
+    "harsh": [
+      "%s-day streak. Don't you dare ruin it.",
+      "%s days clean. One bad scroll and it's gone."
+    ]
   },
   "streak_broken": {
-    "mild": ["You had a %s-day streak. Tomorrow's a new start."],
-    "harsh": ["You threw away a %s-day streak for this?", "%s-day streak, gone. Hope it was worth it.", "%s days of discipline. Ruined by your thumb."]
+    "mild": [
+      "You had a %s-day streak. Tomorrow's a new start."
+    ],
+    "harsh": [
+      "You threw away a %s-day streak for this?",
+      "%s-day streak, gone. Hope it was worth it.",
+      "%s days of discipline. Ruined by your thumb."
+    ]
   },
   "report": {
-    "A": ["Grade A. Your phone barely knew you today.", "A. Rare. Frame this."],
-    "B": ["B. Not bad. Not great. Respectable.", "B. Close to your goal. Do better tomorrow."],
-    "C": ["C. You passed your goal. Average human behaviour.", "C. Mid. Truly mid."],
-    "D": ["D. Your thumb worked overtime today.", "D. The algorithm is proud of you. Nobody else is."],
-    "F": ["F. Phone wins. You lose.", "F. Today was a screen-time documentary."]
+    "A": [
+      "Grade A. Your phone barely knew you today.",
+      "A. Rare. Frame this."
+    ],
+    "B": [
+      "B. Not bad. Not great. Respectable.",
+      "B. Close to your goal. Do better tomorrow."
+    ],
+    "C": [
+      "C. You passed your goal. Average human behaviour.",
+      "C. Mid. Truly mid."
+    ],
+    "D": [
+      "D. Your thumb worked overtime today.",
+      "D. The algorithm is proud of you. Nobody else is."
+    ],
+    "F": [
+      "F. Phone wins. You lose.",
+      "F. Today was a screen-time documentary."
+    ]
   },
   "report_title": "Today's report card: %G",
   "report_summary": "%t screen time · %u unlocks · worst: %a (%d)",

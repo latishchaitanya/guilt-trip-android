@@ -41,7 +41,16 @@ final class RoastPicker {
     RoastPicker(Random rnd) { this.rnd = rnd; }
 
     static int tier(long totalMs, long goalMs) {
-        double r = goalMs <= 0 ? 0 : (double) totalMs / goalMs;
+        if (goalMs <= 0) {
+            // Zero goal: levels follow the actual time on screen.
+            long m = totalMs / MIN;
+            if (m < 15) return 0;
+            if (m < 45) return 1;
+            if (m < 90) return 2;
+            if (m < 180) return 3;
+            return 4;
+        }
+        double r = (double) totalMs / goalMs;
         if (r < 0.5) return 0;
         if (r < 1.0) return 1;
         if (r < 1.5) return 2;
@@ -70,7 +79,9 @@ final class RoastPicker {
         List<List<String>> pools = new ArrayList<>();
         List<Integer> weights = new ArrayList<>();
 
-        add(pools, weights, book.tier(f.tone, tier), 6, f);
+        if (f.totalMs < MIN) add(pools, weights, book.extra("clean", mild), 6, f); // nothing used yet today
+        if (f.goalMs <= 0) add(pools, weights, book.zero(tier, mild), 6, f);
+        else add(pools, weights, book.tier(f.tone, tier), 6, f);
         if (f.appKey != null && f.appMs >= 20 * MIN && tier >= 1) {
             add(pools, weights, book.app(f.appKey, mild), 3, f);
         }
@@ -115,10 +126,12 @@ final class RoastPicker {
 
     /** A line can only be used if every number/name it mentions makes sense right now. */
     static boolean valid(String l, Facts f) {
+        if (l.contains("%t") && f.totalMs < MIN) return false; // never show "0m"
         if (l.contains("%a") && f.appLabel == null) return false;
         if (l.contains("%d") && (f.appLabel == null || f.appMs < MIN)) return false;
         if (l.contains("%u") && f.unlocks <= 0) return false;
-        if (l.contains("%o") && f.totalMs <= f.goalMs) return false;
+        if (l.contains("%o") && (f.totalMs <= f.goalMs || f.goalMs <= 0)) return false;
+        if (l.contains("%g") && f.goalMs <= 0) return false;
         if (l.contains("%s") && f.streakBefore < 2) return false;
         if (l.contains("%M") && movies(f) < 1) return false;
         if (l.contains("%E") && episodes(f) < 1) return false;
@@ -157,7 +170,15 @@ final class RoastPicker {
     // ---- nightly report card ----
 
     static String grade(long totalMs, long goalMs) {
-        double r = goalMs <= 0 ? 0 : (double) totalMs / goalMs;
+        if (goalMs <= 0) {
+            long m = totalMs / MIN;
+            if (m <= 30) return "A";
+            if (m <= 60) return "B";
+            if (m <= 120) return "C";
+            if (m <= 180) return "D";
+            return "F";
+        }
+        double r = (double) totalMs / goalMs;
         if (r <= 0.75) return "A";
         if (r <= 1.0) return "B";
         if (r <= 1.25) return "C";
