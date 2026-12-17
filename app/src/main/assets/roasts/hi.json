@@ -2,98 +2,462 @@
   "language": "Hinglish",
   "tiers": {
     "gentle": [
-      ["Aaj sirf %t. Badhiya!", "Ab tak %t. Bahut accha chal raha hai.", "Sirf %t. Aankhein thank you bol rahi hain.", "Light day: %t. Aise hi chalne do.", "%t. Life enjoy kar rahe ho, nice.", "%t. Perfect balance.", "%t. Phone ko bhi aaram mil raha hai.", "Aaj %t. Aisa hi hona chahiye."],
-      ["%t ho gaye. Thoda stretch kar lo.", "%t screen pe. Ek glass paani pi lo.", "%t. Goal ka aadha ho gaya.", "%t. Chhota sa break accha lagega.", "%t. 20 second door kuch dekho, aankhon ko aaram.", "%t ho gaye, zyada %a pe.", "%t. Kandhe thoda stretch maang rahe hain.", "%t. Kisi dost se aamne-saamne mil lo?"],
-      ["%g ka goal paar. Chhota break?", "%t ho gaye. Aankhon ko aaram chahiye.", "%o zyada. Thoda tehel lo, accha lagega.", "%t. Phone thodi der side mein rakh do.", "Goal kab ka ho gaya. Thumbs ko rest do.", "%t. Thodi fresh hawa le lo.", "Goal se %o zyada. Tension nahi, bas yaad dila raha hoon.", "%t. Goal keh raha hai, ab ek pause."],
-      ["%t, zyada %a pe. Thoda break le lo?", "Goal se %o zyada. Aankhon ka khayal rakho.", "%t. Bahar jaake fresh hawa lo.", "%t. Body ko stretch chahiye.", "%o zyada. Kisi dost ko call kar lo?", "%t. Chalo ek asli break lete hain.", "%t. Phone ke bina ek chai?", "%o zyada. Aankhon ne bahut mehnat kar li."],
-      ["%t ho gaye. Bahar ki duniya tumhe miss kar rahi hai.", "%t screen pe. Ab aaram karo, dost.", "%o zyada. Kisi apne ko call kar lo.", "%t. Aankhein sach mein thak gayi hain.", "Goal ka double. Kal naya start.", "%t. Aaj ke liye phone ko bye bolo.", "%t. Tumhe ek break chahiye, sach mein.", "%o zyada. Kuch aisa karo jisse smile aaye."]
+      [
+        "Aaj sirf %t. Badhiya!",
+        "Ab tak %t. Bahut accha chal raha hai.",
+        "Sirf %t. Aankhein thank you bol rahi hain.",
+        "Light day: %t. Aise hi chalne do.",
+        "%t. Life enjoy kar rahe ho, nice.",
+        "%t. Perfect balance.",
+        "%t. Phone ko bhi aaram mil raha hai.",
+        "Aaj %t. Aisa hi hona chahiye."
+      ],
+      [
+        "%t ho gaye. Thoda stretch kar lo.",
+        "%t screen pe. Ek glass paani pi lo.",
+        "%t. Goal ka aadha ho gaya.",
+        "%t. Chhota sa break accha lagega.",
+        "%t. 20 second door kuch dekho, aankhon ko aaram.",
+        "%t ho gaye, zyada %a pe.",
+        "%t. Kandhe thoda stretch maang rahe hain.",
+        "%t. Kisi dost se aamne-saamne mil lo?"
+      ],
+      [
+        "%g ka goal paar. Chhota break?",
+        "%t ho gaye. Aankhon ko aaram chahiye.",
+        "%o zyada. Thoda tehel lo, accha lagega.",
+        "%t. Phone thodi der side mein rakh do.",
+        "Goal kab ka ho gaya. Thumbs ko rest do.",
+        "%t. Thodi fresh hawa le lo.",
+        "Goal se %o zyada. Tension nahi, bas yaad dila raha hoon.",
+        "%t. Goal keh raha hai, ab ek pause."
+      ],
+      [
+        "%t, zyada %a pe. Thoda break le lo?",
+        "Goal se %o zyada. Aankhon ka khayal rakho.",
+        "%t. Bahar jaake fresh hawa lo.",
+        "%t. Body ko stretch chahiye.",
+        "%o zyada. Kisi dost ko call kar lo?",
+        "%t. Chalo ek asli break lete hain.",
+        "%t. Phone ke bina ek chai?",
+        "%o zyada. Aankhon ne bahut mehnat kar li."
+      ],
+      [
+        "%t ho gaye. Bahar ki duniya tumhe miss kar rahi hai.",
+        "%t screen pe. Ab aaram karo, dost.",
+        "%o zyada. Kisi apne ko call kar lo.",
+        "%t. Aankhein sach mein thak gayi hain.",
+        "Goal ka double. Kal naya start.",
+        "%t. Aaj ke liye phone ko bye bolo.",
+        "%t. Tumhe ek break chahiye, sach mein.",
+        "%o zyada. Kuch aisa karo jisse smile aaye."
+      ]
     ],
     "honest": [
-      ["Sirf %t? Suspiciously productive.", "%t. Aise hi rakhna.", "Sirf %t. Tum ho kaun?", "Ab tak %t. Kharab mat karna.", "%t. Abhi tak theek hai.", "%t. Enjoy karo, jab tak chale.", "%t. Proof hai ki tum kar sakte ho.", "%t. Numbers kam hain. Kam hi rakhna."],
-      ["%t ho gaye. %a jeet raha hai.", "%t, aur counting.", "%t. Pata hai yeh kahan ja raha hai.", "%t. Apni limit ka aadha.", "%t. Kya yeh time ka best use hai?", "Already %t. Din abhi baaki hai.", "%t. Bas pooch raha hoon: sach mein enjoy kar rahe ho?", "%t. Aadha goal, gaya."],
-      ["Goal se %o zyada. Goal tumne hi set kiya tha.", "%t. Phir se %a?", "Goal: %g. Tum: %t.", "%t. Goal tumhara hi idea tha.", "%o zyada. Kitni jaldi ho gaya na.", "%t ho gaye. Abhi bhi scroll?", "%g kab ka paar. Bas bata raha hoon.", "%t. Goal miss. Scrolling chalu."],
-      ["%t ho gaye. Ek poori movie. Ya do.", "%o zyada. Thumbs ko union chahiye.", "%t, zyada %a pe. Worth it tha?", "%t. Poora office ka din scroll mein.", "%o zyada. Sach bolun? Accha nahi hai.", "%t. Yaad hai tumhari hobbies hoti thi?", "%t. Yeh time wapas chahiye hoga. Milega nahi.", "%o zyada. Yeh aadat banti ja rahi hai."],
-      ["%t. Ek nayi language seekh lete.", "%t. Battery ne bhi haar maan li.", "%o zyada. Yeh help ki pukaar hai.", "Goal ka double. Impressive, galat tarike se.", "%t. Suraj se zyada screen ne tumhe dekha.", "%t. Ab kuch toh badalna padega.", "%t. Yeh screen time nahi, poori shift hai.", "%o zyada. Kal ke liye naya plan chahiye."]
+      [
+        "Sirf %t? Suspiciously productive.",
+        "%t. Aise hi rakhna.",
+        "Sirf %t. Tum ho kaun?",
+        "Ab tak %t. Kharab mat karna.",
+        "%t. Abhi tak theek hai.",
+        "%t. Enjoy karo, jab tak chale.",
+        "%t. Proof hai ki tum kar sakte ho.",
+        "%t. Numbers kam hain. Kam hi rakhna."
+      ],
+      [
+        "%t ho gaye. %a jeet raha hai.",
+        "%t, aur counting.",
+        "%t. Pata hai yeh kahan ja raha hai.",
+        "%t. Apni limit ka aadha.",
+        "%t. Kya yeh time ka best use hai?",
+        "Already %t. Din abhi baaki hai.",
+        "%t. Bas pooch raha hoon: sach mein enjoy kar rahe ho?",
+        "%t. Aadha goal, gaya."
+      ],
+      [
+        "Goal se %o zyada. Goal tumne hi set kiya tha.",
+        "%t. Phir se %a?",
+        "Goal: %g. Tum: %t.",
+        "%t. Goal tumhara hi idea tha.",
+        "%o zyada. Kitni jaldi ho gaya na.",
+        "%t ho gaye. Abhi bhi scroll?",
+        "%g kab ka paar. Bas bata raha hoon.",
+        "%t. Goal miss. Scrolling chalu."
+      ],
+      [
+        "%t ho gaye. Ek poori movie. Ya do.",
+        "%o zyada. Thumbs ko union chahiye.",
+        "%t, zyada %a pe. Worth it tha?",
+        "%t. Poora office ka din scroll mein.",
+        "%o zyada. Sach bolun? Accha nahi hai.",
+        "%t. Yaad hai tumhari hobbies hoti thi?",
+        "%t. Yeh time wapas chahiye hoga. Milega nahi.",
+        "%o zyada. Yeh aadat banti ja rahi hai."
+      ],
+      [
+        "%t. Ek nayi language seekh lete.",
+        "%t. Battery ne bhi haar maan li.",
+        "%o zyada. Yeh help ki pukaar hai.",
+        "Goal ka double. Impressive, galat tarike se.",
+        "%t. Suraj se zyada screen ne tumhe dekha.",
+        "%t. Ab kuch toh badalna padega.",
+        "%t. Yeh screen time nahi, poori shift hai.",
+        "%o zyada. Kal ke liye naya plan chahiye."
+      ]
     ],
     "savage": [
-      ["%t. Zyada khush mat ho.", "Sirf %t. Main dekh raha hoon.", "%t. Suspicious. Kya chhupa rahe ho?", "%t. Din abhi shuru hua hai, tumhari barbaadi bhi.", "%t. Enjoy karo, zyada der nahi chalega.", "%t. Ek ghante mein crack karoge, pata hai.", "%t. Cute. Dekhte hain kab tak.", "%t. Thumb abhi stretch kar raha hai."],
-      ["%t. %a tumse pyaar nahi karta.", "%t. Tumhare paudhe pyaase hain.", "%t. Scroll bula raha hai. Ignore karo.", "%t. Sharam tak aadha raasta.", "%t. Thumb disaster ke liye warm up kar raha hai.", "%t. Ek reel aur, phir regret.", "%t. Embarrassing hone se pehle rakh do.", "%t. To-do list kone mein baith ke ro rahi hai."],
-      ["%o zyada. Goal sirf suggestion tha shayad.", "%t. Mummy dekhegi toh disappoint hogi.", "%t. Rakh. Do. Phone.", "%o zyada. Goal set hi kyun kiya?", "%t. Discipline ne group left kar diya.", "Goal: %g. Reality: %t. Uff.", "%t. Phone bhi tumse thak gaya.", "%o zyada. Self-control silent mode pe hai."],
-      ["%t. Zyada %a pe. Bahar jaake ghaas chhoo lo.", "%t. Thumbs ne complaint file ki hai.", "%o zyada. Impressive. Galat wale tarike se.", "%t. Algorithm bhi tumse bore ho gaya.", "%t. Future wale tum cringe kar rahe ho.", "%t. Yeh habit nahi, lifestyle hai.", "%t. Gardan raham ki bheekh maang rahi hai.", "%o zyada. Ab phone tumhara maalik hai."],
-      ["%t. Bina salary ki part-time job.", "%t. Kahin ek kitaab ro rahi hai.", "%t, zyada %a pe. Koi control nahi.", "%t. Screen ko tumse rent lena chahiye.", "Goal ka double. Ab phone tumhe use kar raha hai.", "%t. Aankhon ne transfer ki application di hai.", "%t. Sofa ne bhi tumse umeed chhod di.", "%o zyada. Yeh hostage situation hai."]
+      [
+        "%t. Zyada khush mat ho.",
+        "Sirf %t. Main dekh raha hoon.",
+        "%t. Suspicious. Kya chhupa rahe ho?",
+        "%t. Din abhi shuru hua hai, tumhari barbaadi bhi.",
+        "%t. Enjoy karo, zyada der nahi chalega.",
+        "%t. Ek ghante mein crack karoge, pata hai.",
+        "%t. Cute. Dekhte hain kab tak.",
+        "%t. Thumb abhi stretch kar raha hai."
+      ],
+      [
+        "%t. %a tumse pyaar nahi karta.",
+        "%t. Tumhare paudhe pyaase hain.",
+        "%t. Scroll bula raha hai. Ignore karo.",
+        "%t. Sharam tak aadha raasta.",
+        "%t. Thumb disaster ke liye warm up kar raha hai.",
+        "%t. Ek reel aur, phir regret.",
+        "%t. Embarrassing hone se pehle rakh do.",
+        "%t. To-do list kone mein baith ke ro rahi hai."
+      ],
+      [
+        "%o zyada. Goal sirf suggestion tha shayad.",
+        "%t. Mummy dekhegi toh disappoint hogi.",
+        "%t. Rakh. Do. Phone.",
+        "%o zyada. Goal set hi kyun kiya?",
+        "%t. Discipline ne group left kar diya.",
+        "Goal: %g. Reality: %t. Uff.",
+        "%t. Phone bhi tumse thak gaya.",
+        "%o zyada. Self-control silent mode pe hai."
+      ],
+      [
+        "%t. Zyada %a pe. Bahar jaake ghaas chhoo lo.",
+        "%t. Thumbs ne complaint file ki hai.",
+        "%o zyada. Impressive. Galat wale tarike se.",
+        "%t. Algorithm bhi tumse bore ho gaya.",
+        "%t. Future wale tum cringe kar rahe ho.",
+        "%t. Yeh habit nahi, lifestyle hai.",
+        "%t. Gardan raham ki bheekh maang rahi hai.",
+        "%o zyada. Ab phone tumhara maalik hai."
+      ],
+      [
+        "%t. Bina salary ki part-time job.",
+        "%t. Kahin ek kitaab ro rahi hai.",
+        "%t, zyada %a pe. Koi control nahi.",
+        "%t. Screen ko tumse rent lena chahiye.",
+        "Goal ka double. Ab phone tumhe use kar raha hai.",
+        "%t. Aankhon ne transfer ki application di hai.",
+        "%t. Sofa ne bhi tumse umeed chhod di.",
+        "%o zyada. Yeh hostage situation hai."
+      ]
     ],
     "promax": [
-      ["%t. Tumhare acche din bhi suspicious lagte hain.", "Sirf %t? Phone dead hai ya bukhaar hai?", "%t. Celebrate mat karo, history pata hai.", "%t. Ek acchi subah se paap nahi dhulte.", "%t. Thumb abhi warm up kar raha hai, pata hai.", "%t. Abhi tak clean. Parole ka pehla din jaisa.", "%t. Score kam hai. Phir bhi suspect ho.", "%t. Screenshot le liya hai, baad mein baat karenge."],
-      ["%t. Family se zyada phone ne tumhe dekha hai.", "%t. Algorithm tumhe mummy se better jaanta hai.", "%t. Thoda aur, phir tum ek warning story ho.", "%t. Scroll karne ke paise milte toh crorepati hote.", "%t. Attention span building chhod ke ja chuka hai.", "%t. Tumse zyada cardio tumhare thumb ne kiya.", "%t. Free labour ke liye %a tumhe thanks bolta hai.", "%t. Tum ise break kehte ho, phone ise date kehta hai."],
-      ["%o zyada. Apna rule khud toda. Phir se.", "%t. Goal ne divorce maang liya.", "Goal %g, reality %t. Sabse ghatiya speedrun.", "%t. Willpower airplane mode pe hai.", "%o zyada. Charger bhi thak gaya.", "%t. Yeh phone hi tumhari asli full-time job hai.", "Mummy ko call karne ka time nahi, phone ke liye %t hai?", "%t. Screen-time graph aisa stock hai jo kabhi crash nahi hota."],
-      ["%t. Thumb ko employee of the month do.", "%t, zyada %a pe. Unke shareholders tumse pyaar karte hain.", "%o zyada. Tum phone use nahi kar rahe, phone tumhe kar raha hai.", "%t. Ghonghe bhi tumse fast kaam karte hain.", "%t. Dimaag mein ab sirf reels bachi hain.", "%t. Scrolling sport hota toh gold medal tumhara.", "Itna time padhai mein lagaya hota toh IAS ban jaate.", "%o zyada. Tumhare bahaane buffering pe hain."],
-      ["%t. Full-time job. Salary zero. Sad.", "%t. Archaeologists tumhe scroll karte hue dhoondhenge.", "%t. Tech billionaires ne tumhare attention se yacht khareede.", "%t. Tumhe phone ko salary deni chahiye.", "Goal ka double. Legendary. Sharmnaak, par legendary.", "%t. Phone bhi tumse break maang raha hai.", "%t. Aaj dhoop se zyada ads dekhe.", "%o zyada. Zindagi buffering pe hai. Please wait."]
+      [
+        "%t. Tumhare acche din bhi suspicious lagte hain.",
+        "Sirf %t? Phone dead hai ya bukhaar hai?",
+        "%t. Celebrate mat karo, history pata hai.",
+        "%t. Ek acchi subah se paap nahi dhulte.",
+        "%t. Thumb abhi warm up kar raha hai, pata hai.",
+        "%t. Abhi tak clean. Parole ka pehla din jaisa.",
+        "%t. Score kam hai. Phir bhi suspect ho.",
+        "%t. Screenshot le liya hai, baad mein baat karenge."
+      ],
+      [
+        "%t. Family se zyada phone ne tumhe dekha hai.",
+        "%t. Algorithm tumhe mummy se better jaanta hai.",
+        "%t. Thoda aur, phir tum ek warning story ho.",
+        "%t. Scroll karne ke paise milte toh crorepati hote.",
+        "%t. Attention span building chhod ke ja chuka hai.",
+        "%t. Tumse zyada cardio tumhare thumb ne kiya.",
+        "%t. Free labour ke liye %a tumhe thanks bolta hai.",
+        "%t. Tum ise break kehte ho, phone ise date kehta hai."
+      ],
+      [
+        "%o zyada. Apna rule khud toda. Phir se.",
+        "%t. Goal ne divorce maang liya.",
+        "Goal %g, reality %t. Sabse ghatiya speedrun.",
+        "%t. Willpower airplane mode pe hai.",
+        "%o zyada. Charger bhi thak gaya.",
+        "%t. Yeh phone hi tumhari asli full-time job hai.",
+        "Mummy ko call karne ka time nahi, phone ke liye %t hai?",
+        "%t. Screen-time graph aisa stock hai jo kabhi crash nahi hota."
+      ],
+      [
+        "%t. Thumb ko employee of the month do.",
+        "%t, zyada %a pe. Unke shareholders tumse pyaar karte hain.",
+        "%o zyada. Tum phone use nahi kar rahe, phone tumhe kar raha hai.",
+        "%t. Ghonghe bhi tumse fast kaam karte hain.",
+        "%t. Dimaag mein ab sirf reels bachi hain.",
+        "%t. Scrolling sport hota toh gold medal tumhara.",
+        "Itna time padhai mein lagaya hota toh IAS ban jaate.",
+        "%o zyada. Tumhare bahaane buffering pe hain."
+      ],
+      [
+        "%t. Full-time job. Salary zero. Sad.",
+        "%t. Archaeologists tumhe scroll karte hue dhoondhenge.",
+        "%t. Tech billionaires ne tumhare attention se yacht khareede.",
+        "%t. Tumhe phone ko salary deni chahiye.",
+        "Goal ka double. Legendary. Sharmnaak, par legendary.",
+        "%t. Phone bhi tumse break maang raha hai.",
+        "%t. Aaj dhoop se zyada ads dekhe.",
+        "%o zyada. Zindagi buffering pe hai. Please wait."
+      ]
+    ]
+  },
+  "zero": [
+    {
+      "mild": [
+        "Goal: zero. Ab tak %t. Badhiya.",
+        "Sirf %t. Lagbhag phone-free!",
+        "Zero goal, %t hua. Phir bhi accha hai."
+      ],
+      "harsh": [
+        "Goal zero. Tum %t. Abhi se fisal rahe ho.",
+        "%t. Zero matlab zero, bhai.",
+        "Zero goal pe %t. Bold start."
+      ]
+    },
+    {
+      "mild": [
+        "%t ho gaye. Zero goal yaad hai?",
+        "%t screen pe. Ab side mein rakh do?",
+        "Goal zero tha. Tum %t pe ho. Abhi ruk sakte ho."
+      ],
+      "harsh": [
+        "Zero goal. %t use kiya. Maths tumhare against hai.",
+        "%t. Tumne zero rakha tha. Zero.",
+        "Zero goal pe %t. Confidence high tha."
+      ]
+    },
+    {
+      "mild": [
+        "%t ho gaye. Zero goal door ja raha hai.",
+        "%t. Ab ek lamba break lo.",
+        "Plan zero tha. Reality %t hai."
+      ],
+      "harsh": [
+        "%t. Tumhara zero goal lunch tak bhi nahi bacha.",
+        "Goal: zero. Reality: %t. Bade sapne the.",
+        "%t. Zero goal, full-time scroller."
+      ]
+    },
+    {
+      "mild": [
+        "%t ho gaye. Zero bahut peeche reh gaya. Aankhon ko aaram do.",
+        "%t. Kal phir zero try karein?",
+        "Zero goal pe %t. Koi baat nahi, ab rakh do."
+      ],
+      "harsh": [
+        "%t. Zero goal sirf ignore karne ke liye rakha tha?",
+        "%t. Zero goal, hero-level scrolling.",
+        "%t. Tumhare zero goal ki missing report likhi gayi hai."
+      ]
+    },
+    {
+      "mild": [
+        "%t ho gaye. Zero goal kal dekhenge.",
+        "%t. Ab ek asli phone break.",
+        "%t. Aaj ke liye phone ko bye bolo."
+      ],
+      "harsh": [
+        "Zero goal pe %t. Legendary dhakosla.",
+        "%t. Zero goal? Zero self-control.",
+        "%t. Tumhara zero goal ab ek mazaak hai."
+      ]
+    }
+  ],
+  "clean": {
+    "mild": [
+      "Ab tak zero minute. Perfect.",
+      "Abhi kuch nahi. Aise hi rakho."
+    ],
+    "harsh": [
+      "Ab tak zero. Suspicious.",
+      "Abhi tak clean. Main dekh raha hoon."
     ]
   },
   "apps": {
     "instagram": {
-      "mild": ["%d Instagram pe. Aaj ke liye reels kaafi.", "%d Instagram. Feed kal bhi rahega."],
-      "harsh": ["%d Instagram pe. Woh log tumhe yaad bhi nahi karte.", "%d Reels. Attention span ne bag pack kar liya.", "%d Instagram pe. Duniya ke saare dog videos dekh liye.", "%d Instagram. Unki life acchi isliye hai kyunki woh phone pe nahi hain."]
+      "mild": [
+        "%d Instagram pe. Aaj ke liye reels kaafi.",
+        "%d Instagram. Feed kal bhi rahega."
+      ],
+      "harsh": [
+        "%d Instagram pe. Woh log tumhe yaad bhi nahi karte.",
+        "%d Reels. Attention span ne bag pack kar liya.",
+        "%d Instagram pe. Duniya ke saare dog videos dekh liye.",
+        "%d Instagram. Unki life acchi isliye hai kyunki woh phone pe nahi hain."
+      ]
     },
     "youtube": {
-      "mild": ["%d YouTube pe. Baaki baad mein dekh lo.", "%d YouTube. Autoplay zaroori nahi hai."],
-      "harsh": ["%d YouTube pe. Autoplay life plan nahi hai.", "%d YouTube. Ek video ke liye aaye the na?", "%d Shorts. Dimaag ab 60 second ka ho gaya."]
+      "mild": [
+        "%d YouTube pe. Baaki baad mein dekh lo.",
+        "%d YouTube. Autoplay zaroori nahi hai."
+      ],
+      "harsh": [
+        "%d YouTube pe. Autoplay life plan nahi hai.",
+        "%d YouTube. Ek video ke liye aaye the na?",
+        "%d Shorts. Dimaag ab 60 second ka ho gaya."
+      ]
     },
     "whatsapp": {
-      "mild": ["%d WhatsApp pe. Seedha call kar lo?", "%d WhatsApp. Bahut catch up chal raha hai."],
-      "harsh": ["%d WhatsApp pe. Good morning forward karna job nahi hai.", "%d WhatsApp. Group chat tumhare bina bhi zinda rahega.", "%d WhatsApp pe. Typing… ghanton se?"]
+      "mild": [
+        "%d WhatsApp pe. Seedha call kar lo?",
+        "%d WhatsApp. Bahut catch up chal raha hai."
+      ],
+      "harsh": [
+        "%d WhatsApp pe. Good morning forward karna job nahi hai.",
+        "%d WhatsApp. Group chat tumhare bina bhi zinda rahega.",
+        "%d WhatsApp pe. Typing… ghanton se?"
+      ]
     },
     "facebook": {
-      "mild": ["%d Facebook pe. Phir se 2012?", "%d Facebook. Chacha ji ke posts wait kar lenge."],
-      "harsh": ["%d Facebook pe. Phir strangers se behes?", "%d Facebook. Tumhare parents bhi woh app chhod chuke."]
+      "mild": [
+        "%d Facebook pe. Phir se 2012?",
+        "%d Facebook. Chacha ji ke posts wait kar lenge."
+      ],
+      "harsh": [
+        "%d Facebook pe. Phir strangers se behes?",
+        "%d Facebook. Tumhare parents bhi woh app chhod chuke."
+      ]
     },
     "snapchat": {
-      "mild": ["%d Snapchat pe. Streaks bach jayengi, tension mat lo."],
-      "harsh": ["%d Snapchat. Streak tumhare attention span se lambi hai.", "%d Snapchat. Filter yeh screen time fix nahi karega."]
+      "mild": [
+        "%d Snapchat pe. Streaks bach jayengi, tension mat lo."
+      ],
+      "harsh": [
+        "%d Snapchat. Streak tumhare attention span se lambi hai.",
+        "%d Snapchat. Filter yeh screen time fix nahi karega."
+      ]
     },
     "x": {
-      "mild": ["%d X pe. News baad mein bhi buri hi hogi."],
-      "harsh": ["%d X pe. Bots se behes?", "%d X pe. Woh argument kisi ne nahi jeeta."]
+      "mild": [
+        "%d X pe. News baad mein bhi buri hi hogi."
+      ],
+      "harsh": [
+        "%d X pe. Bots se behes?",
+        "%d X pe. Woh argument kisi ne nahi jeeta."
+      ]
     },
     "binge": {
-      "mild": ["%d streaming. Bas ek aur episode, na?", "%d shows. Palak jhapkana mat bhoolo."],
-      "harsh": ["%d binge. Characters ki life tumse better hai.", "%d streaming. 'Are you still watching?' Haan. Afsos.", "%d episodes. Sofa pe tumhara shape ban gaya."]
+      "mild": [
+        "%d streaming. Bas ek aur episode, na?",
+        "%d shows. Palak jhapkana mat bhoolo."
+      ],
+      "harsh": [
+        "%d binge. Characters ki life tumse better hai.",
+        "%d streaming. 'Are you still watching?' Haan. Afsos.",
+        "%d episodes. Sofa pe tumhara shape ban gaya."
+      ]
     },
     "game": {
-      "mild": ["%d gaming. Last match?"],
-      "harsh": ["%d gaming. Rank badha, life nahi.", "%d gaming. NPCs bhi tumse zyada bahar jaate hain.", "%d %a pe. 'Bas ek match aur', sab yahi bolte hain."]
+      "mild": [
+        "%d gaming. Last match?"
+      ],
+      "harsh": [
+        "%d gaming. Rank badha, life nahi.",
+        "%d gaming. NPCs bhi tumse zyada bahar jaate hain.",
+        "%d %a pe. 'Bas ek match aur', sab yahi bolte hain."
+      ]
     }
   },
   "night": {
-    "mild": ["Raat ho gayi. Aaj %t. So jao.", "Bedtime nikal gaya. Aankhon ko aaram chahiye.", "Late night scrolling. Kal thake rahoge."],
-    "harsh": ["Aadhi raat ho gayi. Screen pe kuch accha nahi hai.", "Neend free hai. Tum abhi bhi scroll kar rahe ho.", "Night owl nahi. Phone zombie.", "Kuch ghante mein alarm. All the best.", "Memes bhi so gaye. Ja ke so jao."]
+    "mild": [
+      "Raat ho gayi. Aaj %t. So jao.",
+      "Bedtime nikal gaya. Aankhon ko aaram chahiye.",
+      "Late night scrolling. Kal thake rahoge."
+    ],
+    "harsh": [
+      "Aadhi raat ho gayi. Screen pe kuch accha nahi hai.",
+      "Neend free hai. Tum abhi bhi scroll kar rahe ho.",
+      "Night owl nahi. Phone zombie.",
+      "Kuch ghante mein alarm. All the best.",
+      "Memes bhi so gaye. Ja ke so jao."
+    ]
   },
   "morning": {
-    "mild": ["Good morning. Feed se pehle nashta?", "Morning! Din screen ke bina shuru karo."],
-    "harsh": ["Nashte se pehle phone? Himmat hai.", "Aankh khuli nahi aur scroll shuru.", "Brush bhi nahi kiya na abhi tak?", "Din abhi shuru hua aur tum haar rahe ho."]
+    "mild": [
+      "Good morning. Feed se pehle nashta?",
+      "Morning! Din screen ke bina shuru karo."
+    ],
+    "harsh": [
+      "Nashte se pehle phone? Himmat hai.",
+      "Aankh khuli nahi aur scroll shuru.",
+      "Brush bhi nahi kiya na abhi tak?",
+      "Din abhi shuru hua aur tum haar rahe ho."
+    ]
   },
   "unlocks": {
-    "mild": ["Aaj %u baar unlock kiya. Phone ki demand high hai.", "%u baar phone uthaya. Thoda kam karein?"],
-    "harsh": ["%u baar unlock kiya. Fridge bhi itna nahi khulta.", "%u unlocks. Dhoondh kya rahe ho?", "%u baar. Phone kahin nahi ja raha, relax.", "%u unlocks. Phone se itna pyaar?"]
+    "mild": [
+      "Aaj %u baar unlock kiya. Phone ki demand high hai.",
+      "%u baar phone uthaya. Thoda kam karein?"
+    ],
+    "harsh": [
+      "%u baar unlock kiya. Fridge bhi itna nahi khulta.",
+      "%u unlocks. Dhoondh kya rahe ho?",
+      "%u baar. Phone kahin nahi ja raha, relax.",
+      "%u unlocks. Phone se itna pyaar?"
+    ]
   },
   "equiv": {
-    "mild": ["%t. Kitaab ke %P pages padh lete.", "%t matlab %K km walk. Bas bata raha hoon."],
-    "harsh": ["%t. Interval ke saath %M poori movies.", "%t. %P pages padh sakte the. Tumne captions padhe.", "%t. %E episodes jitna time.", "%t. %K km chal sakte the. Tum charger tak chale."]
+    "mild": [
+      "%t. Kitaab ke %P pages padh lete.",
+      "%t matlab %K km walk. Bas bata raha hoon."
+    ],
+    "harsh": [
+      "%t. Interval ke saath %M poori movies.",
+      "%t. %P pages padh sakte the. Tumne captions padhe.",
+      "%t. %E episodes jitna time.",
+      "%t. %K km chal sakte the. Tum charger tak chale."
+    ]
   },
   "streak": {
-    "mild": ["%s din goal ke andar. Proud of you!", "%s-day streak. Aise hi chalao."],
-    "harsh": ["%s-day streak. Tod ke dikhao, phir dekhna.", "%s din clean. Ek bura scroll aur sab khatam."]
+    "mild": [
+      "%s din goal ke andar. Proud of you!",
+      "%s-day streak. Aise hi chalao."
+    ],
+    "harsh": [
+      "%s-day streak. Tod ke dikhao, phir dekhna.",
+      "%s din clean. Ek bura scroll aur sab khatam."
+    ]
   },
   "streak_broken": {
-    "mild": ["%s-day streak thi. Kal naya start."],
-    "harsh": ["%s-day streak iske liye tod di?", "%s-day streak gayi. Worth it tha shayad.", "%s din ka discipline. Thumb ne barbaad kar diya."]
+    "mild": [
+      "%s-day streak thi. Kal naya start."
+    ],
+    "harsh": [
+      "%s-day streak iske liye tod di?",
+      "%s-day streak gayi. Worth it tha shayad.",
+      "%s din ka discipline. Thumb ne barbaad kar diya."
+    ]
   },
   "report": {
-    "A": ["Grade A. Aaj phone tumhe pehchaanta bhi nahi.", "A. Rare. Frame karwa lo."],
-    "B": ["B. Bura nahi. Great bhi nahi. Theek hai.", "B. Goal ke paas. Kal aur better."],
-    "C": ["C. Goal paar. Average insaan wala kaam.", "C. Mid. Ekdum mid."],
-    "D": ["D. Thumb ne aaj overtime kiya.", "D. Algorithm proud hai. Aur koi nahi."],
-    "F": ["F. Phone jeeta. Tum haare.", "F. Aaj ka din screen-time documentary tha."]
+    "A": [
+      "Grade A. Aaj phone tumhe pehchaanta bhi nahi.",
+      "A. Rare. Frame karwa lo."
+    ],
+    "B": [
+      "B. Bura nahi. Great bhi nahi. Theek hai.",
+      "B. Goal ke paas. Kal aur better."
+    ],
+    "C": [
+      "C. Goal paar. Average insaan wala kaam.",
+      "C. Mid. Ekdum mid."
+    ],
+    "D": [
+      "D. Thumb ne aaj overtime kiya.",
+      "D. Algorithm proud hai. Aur koi nahi."
+    ],
+    "F": [
+      "F. Phone jeeta. Tum haare.",
+      "F. Aaj ka din screen-time documentary tha."
+    ]
   },
   "report_title": "Aaj ka report card: %G",
   "report_summary": "%t screen time · %u unlocks · sabse zyada: %a (%d)",

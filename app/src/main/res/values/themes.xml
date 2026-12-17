@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.GuiltTrip" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#FF5A4E</item>
+        <item name="android:colorPrimary">#0F0F12</item>
+        <item name="android:colorPrimaryDark">#0F0F12</item>
+        <item name="android:colorControlActivated">#FF5A4E</item>
+        <item name="android:colorControlNormal">#6B6B78</item>
+        <item name="android:windowBackground">#0F0F12</item>
+        <item name="android:statusBarColor">#0F0F12</item>
+        <item name="android:navigationBarColor">#0F0F12</item>
+        <item name="android:textColorPrimary">#F4F4F7</item>
+        <item name="android:textColorSecondary">#9C9CA8</item>
+        <item name="android:textColorHint">#6B6B78</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+</resources>

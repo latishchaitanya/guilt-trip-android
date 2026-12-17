@@ -36,6 +36,11 @@ public final class Guilt {
 
     private Guilt() {}
 
+    /** "2h 30m", or "zero" for a zero goal. */
+    public static String goalText(long goalMs) {
+        return goalMs <= 0 ? "zero" : ScreenTime.format(goalMs);
+    }
+
     public static int tier(long totalMs, long goalMs) {
         return RoastPicker.tier(totalMs, goalMs);
     }
@@ -97,12 +102,16 @@ public final class Guilt {
             for (int i = 0; i < arr.length(); i++) levels.add(strings(arr.getJSONArray(i)));
             b.tiers.put(tone, levels);
         }
+        JSONArray zero = o.optJSONArray("zero");
+        if (zero != null) {
+            for (int i = 0; i < zero.length(); i++) b.zero.add(mildHarsh(zero.getJSONObject(i)));
+        }
         JSONObject apps = o.getJSONObject("apps");
         for (Iterator<String> it = apps.keys(); it.hasNext(); ) {
             String k = it.next();
             b.apps.put(k, mildHarsh(apps.getJSONObject(k)));
         }
-        for (String k : new String[]{"night", "morning", "unlocks", "equiv", "streak", "streak_broken"}) {
+        for (String k : new String[]{"clean", "night", "morning", "unlocks", "equiv", "streak", "streak_broken"}) {
             if (o.has(k)) b.extras.put(k, mildHarsh(o.getJSONObject(k)));
         }
         JSONObject rep = o.getJSONObject("report");

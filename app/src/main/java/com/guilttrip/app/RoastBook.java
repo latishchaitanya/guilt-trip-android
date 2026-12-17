@@ -11,6 +11,8 @@ final class RoastBook {
 
     /** tone -> 5 tiers -> lines */
     final Map<String, List<List<String>>> tiers = new HashMap<>();
+    /** Zero-goal mode: 5 levels -> "mild"/"harsh" -> lines */
+    final List<Map<String, List<String>>> zero = new ArrayList<>();
     /** app key -> "mild"/"harsh" -> lines */
     final Map<String, Map<String, List<String>>> apps = new HashMap<>();
     /** night, morning, unlocks, equiv, streak, streak_broken -> "mild"/"harsh" -> lines */
@@ -24,6 +26,11 @@ final class RoastBook {
     List<String> tier(int tone, int tier) {
         List<List<String>> t = tiers.get(TONES[Math.max(0, Math.min(3, tone))]);
         return t == null || tier >= t.size() ? new ArrayList<>() : t.get(tier);
+    }
+
+    List<String> zero(int tier, boolean mild) {
+        if (tier >= zero.size()) return new ArrayList<>();
+        return zero.get(tier).getOrDefault(mild ? "mild" : "harsh", new ArrayList<>());
     }
 
     List<String> app(String key, boolean mild) {

@@ -33,6 +33,9 @@ public final class Prefs {
     public static boolean onlyOverGoal(Context c) { return p(c).getBoolean("only_over", false); }
     public static void setOnlyOverGoal(Context c, boolean v) { p(c).edit().putBoolean("only_over", v).apply(); }
 
+    public static boolean setupDone(Context c) { return p(c).getBoolean("setup_done", false); }
+    public static void setSetupDone(Context c, boolean v) { p(c).edit().putBoolean("setup_done", v).apply(); }
+
     public static boolean enabled(Context c) { return p(c).getBoolean("enabled", false); }
     public static void setEnabled(Context c, boolean v) { p(c).edit().putBoolean("enabled", v).apply(); }
 
