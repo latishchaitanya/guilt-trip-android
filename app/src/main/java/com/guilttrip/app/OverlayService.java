@@ -203,7 +203,7 @@ public class OverlayService extends Service {
         underGoal = r.totalMs < goalMs;
 
         setNotification(ScreenTime.format(r.totalMs) + " today · " + r.unlocks + " unlocks · goal "
-                + ScreenTime.format(goalMs));
+                + Guilt.goalText(goalMs));
 
         String msg = Guilt.message(this, r);
         int tier = Guilt.tier(r.totalMs, goalMs);

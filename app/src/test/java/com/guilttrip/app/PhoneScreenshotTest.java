@@ -1,0 +1,126 @@
+package com.guilttrip.app;
+
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+
+import com.android.ide.common.rendering.api.SessionParams;
+import com.guilttrip.app.ui.AllowListScreen;
+import com.guilttrip.app.ui.DashboardScreen;
+import com.guilttrip.app.ui.SetupScreen;
+
+import org.junit.Rule;
+import org.junit.Test;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+
+import app.cash.paparazzi.DeviceConfig;
+import app.cash.paparazzi.EnvironmentKt;
+import app.cash.paparazzi.Paparazzi;
+
+/** Phone-sized screenshots (what you see without scrolling), used in the README. */
+public class PhoneScreenshotTest {
+
+    @Rule public Paparazzi paparazzi = new Paparazzi(EnvironmentKt.detectEnvironment(), DeviceConfig.PIXEL_5,
+            "Theme.GuiltTrip", SessionParams.RenderingMode.NORMAL);
+
+    private static final long M = 60_000L;
+
+    private DashboardScreen.State dash(long total, int tone, boolean enabled, String pill) {
+        DashboardScreen.State s = new DashboardScreen.State();
+        s.hasData = true;
+        s.totalMs = total;
+        s.goalMs = 120 * M;
+        s.tier = Guilt.tier(total, s.goalMs);
+        s.tierColor = Guilt.TIER_COLORS[s.tier];
+        s.unlocks = 64;
+        s.streak = 3;
+        s.topApp = "Instagram";
+        s.topAppMs = 72 * M;
+        s.pillText = pill;
+        s.lang = 0;
+        s.tone = tone;
+        s.rotate = 1;
+        s.allowCount = 18;
+        s.enabled = enabled;
+        s.ready = true;
+        s.protectedBg = true;
+        s.allPermissions = true;
+        s.version = "0.3.1";
+        return s;
+    }
+
+    private DashboardScreen.Actions noop() {
+        return new DashboardScreen.Actions() {
+            public void onLanguage(int i) {} public void onTone(int i) {} public void onRotate(int i) {}
+            public void onGoalChanging(int m) {} public void onGoalChanged(int m) {} public void onOnlyOver(boolean on) {}
+            public void onAllowList() {} public void onReportPreview() {} public void onBackground() {}
+            public void onPermissions() {} public void onToggle() {} public void onShuffle() {}
+        };
+    }
+
+    @Test public void dashboardOverGoal() {
+        DashboardScreen d = new DashboardScreen(paparazzi.getContext(), noop());
+        d.bind(dash(190 * M, 3, true, "3h 10m. Your goal called. It wants a divorce."));
+        paparazzi.snapshot(d.view(), "dashboard_over_goal", 0L);
+    }
+
+    @Test public void dashboardUnderGoal() {
+        DashboardScreen d = new DashboardScreen(paparazzi.getContext(), noop());
+        DashboardScreen.State s = dash(48 * M, 0, false, "Only 48m. Your eyes say thank you.");
+        s.lang = 1;
+        s.streak = 5;
+        s.topApp = "WhatsApp";
+        s.topAppMs = 21 * M;
+        s.unlocks = 19;
+        d.bind(s);
+        paparazzi.snapshot(d.view(), "dashboard_under_goal", 0L);
+    }
+
+    @Test public void dashboardZeroGoal() {
+        DashboardScreen d = new DashboardScreen(paparazzi.getContext(), noop());
+        DashboardScreen.State s = dash(70 * M, 2, true, "Goal: zero. Reality: 1h 10m. Bade sapne the.");
+        s.goalMs = 0;
+        s.tier = Guilt.tier(s.totalMs, 0);
+        s.tierColor = Guilt.TIER_COLORS[s.tier];
+        s.lang = 2;
+        s.streak = 0;
+        d.bind(s);
+        paparazzi.snapshot(d.view(), "dashboard_zero_goal", 0L);
+    }
+
+    @Test public void setupFirstRun() {
+        SetupScreen sc = new SetupScreen(paparazzi.getContext(), new SetupScreen.Actions() {
+            public void onUsage() {} public void onOverlay() {} public void onNotifications() {}
+            public void onBackground() {} public void onBrand() {} public void onContinue() {}
+        });
+        SetupScreen.State s = new SetupScreen.State();
+        s.usage = true;
+        s.brand = "Xiaomi";
+        s.brandSteps = KeepAlive.brandSteps().isEmpty()
+                ? "Turn on Autostart for Guilt Trip, then set Battery saver to \"No restrictions\"." : KeepAlive.brandSteps();
+        sc.bind(s);
+        paparazzi.snapshot(sc.view(), "setup", 0L);
+    }
+
+    @Test public void allowList() {
+        Context c = paparazzi.getContext();
+        String[][] apps = {{"Amazon Music", "#00A8E1"}, {"Google Maps", "#34A853"}, {"Phone", "#1A73E8"},
+                {"PhonePe", "#5F259F"}, {"Spotify", "#1DB954"}, {"Chrome", "#FBBC04"}, {"Instagram", "#E1306C"},
+                {"Netflix", "#E50914"}, {"WhatsApp", "#25D366"}, {"YouTube", "#FF0000"}};
+        List<AllowListScreen.App> list = new ArrayList<>();
+        for (String[] a : apps) {
+            GradientDrawable d = new GradientDrawable();
+            d.setColor(android.graphics.Color.parseColor(a[1]));
+            d.setCornerRadius(28);
+            list.add(new AllowListScreen.App(a[0], a[0], d));
+        }
+        AllowListScreen s = new AllowListScreen(c, list,
+                new HashSet<>(Arrays.asList("Amazon Music", "Google Maps", "Phone", "PhonePe", "Spotify")),
+                new AllowListScreen.Actions() { public void onBack() {} public void onChanged() {} });
+        paparazzi.snapshot(s.view(), "allow_list", 0L);
+    }
+}
