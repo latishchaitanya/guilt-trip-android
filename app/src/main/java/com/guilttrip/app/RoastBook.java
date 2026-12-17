@@ -1,0 +1,38 @@
+package com.guilttrip.app;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/** All the roasts for one language, as loaded from assets/roasts/<lang>.json. Plain Java. */
+final class RoastBook {
+    static final String[] TONES = {"gentle", "honest", "savage", "promax"};
+
+    /** tone -> 5 tiers -> lines */
+    final Map<String, List<List<String>>> tiers = new HashMap<>();
+    /** app key -> "mild"/"harsh" -> lines */
+    final Map<String, Map<String, List<String>>> apps = new HashMap<>();
+    /** night, morning, unlocks, equiv, streak, streak_broken -> "mild"/"harsh" -> lines */
+    final Map<String, Map<String, List<String>>> extras = new HashMap<>();
+    /** grade letter -> lines */
+    final Map<String, List<String>> report = new HashMap<>();
+    String reportTitle = "%G";
+    String reportSummary = "%t · %u";
+    String reportSummaryNoApp = "%t · %u";
+
+    List<String> tier(int tone, int tier) {
+        List<List<String>> t = tiers.get(TONES[Math.max(0, Math.min(3, tone))]);
+        return t == null || tier >= t.size() ? new ArrayList<>() : t.get(tier);
+    }
+
+    List<String> app(String key, boolean mild) {
+        Map<String, List<String>> m = apps.get(key);
+        return m == null ? new ArrayList<>() : m.getOrDefault(mild ? "mild" : "harsh", new ArrayList<>());
+    }
+
+    List<String> extra(String name, boolean mild) {
+        Map<String, List<String>> m = extras.get(name);
+        return m == null ? new ArrayList<>() : m.getOrDefault(mild ? "mild" : "harsh", new ArrayList<>());
+    }
+}
