@@ -60,6 +60,10 @@ public class ReportReceiver extends BroadcastReceiver {
                 .setStyle(new Notification.BigTextStyle().bigText(rep[1] + "\n" + rep[2]))
                 .setContentIntent(open)
                 .setAutoCancel(true)
+                .addAction(new Notification.Action.Builder(null, "Share my roast",
+                        PendingIntent.getActivity(c, 11, new Intent(c, MainActivity.class)
+                                        .setAction(MainActivity.ACTION_SHARE),
+                                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT)).build())
                 .build();
         nm.notify(NOTIF_ID, n);
     }

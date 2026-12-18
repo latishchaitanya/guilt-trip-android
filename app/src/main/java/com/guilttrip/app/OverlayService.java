@@ -26,7 +26,14 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowManager;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.widget.TextView;
+
+import com.guilttrip.app.ui.GateScreen;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Keeps the guilt pill on screen, just below the status bar, over every app.
@@ -37,6 +44,8 @@ import android.widget.TextView;
  *  - Each 30-second update only reads what's new (see ScreenTime).
  *  - The pill and the notification are only redrawn when their text actually changes.
  *  - The pill hides in landscape and when an app goes full screen (videos, games).
+ *  - Only while you're over your goal (or an app is over its limit) does it watch app
+ *    switches closely (every 2 s), for the "Are you sure?" screen. Otherwise every 30 s.
  */
 public class OverlayService extends Service {
 
@@ -48,6 +57,9 @@ public class OverlayService extends Service {
     private static final int NOTIF_ID = 1;
     private static final long TICK_MS = 30_000L;
     private static final long SNOOZE_MS = 15 * 60_000L;
+    private static final long GATE_POLL_MS = 2_000L;
+    /** After "Open anyway", leave that app alone for this long. */
+    private static final long GATE_ALLOW_MS = 10 * 60_000L;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private WindowManager wm;
@@ -63,6 +75,22 @@ public class OverlayService extends Service {
     private String shownText;   // what the pill currently says
     private int shownTier = -1;
     private String notifText;   // what the notification currently says
+    private boolean eventShowing; // a challenge message is on the pill
+
+    // "Are you sure?" screen
+    private boolean gateWatch;            // over goal or over a limit: watch app switches
+    private String lastPkg;               // app on screen at the previous check
+    private String gatedPkg;              // app the gate is currently covering
+    private GateScreen gate;
+    private View gateView;
+    private final Map<String, Long> allowedUntil = new HashMap<>();
+
+    private final Runnable gatePoll = new Runnable() {
+        @Override public void run() {
+            checkForeground();
+            if (ticking && (gateWatch || gateView != null)) handler.postDelayed(this, GATE_POLL_MS);
+        }
+    };
 
     private final Runnable tick = new Runnable() {
         @Override public void run() {
@@ -75,10 +103,13 @@ public class OverlayService extends Service {
         @Override public void onReceive(Context c, Intent i) {
             String a = i.getAction();
             if (Intent.ACTION_SCREEN_OFF.equals(a)) {
+                Challenge.onScreenOff(c);
                 stopTicking();
             } else if (Intent.ACTION_USER_PRESENT.equals(a)) {
+                if (Challenge.onUnlock(c)) buzz(new long[]{0, 60, 80, 60});
                 startTicking(); // unlocked
             } else if (Intent.ACTION_SCREEN_ON.equals(a) && !isLocked()) {
+                if (Challenge.onUnlock(c)) buzz(new long[]{0, 60, 80, 60});
                 startTicking(); // screen on with no lock screen (e.g. no PIN set)
             }
         }
@@ -180,8 +211,12 @@ public class OverlayService extends Service {
     private void stopTicking() {
         ticking = false;
         handler.removeCallbacks(tick);
+        handler.removeCallbacks(gatePoll);
+        hideGate();
         hidePill();
         detachDetector();
+        lastPkg = null;
+        gateWatch = false; // re-evaluated on the next unlock
     }
 
     private boolean isLocked() {
@@ -198,16 +233,24 @@ public class OverlayService extends Service {
             setNotification("Needs permissions. Open Guilt Trip to fix.");
             return;
         }
-        long goalMs = Prefs.goalMinutes(this) * 60_000L;
         ScreenTime.Result r = ScreenTime.today(this);
+        render(r);
+        updateGateWatch(r);
+    }
+
+    /** Puts today's numbers and the current roast on the pill and notification. */
+    private void render(ScreenTime.Result r) {
+        long goalMs = Prefs.goalMinutes(this) * 60_000L;
         underGoal = r.totalMs < goalMs;
+        eventShowing = Challenge.pillEvent(this) != null;
 
         setNotification(ScreenTime.format(r.totalMs) + " today · " + r.unlocks + " unlocks · goal "
                 + Guilt.goalText(goalMs));
 
         String msg = Guilt.message(this, r);
         int tier = Guilt.tier(r.totalMs, goalMs);
-        if (!msg.equals(shownText)) {          // skip redraw if nothing changed
+        boolean changed = !msg.equals(shownText);
+        if (changed) {                         // skip redraw if nothing changed
             pill.setText(msg);
             shownText = msg;
         }
@@ -216,6 +259,8 @@ public class OverlayService extends Service {
             shownTier = tier;
         }
         applyVisibility();
+        if (changed && tier >= 3 && Prefs.pulseEnabled(this)) pulse(tier == 4 ? 4 : 2);
+        maybeBuzzForLevel(tier);
     }
 
     /** One place that decides whether the pill should be on screen right now. */
@@ -225,8 +270,142 @@ public class OverlayService extends Service {
                 && System.currentTimeMillis() >= snoozeUntil
                 && !landscape
                 && !fullscreen
-                && !(Prefs.onlyOverGoal(this) && underGoal);
+                && !(Prefs.onlyOverGoal(this) && underGoal && !eventShowing);
         if (show) showPill(); else hidePill();
+    }
+
+    // ---------- escalation: pulse and vibrate ----------
+
+    /** Fades the pill in and out a few times when a harsh new roast lands. */
+    private void pulse(int times) {
+        if (!pillAttached) return;
+        pill.animate().cancel();
+        pulseStep(times * 2);
+    }
+
+    private void pulseStep(int left) {
+        if (left <= 0 || !pillAttached) { pill.setAlpha(1f); return; }
+        pill.animate().alpha(left % 2 == 0 ? 0.35f : 1f).setDuration(260)
+                .withEndAction(() -> pulseStep(left - 1)).start();
+    }
+
+    /** One buzz when you cross your goal, a longer one at double. Once a day each. */
+    private void maybeBuzzForLevel(int tier) {
+        if (!Prefs.vibrateEnabled(this)) return;
+        long day = ScreenTime.startOfToday();
+        int done = Prefs.buzzedLevel(this, day);
+        if (tier >= 4 && done < 4) {
+            buzz(new long[]{0, 400, 120, 400});
+            Prefs.setBuzzedLevel(this, day, 4);
+        } else if (tier >= 2 && done < 2) {
+            buzz(new long[]{0, 120, 100, 120});
+            Prefs.setBuzzedLevel(this, day, 2);
+        }
+    }
+
+    private void buzz(long[] pattern) {
+        try {
+            Vibrator v = getSystemService(Vibrator.class);
+            if (v != null && v.hasVibrator()) v.vibrate(VibrationEffect.createWaveform(pattern, -1));
+        } catch (Exception ignored) {}
+    }
+
+    // ---------- "Are you sure?" screen ----------
+
+    /** Watch app switches closely only while it matters: over goal, or an app over its limit. */
+    private void updateGateWatch(ScreenTime.Result r) {
+        boolean watch = false;
+        if (Prefs.gateEnabled(this)) {
+            watch = overGoalForGate(r);
+            if (!watch) {
+                for (Map.Entry<String, Integer> e : Prefs.appLimits(this).entrySet()) {
+                    if (r.appMs(e.getKey()) > e.getValue() * 60_000L) { watch = true; break; }
+                }
+            }
+        }
+        boolean was = gateWatch;
+        gateWatch = watch;
+        if (watch && !was && ticking) {
+            lastPkg = r.curPkg; // don't gate the app that's already open
+            handler.removeCallbacks(gatePoll);
+            handler.postDelayed(gatePoll, GATE_POLL_MS);
+        }
+    }
+
+    private boolean overGoalForGate(ScreenTime.Result r) {
+        long goalMs = Prefs.goalMinutes(this) * 60_000L;
+        return goalMs > 0 ? r.totalMs > goalMs : r.totalMs >= 15 * 60_000L;
+    }
+
+    /** Called every 2 s while watching: reacts when you switch to a different app. */
+    private void checkForeground() {
+        if (!ScreenTime.hasUsageAccess(this)) return;
+        ScreenTime.Result r = ScreenTime.today(this);
+        String pkg = r.curPkg;
+        if (gateView != null && !gatedPkg.equals(pkg)) hideGate(); // you left that app anyway
+        if (pkg != null && !pkg.equals(lastPkg)) {
+            lastPkg = pkg;
+            render(r);                 // new app: the pill reacts straight away
+            if (gateView == null && shouldGate(r)) showGate(r);
+        }
+        updateGateWatch(r);
+    }
+
+    private boolean shouldGate(ScreenTime.Result r) {
+        if (!Prefs.gateEnabled(this) || r.curPkg == null || r.curPkg.equals(getPackageName())) return false;
+        Long until = allowedUntil.get(r.curPkg);
+        if (until != null && System.currentTimeMillis() < until) return false;
+        Integer lim = Prefs.appLimits(this).get(r.curPkg);
+        if (lim != null && r.curAppMs > lim * 60_000L) return true;            // this app is over its limit
+        boolean timeSink = r.curKey != null && !"whatsapp".equals(r.curKey);   // social, video, games
+        return timeSink && overGoalForGate(r);
+    }
+
+    private void showGate(ScreenTime.Result r) {
+        String[] text = Guilt.gate(this, r); // {title, line}
+        long goalMs = Prefs.goalMinutes(this) * 60_000L;
+        int tier = Guilt.tier(r.totalMs, goalMs);
+        String stats = "Today " + ScreenTime.format(r.totalMs) + "  ·  goal " + Guilt.goalText(goalMs);
+        String pkg = r.curPkg;
+        String name = r.curLabel != null ? r.curLabel : "this app";
+        gate = new GateScreen(this, name, text[0], text[1], stats, Guilt.TIER_COLORS[Math.max(tier, 2)],
+                new GateScreen.Actions() {
+                    @Override public void onLeave() {
+                        hideGate();
+                        try {
+                            startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        } catch (Exception ignored) {}
+                    }
+                    @Override public void onOpenAnyway() {
+                        allowedUntil.put(pkg, System.currentTimeMillis() + GATE_ALLOW_MS);
+                        hideGate();
+                    }
+                });
+        WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
+                WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                PixelFormat.TRANSLUCENT);
+        try {
+            gateView = gate.view();
+            gatedPkg = pkg;
+            wm.addView(gateView, lp);
+            gate.start();
+            buzz(new long[]{0, 40});
+        } catch (Exception e) {
+            gateView = null;
+            gatedPkg = null;
+        }
+    }
+
+    private void hideGate() {
+        if (gateView == null) return;
+        if (gate != null) gate.stop();
+        try { wm.removeView(gateView); } catch (Exception ignored) {}
+        gateView = null;
+        gate = null;
+        gatedPkg = null;
     }
 
     // ---------- the pill ----------

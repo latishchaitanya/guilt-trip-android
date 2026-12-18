@@ -17,6 +17,10 @@ final class RoastBook {
     final Map<String, Map<String, List<String>>> apps = new HashMap<>();
     /** night, morning, unlocks, equiv, streak, streak_broken -> "mild"/"harsh" -> lines */
     final Map<String, Map<String, List<String>>> extras = new HashMap<>();
+    /** Doomscroll lines for specific apps: app key -> "mild"/"harsh" -> lines */
+    final Map<String, Map<String, List<String>>> doomApps = new HashMap<>();
+    String gateTitleGoal = "%o", gateTitleZero = "%t", gateTitleLimit = "%c";
+    final List<String> shareText = new ArrayList<>();
     /** grade letter -> lines */
     final Map<String, List<String>> report = new HashMap<>();
     String reportTitle = "%G";
@@ -35,6 +39,11 @@ final class RoastBook {
 
     List<String> app(String key, boolean mild) {
         Map<String, List<String>> m = apps.get(key);
+        return m == null ? new ArrayList<>() : m.getOrDefault(mild ? "mild" : "harsh", new ArrayList<>());
+    }
+
+    List<String> doomApp(String key, boolean mild) {
+        Map<String, List<String>> m = doomApps.get(key);
         return m == null ? new ArrayList<>() : m.getOrDefault(mild ? "mild" : "harsh", new ArrayList<>());
     }
 

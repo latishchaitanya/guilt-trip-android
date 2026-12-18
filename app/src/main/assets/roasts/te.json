@@ -10,7 +10,8 @@
         "%t matrame. Life ni enjoy chestunnav, nice.",
         "%t. Balance perfect ga undi.",
         "%t. Phone ki kuda manchi rest dorikindi.",
-        "Ivvala %t. Ilaage undali."
+        "Ivvala %t. Ilaage undali.",
+        "Inthavaraku %t. Prashantamaina roju neeku suit avtundi."
       ],
       [
         "%t ayindi. Konchem stretch cheyyi.",
@@ -20,7 +21,8 @@
         "%t. 20 seconds dooranga edaina choodu, kallaki rest.",
         "%t ayindi, ekkuva %a lone.",
         "%t. Bhujalu konchem stretch adugutunnayi.",
-        "%t. Oka friend ni direct ga kalisi matladochu kada?"
+        "%t. Oka friend ni direct ga kalisi matladochu kada?",
+        "%t. Inko scroll mundu konchem nadavochu kada?"
       ],
       [
         "%g goal daatesav. Chinna break teesukundama?",
@@ -30,7 +32,8 @@
         "Goal eppudo ayipoyindi. Thumbs ki rest ivvu.",
         "%t. Konchem fresh air teesko.",
         "Goal kanna %o ekkuva. Tension ledu, just gurthu chestunna.",
-        "%t. Goal cheptondi, ippudu oka pause."
+        "%t. Goal cheptondi, ippudu oka pause.",
+        "Goal kanna %o ekkuva. Ippudu oka stretch bagunttundi."
       ],
       [
         "%t ayindi, ekkuva %a lone. Konchem break teesko?",
@@ -40,7 +43,8 @@
         "%o ekkuva. Friend ki call cheyyochu kada?",
         "%t. Oka nijamaina break teesukundam.",
         "%t. Phone lekunda oka chai?",
-        "%o ekkuva. Nee kallu chala kashtapaddayi."
+        "%o ekkuva. Nee kallu chala kashtapaddayi.",
+        "%t ayindi. Nee kallaki nijamaina break kavali."
       ],
       [
         "%t ayindi. Bayata prapancham ninnu miss avtondi.",
@@ -50,7 +54,8 @@
         "Goal ki double ayindi. Repu kotha start.",
         "%t. Ivvalatiki phone ki bye cheppu.",
         "%t. Neeku oka break kavali, nijamga.",
-        "%o ekkuva. Navvu teppinche edaina pani cheyyi."
+        "%o ekkuva. Navvu teppinche edaina pani cheyyi.",
+        "%t. Phone pakkana petti neekosam edaina manchi pani cheyyi."
       ]
     ],
     "honest": [
@@ -62,7 +67,8 @@
         "%t. Ippatiki okay.",
         "%t. Enjoy cheyyi, eppativaraku untado chuddam.",
         "%t. Nuvvu cheyyagalav ani proof.",
-        "%t. Numbers takkuva. Alaage unchu."
+        "%t. Numbers takkuva. Alaage unchu.",
+        "%t. Takkuva effort, ekkuva respect."
       ],
       [
         "%t ayindi. %a gelustondi.",
@@ -72,7 +78,8 @@
         "%t. Idi time ki best use aa?",
         "Appude %t. Roju inka aipoledu.",
         "%t. Just adugutunna: nijamga enjoy chestunnava?",
-        "%t. Nee goal lo sagam, gone."
+        "%t. Nee goal lo sagam, gone.",
+        "%t. Nuvvu anukunnadaani kanna fast ga kharchu chestunnav."
       ],
       [
         "Goal kanna %o ekkuva. Aa goal pettindi nuvve.",
@@ -82,7 +89,8 @@
         "%o ekkuva. Entha fast ayipoyindo chudu.",
         "%t ayindi. Inka scroll chestunnava?",
         "%g eppudo daatesav. Just cheptunna.",
-        "%t. Goal miss. Scrolling continue."
+        "%t. Goal miss. Scrolling continue.",
+        "%o ekkuva. Goal kadaledu. Nuvve kadilav."
       ],
       [
         "%t ayindi. Oka full movie. Leda rendu.",
@@ -92,7 +100,8 @@
         "%o ekkuva. Honest ga cheppali ante, bagaledu.",
         "%t. Neeku hobbies undevi, gurtunnaya?",
         "%t. Ee time malli kavali anipistundi. Raadu.",
-        "%o ekkuva. Idi alavaatu avtondi."
+        "%o ekkuva. Idi alavaatu avtondi.",
+        "%t. Oka long flight antha scroll."
       ],
       [
         "%t. Oka kotha language nerchukune vaadivi.",
@@ -102,7 +111,8 @@
         "%t. Suryudu kanna screen ninnu ekkuva chusindi.",
         "%t. Edo okati marali ika.",
         "%t. Idi screen time kaadu, full shift.",
-        "%o ekkuva. Repu kotha plan kavali."
+        "%o ekkuva. Repu kotha plan kavali.",
+        "%t. Ippudu phone eh main character."
       ]
     ],
     "savage": [
@@ -114,7 +124,8 @@
         "%t. Enjoy cheyyi, ekkuva sepu undadu.",
         "%t. Oka gantalo crack avtav, naaku telusu.",
         "%t. Cute. Chuddam entha sepu untavo.",
-        "%t. Nee thumb ippude stretch chestondi."
+        "%t. Nee thumb ippude stretch chestondi.",
+        "%t. Nee thumb kuda confuse ayindi."
       ],
       [
         "%t. %a ninnu thirigi love cheyyadu ra.",
@@ -124,7 +135,8 @@
         "%t. Nee thumb disaster ki warm up avtondi.",
         "%t. Inko reel, tarvata regret.",
         "%t. Embarrassing avvakamunde pakkana pettu.",
-        "%t. Nee to-do list mulana koorchuni edustondi."
+        "%t. Nee to-do list mulana koorchuni edustondi.",
+        "%t. Nee attention EMI lo undi."
       ],
       [
         "%o ekkuva. Nee goal just suggestion anukunta.",
@@ -134,7 +146,8 @@
         "%t. Discipline group nundi left ayyindi.",
         "Goal: %g. Reality: %t. Ayyo.",
         "%t. Nee phone kuda neetho tired ayipoyindi.",
-        "%o ekkuva. Nee self-control silent mode lo undi."
+        "%o ekkuva. Nee self-control silent mode lo undi.",
+        "%o ekkuva. Goal mulana koorchuni edustondi."
       ],
       [
         "%t. Ekkuva %a lone. Bayataki velli gaddi touch chey.",
@@ -144,7 +157,8 @@
         "%t. Future nuvvu ippudu cringe avtunnav.",
         "%t. Idi habit kaadu, lifestyle.",
         "%t. Nee meda daya adugutondi.",
-        "%o ekkuva. Ippudu phone ninnu own chestondi."
+        "%o ekkuva. Ippudu phone ninnu own chestondi.",
+        "%t. Nee friends kanna nee phone ki ekkuva time ichav."
       ],
       [
         "%t. Jeetham leni part-time job idi.",
@@ -154,7 +168,8 @@
         "Goal ki double. Ippudu phone ninnu vaadukuntondi.",
         "%t. Nee kallu transfer ki apply chesayi.",
         "%t. Sofa kuda ninnu vadilesindi.",
-        "%o ekkuva. Idi hostage situation."
+        "%o ekkuva. Idi hostage situation.",
+        "%t. Nuvvu phone lone settle ayipoyav."
       ]
     ],
     "promax": [
@@ -166,7 +181,8 @@
         "%t. Thumb ippude warm up avtondi, naaku telusu.",
         "%t. Ippatiki clean. Parole meeda first day laaga.",
         "%t. Score takkuva. Ainaa nuvvu suspect eh.",
-        "%t. Screenshot teesi pettukuntunna, taruvatha chuddam."
+        "%t. Screenshot teesi pettukuntunna, taruvatha chuddam.",
+        "%t. Tension padaku, taruvatha paadu chestav."
       ],
       [
         "%t. Nee family kanna phone ninnu ekkuva chusindi.",
@@ -176,7 +192,8 @@
         "%t. Nee attention span building vadilesi vellipoyindi.",
         "%t. Nee kanna nee thumb ekkuva exercise chesindi.",
         "%t. Nee free labour ki %a thanks cheptondi.",
-        "%t. Nuvvu break antav, phone date antundi."
+        "%t. Nuvvu break antav, phone date antundi.",
+        "%t. Addham kanna screen nee mokham ekkuva chustondi."
       ],
       [
         "%o ekkuva. Nee rule nuvve break chesav. Malli.",
@@ -186,7 +203,8 @@
         "%o ekkuva. Charger kuda alisipoyindi.",
         "%t. Ee phone eh nee nijamaina full-time job.",
         "Amma ki call cheyyadaniki time ledu, kani phone ki %t undha?",
-        "%t. Nee screen-time graph eppudu crash avvani stock laaga undi."
+        "%t. Nee screen-time graph eppudu crash avvani stock laaga undi.",
+        "%o ekkuva. Self-control ninnu read lo vadilesindi."
       ],
       [
         "%t. Nee thumb ki employee of the month ivvali.",
@@ -196,7 +214,8 @@
         "%t. Nee brain lo ippudu reels matrame unnayi.",
         "%t. Scrolling oka sport aithe, neeku gold medal.",
         "Ee screen time ni marks ga techukunte, eepatiki doctor ayyevadivi.",
-        "%o ekkuva. Nee excuses buffering lo unnayi."
+        "%o ekkuva. Nee excuses buffering lo unnayi.",
+        "%t. Wi-Fi kuda neetho alisipoyindi."
       ],
       [
         "%t. Idi full-time job. Jeetham ledu. Paapam.",
@@ -206,7 +225,8 @@
         "Goal ki double. Legendary. Siggu padalsina vishayam, kani legendary.",
         "%t. Nee phone kuda neenundi break adugutondi.",
         "%t. Ivvala sunlight kanna ads ekkuva chusav.",
-        "%o ekkuva. Nee life buffering lo undi. Please wait."
+        "%o ekkuva. Nee life buffering lo undi. Please wait.",
+        "%t. Nee free time kosam search party pampali."
       ]
     ]
   },
@@ -215,60 +235,70 @@
       "mild": [
         "Goal: zero. Inthavaraku %t. Super.",
         "%t matrame. Daadapu phone-free!",
-        "Zero goal, %t ayindi. Ainaa bagundi."
+        "Zero goal, %t ayindi. Ainaa bagundi.",
+        "Zero goal, %t matrame. Respect."
       ],
       "harsh": [
         "Goal zero. Nuvvu %t. Appude jaaripotunnav.",
         "%t. Zero ante zero ra.",
-        "Zero goal meeda %t. Bold start."
+        "Zero goal meeda %t. Bold start.",
+        "%t. Zero ekkuva sepu nilavaledu kada?"
       ]
     },
     {
       "mild": [
         "%t ayindi. Zero goal gurtunda?",
         "%t screen meeda. Ippudu pakkana pettochu kada?",
-        "Goal zero. Nuvvu %t lo unnav. Ippudu aapochu."
+        "Goal zero. Nuvvu %t lo unnav. Ippudu aapochu.",
+        "%t. Repu zero inka possible."
       ],
       "harsh": [
         "Zero goal. %t vaadesav. Lekkalu neeku against.",
         "%t. Nuvve zero pettav. Zero.",
-        "Zero goal meeda %t. Confidence ekkuva."
+        "Zero goal meeda %t. Confidence ekkuva.",
+        "%t. Zero goal, ainaa ikkada unnam."
       ]
     },
     {
       "mild": [
         "%t ayindi. Zero goal dooram avtondi.",
         "%t. Ippudu oka pedda break teesko.",
-        "Plan zero. Reality %t."
+        "Plan zero. Reality %t.",
+        "%t ayindi. Ivvala oka chinna lesson."
       ],
       "harsh": [
         "%t. Nee zero goal lunch varaku kuda bratakaledu.",
         "Goal: zero. Reality: %t. Ambition ekkuva.",
-        "%t. Zero goal, full-time scroller."
+        "%t. Zero goal, full-time scroller.",
+        "%t. Zero ni bargain chesi ikkadiki techava?"
       ]
     },
     {
       "mild": [
         "%t ayindi. Zero chala venaka undi. Kallaki rest ivvu.",
         "%t. Repu malli zero try cheddama?",
-        "Zero goal meeda %t. Paravaledu, ippudu pakkana pettu."
+        "Zero goal meeda %t. Paravaledu, ippudu pakkana pettu.",
+        "%t. Pakkana petti reset cheyyi."
       ],
       "harsh": [
         "%t. Ignore cheyyadaanike zero goal pettava?",
         "%t. Zero goal, hero-level scrolling.",
-        "%t. Nee zero goal missing complaint ichindi."
+        "%t. Nee zero goal missing complaint ichindi.",
+        "%t. Zero goal, scrolling ki 100% commitment."
       ]
     },
     {
       "mild": [
         "%t ayindi. Zero goal repu chuddam.",
         "%t. Ippudu oka nijamaina phone break.",
-        "%t. Ivvalatiki phone ki bye cheppu."
+        "%t. Ivvalatiki phone ki bye cheppu.",
+        "%t. Repu kotha zero."
       ],
       "harsh": [
         "Zero goal meeda %t. Legendary drama.",
         "%t. Zero goal aa? Zero self-control.",
-        "%t. Nee zero goal ippudu oka joke."
+        "%t. Nee zero goal ippudu oka joke.",
+        "%t. Nee zero goal address kuda ivvakunda vellipoyindi."
       ]
     }
   ],
@@ -282,6 +312,108 @@
       "Ippatiki clean. Nenu chustunna."
     ]
   },
+  "doom": {
+    "mild": [
+      "%c lo %n nonstop. Konchem paiki chudu?",
+      "%c lo %n continuous ga. Oka pause?",
+      "%c lo %n break lekunda. Blink chey, stretch chey."
+    ],
+    "harsh": [
+      "%n nonstop %c. Blink cheyyi ra.",
+      "%c lo %n continuous ga. Lopala bagunnava?",
+      "%n %c. Scroll ninnu pattukundi.",
+      "%n nonstop. %c ninnu own chestondi.",
+      "%c lo %n aagakunda. Stamina super, sport wrong."
+    ]
+  },
+  "doom_apps": {
+    "instagram": {
+      "mild": [
+        "%n nonstop Reels. Inko okati, tarvata aapu?"
+      ],
+      "harsh": [
+        "%n nonstop Reels. Blink cheyyi.",
+        "%n Reels. Nee thumb aagadam ledu.",
+        "%n nonstop Reels. Internet lo unna anni dogs ni chusesav."
+      ]
+    },
+    "youtube": {
+      "mild": [
+        "%n nonstop YouTube. Autoplay wait chestundi."
+      ],
+      "harsh": [
+        "%n nonstop Shorts. Nee attention span ippudu 15 seconds.",
+        "%n continuous YouTube. Autoplay gelustondi.",
+        "%n nonstop. 'Inko video' annadi %n kritham."
+      ]
+    }
+  },
+  "limit": {
+    "mild": [
+      "%c limit %l. Nuvvu %x lo unnav. Close cheddama?",
+      "%c ki %l pettav. Ippudu %x."
+    ],
+    "harsh": [
+      "%c limit: %l. Nuvvu: %x.",
+      "%c lo %x. Limit %l. Limit just suggestion anukunta.",
+      "%c ki %l ichav. Adi %x teesukundi.",
+      "%c limit daatindi. %x and counting."
+    ]
+  },
+  "challenge_armed": {
+    "mild": [
+      "Challenge on: %h start avvadaniki phone lock cheyyi.",
+      "Phone lock cheyyi. %h ippude start."
+    ],
+    "harsh": [
+      "Challenge ready. Lock cheyyi. Ippude.",
+      "%h challenge. Bhayapadakamunde lock cheyyi."
+    ]
+  },
+  "challenge_fail": {
+    "mild": [
+      "%h lo %w undagaligav. Malli try cheddama?",
+      "%h lo %w. Daggaraki vachav! Malli?"
+    ],
+    "harsh": [
+      "%h challenge lo %w matrame. Weak ra.",
+      "%w. Nee willpower antha sepe.",
+      "%h kuda cheyyaleka poyav. %w matrame.",
+      "%w ki malli vachesav. Nijamga paapam."
+    ]
+  },
+  "challenge_win": {
+    "mild": [
+      "%h phone-free. Proud of you!",
+      "Saadhinchav: %h phone lekunda."
+    ],
+    "harsh": [
+      "%h phone-free. Asalu nuvvu evaru?",
+      "%h phone lekunda. Ekkuva gaali tagalakunda chusuko.",
+      "Challenge gelichav. %h freedom. Suspicious."
+    ]
+  },
+  "gate": {
+    "mild": [
+      "Ippudu nijamga %c kavala?",
+      "Ee saari %c skip cheddama?",
+      "Inkedaina pani cheyyochu kada."
+    ],
+    "harsh": [
+      "%c nijamga worth aa?",
+      "%c nuvvu lekunda bratukutundi. Nuvvu %c lekunda bratakagalava?",
+      "Idi ela end avtundo neeku telusu.",
+      "%c open chesi inko ganta poguttukuntava? Dhairyam ekkuva."
+    ]
+  },
+  "gate_title_goal": "Goal kanna %o ekkuva.",
+  "gate_title_zero": "Goal: zero. Vaadindi: %t.",
+  "gate_title_limit": "%c limit: %l. Vaadindi: %x.",
+  "share_text": [
+    "Naa phone nannu roast chesindi 🔥",
+    "Ivvati screen time roast, Guilt Trip nundi",
+    "Naa phone eh nannu call out chesindi."
+  ],
   "apps": {
     "instagram": {
       "mild": [

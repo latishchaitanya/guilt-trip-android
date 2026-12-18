@@ -18,6 +18,9 @@ import com.guilttrip.app.ui.SetupScreen;
 public class MainActivity extends Activity {
 
     private static final int[] ROTATE_SECS = {30, 60, 120, 300};
+    public static final String ACTION_SHARE = "com.guilttrip.app.SHARE_ROAST";
+    private int challengeLen = 1; // index into Challenge.LENGTHS_MIN
+    private boolean shareWhenReady;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private DashboardScreen dashboard;
@@ -33,6 +36,9 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         dashboard = new DashboardScreen(this, dashboardActions);
         setup = new SetupScreen(this, setupActions);
+        long len = Prefs.challengeLenMs(this) / 60_000L;
+        for (int i = 0; i < Challenge.LENGTHS_MIN.length; i++) if (Challenge.LENGTHS_MIN[i] == len) challengeLen = i;
+        shareWhenReady = ACTION_SHARE.equals(getIntent().getAction());
     }
 
     @Override protected void onResume() {
@@ -46,6 +52,15 @@ public class MainActivity extends Activity {
         if (!ready || !Prefs.setupDone(this)) showSetup(false);
         else if (!showingSetup) showDashboard();
         handler.post(ticker);
+        if (shareWhenReady && !showingSetup) {   // opened from the report card's "Share" button
+            shareWhenReady = false;
+            Share.today(this);
+        }
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (ACTION_SHARE.equals(intent.getAction())) shareWhenReady = true;
     }
 
     @Override protected void onPause() {
@@ -121,6 +136,22 @@ public class MainActivity extends Activity {
         s.protectedBg = KeepAlive.isExempt(this);
         s.allPermissions = s.ready && notifOk() && s.protectedBg;
         s.version = versionName();
+        // v0.4
+        s.challenge = Prefs.challengeState(this);
+        s.challengeLen = challengeLen;
+        s.wins = Prefs.challengeWins(this);
+        s.losses = Prefs.challengeLosses(this);
+        String res = Prefs.challengeResult(this);
+        if ("win".equals(res)) {
+            s.lastResult = "Last time: " + ScreenTime.format(Prefs.challengeLenMs(this)) + " phone-free 🏆";
+        } else if ("fail".equals(res)) {
+            s.lastResult = "Last time: lasted " + RoastPicker.fmtShort(Prefs.challengeLasted(this))
+                    + " of " + ScreenTime.format(Prefs.challengeLenMs(this)) + " 💀";
+        }
+        s.limitCount = Prefs.appLimits(this).size();
+        s.gate = Prefs.gateEnabled(this);
+        s.vibrate = Prefs.vibrateEnabled(this);
+        s.pulse = Prefs.pulseEnabled(this);
         dashboard.bind(s);
     }
 
@@ -170,6 +201,21 @@ public class MainActivity extends Activity {
             refresh();
         }
         @Override public void onShuffle() { settingsChanged(); }
+
+        // v0.4
+        @Override public void onShare() { Share.today(MainActivity.this); }
+        @Override public void onChallengeLength(int i) { challengeLen = i; refresh(); }
+        @Override public void onChallengeStart() {
+            Challenge.arm(MainActivity.this, Challenge.LENGTHS_MIN[challengeLen] * 60_000L);
+            Toast.makeText(MainActivity.this, "Now lock your phone. The clock starts when the screen goes off.",
+                    Toast.LENGTH_LONG).show();
+            refresh();
+        }
+        @Override public void onChallengeCancel() { Challenge.cancel(MainActivity.this); refresh(); }
+        @Override public void onAppLimits() { startActivity(new Intent(MainActivity.this, AppLimitsActivity.class)); }
+        @Override public void onGate(boolean on) { Prefs.setGateEnabled(MainActivity.this, on); OverlayService.poke(MainActivity.this); }
+        @Override public void onVibrate(boolean on) { Prefs.setVibrateEnabled(MainActivity.this, on); }
+        @Override public void onPulse(boolean on) { Prefs.setPulseEnabled(MainActivity.this, on); }
     };
 
     private final SetupScreen.Actions setupActions = new SetupScreen.Actions() {

@@ -10,10 +10,11 @@ import java.util.Random;
  * Decides which roast to show. Plain Java so it can be tested off the phone.
  *
  *  - A new line is picked every rotation period (default 1 minute), or straight away
- *    when the level, tone or language changes.
- *  - Lines are chosen at random from several pools (level lines, app roasts, late night,
- *    unlocks, real-world equivalents, streaks), weighted, and the last 40 shown are
- *    skipped so repeats are rare.
+ *    when something important changes: level, tone, language, a doomscroll milestone,
+ *    an app going over its limit, or a phone-down challenge event.
+ *  - Lines are chosen at random from several pools (level lines, doomscroll, app limits,
+ *    app roasts, late night, unlocks, real-world equivalents, streaks), weighted, and the
+ *    last 40 shown are skipped so repeats are rare.
  *  - The chosen line is kept as a template, so the numbers in it stay live.
  */
 final class RoastPicker {
@@ -22,12 +23,22 @@ final class RoastPicker {
     static final class Facts {
         long totalMs, goalMs;
         int unlocks;
-        String appLabel, appKey;  // most-used app (may be null)
+        String appLabel, appKey;      // most-used app today (may be null)
         long appMs;
-        int streakBefore;         // days in a row under goal, not counting today
-        int hour;                 // 0-23, local time
-        int tone;                 // 0 gentle .. 3 pro max
+        int streakBefore;             // days in a row under goal, not counting today
+        int hour;                     // 0-23, local time
+        int tone;                     // 0 gentle .. 3 pro max
+        // v0.4
+        String curLabel, curKey;      // app on screen right now (may be null)
+        long sessionMs;               // how long it has been open nonstop
+        long curAppMs;                // its time today
+        long curLimitMs;              // its daily limit (0 = none)
+        String challenge;             // null, "armed", "fail" or "win"
+        long challengeLenMs, challengeLastedMs;
     }
+
+    /** Nonstop time on one app before the doomscroll roasts start. */
+    static final long DOOM_MS = 20 * 60_000L;
 
     private static final int RECENT = 40;
     private static final long MIN = 60_000L;
@@ -58,10 +69,18 @@ final class RoastPicker {
         return 4;
     }
 
+    static boolean dooming(Facts f) { return f.curLabel != null && f.sessionMs >= DOOM_MS; }
+
+    static boolean overLimit(Facts f) { return f.curLabel != null && f.curLimitMs > 0 && f.curAppMs > f.curLimitMs; }
+
     /** The line to show right now. */
     String current(RoastBook book, String lang, Facts f, long nowMs, long rotateMs) {
         int tier = tier(f.totalMs, f.goalMs);
-        String key = lang + "|" + f.tone + "|" + tier;
+        // A new doomscroll milestone every 10 minutes, a limit crossing or a challenge
+        // event changes the key, so the pill reacts immediately.
+        long doom = dooming(f) ? f.sessionMs / (10 * MIN) : -1;
+        String key = lang + "|" + f.tone + "|" + tier + "|" + doom + "|" + overLimit(f) + "|" + f.challenge
+                + "|" + (dooming(f) || overLimit(f) ? f.curLabel : "");
         long s = nowMs / Math.max(10_000L, rotateMs);
         if (template == null || !key.equals(stateKey) || s != slot || !valid(template, f)) {
             template = pick(book, f, tier);
@@ -79,9 +98,20 @@ final class RoastPicker {
         List<List<String>> pools = new ArrayList<>();
         List<Integer> weights = new ArrayList<>();
 
+        // A phone-down challenge event takes over the pill until it expires.
+        if (f.challenge != null) {
+            add(pools, weights, book.extra("challenge_" + f.challenge, mild), 1, f);
+            if (!pools.isEmpty()) return choose(pools.get(0));
+        }
+
         if (f.totalMs < MIN) add(pools, weights, book.extra("clean", mild), 6, f); // nothing used yet today
         if (f.goalMs <= 0) add(pools, weights, book.zero(tier, mild), 6, f);
         else add(pools, weights, book.tier(f.tone, tier), 6, f);
+        if (dooming(f)) {
+            if (f.curKey != null) add(pools, weights, book.doomApp(f.curKey, mild), 9, f);
+            add(pools, weights, book.extra("doom", mild), 9, f);
+        }
+        if (overLimit(f)) add(pools, weights, book.extra("limit", mild), 12, f);
         if (f.appKey != null && f.appMs >= 20 * MIN && tier >= 1) {
             add(pools, weights, book.app(f.appKey, mild), 3, f);
         }
@@ -100,8 +130,10 @@ final class RoastPicker {
         int r = rnd.nextInt(sum);
         int i = 0;
         while (r >= weights.get(i)) { r -= weights.get(i); i++; }
-        List<String> pool = pools.get(i);
+        return choose(pools.get(i));
+    }
 
+    private String choose(List<String> pool) {
         List<String> fresh = new ArrayList<>();
         for (String line : pool) if (!recent.contains(line)) fresh.add(line);
         if (fresh.isEmpty()) {
@@ -109,7 +141,6 @@ final class RoastPicker {
         }
         if (fresh.isEmpty()) fresh = pool;
         String chosen = fresh.get(rnd.nextInt(fresh.size()));
-
         recent.addLast(chosen);
         while (recent.size() > RECENT) recent.removeFirst();
         return chosen;
@@ -137,6 +168,11 @@ final class RoastPicker {
         if (l.contains("%E") && episodes(f) < 1) return false;
         if (l.contains("%K") && km(f) < 1) return false;
         if (l.contains("%P") && pages(f) < 10) return false;
+        if (l.contains("%c") && f.curLabel == null) return false;
+        if (l.contains("%n") && f.sessionMs < MIN) return false;
+        if ((l.contains("%x") || l.contains("%l")) && f.curLimitMs <= 0) return false;
+        if (l.contains("%h") && f.challengeLenMs < MIN) return false;
+        if (l.contains("%w") && f.challengeLastedMs < 0) return false;
         return true;
     }
 
@@ -149,14 +185,21 @@ final class RoastPicker {
         return t.replace("%t", fmt(f.totalMs))
                 .replace("%o", fmt(f.totalMs - f.goalMs))
                 .replace("%g", fmt(f.goalMs))
-                .replace("%a", f.appLabel == null ? "" : f.appLabel)
                 .replace("%d", fmt(f.appMs))
                 .replace("%u", Integer.toString(f.unlocks))
                 .replace("%s", Integer.toString(f.streakBefore))
                 .replace("%M", Long.toString(movies(f)))
                 .replace("%E", Long.toString(episodes(f)))
                 .replace("%K", Long.toString(km(f)))
-                .replace("%P", Long.toString(pages(f)));
+                .replace("%P", Long.toString(pages(f)))
+                .replace("%n", fmt(f.sessionMs))
+                .replace("%x", fmt(f.curAppMs))
+                .replace("%l", fmt(f.curLimitMs))
+                .replace("%h", fmt(f.challengeLenMs))
+                .replace("%w", fmtShort(f.challengeLastedMs))
+                // app names last, so a name can never be mistaken for a placeholder
+                .replace("%a", f.appLabel == null ? "" : f.appLabel)
+                .replace("%c", f.curLabel == null ? "" : f.curLabel);
     }
 
     static String fmt(long ms) {
@@ -165,6 +208,26 @@ final class RoastPicker {
         if (h == 0) return m + "m";
         if (m == 0) return h + "h";
         return h + "h " + m + "m";
+    }
+
+    /** Like fmt, but shows seconds under a minute ("40s") for quick challenge fails. */
+    static String fmtShort(long ms) {
+        if (ms < MIN) return Math.max(0, ms / 1000) + "s";
+        return fmt(ms);
+    }
+
+    // ---- "Are you sure?" screen ----
+
+    /** Returns {title, line} for the gate shown before opening a watched app. */
+    static String[] gate(RoastBook book, Facts f, Random rnd) {
+        String title;
+        if (overLimit(f)) title = book.gateTitleLimit;
+        else if (f.goalMs <= 0) title = book.gateTitleZero;
+        else title = book.gateTitleGoal;
+        List<String> ok = new ArrayList<>();
+        for (String l : book.extra("gate", f.tone <= 1)) if (valid(l, f)) ok.add(l);
+        String line = ok.isEmpty() ? "" : ok.get(rnd.nextInt(ok.size()));
+        return new String[]{render(title, f), render(line, f)};
     }
 
     // ---- nightly report card ----
