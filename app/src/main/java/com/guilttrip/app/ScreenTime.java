@@ -35,6 +35,11 @@ public final class ScreenTime {
         public final String topAppLabel;  // may be null (only set once an app has 5+ minutes)
         public final String topAppKey;    // "instagram", "youtube", "game"… or null
         public final long topAppMs;
+        // v0.4: the app on screen right now
+        public String curPkg, curLabel, curKey;
+        public long sessionMs;        // open nonstop for this long
+        public long curAppMs;         // its time today
+        public Map<String, Long> perApp = new HashMap<>();
 
         Result(long totalMs, int unlocks, String topPkg, String topAppLabel, String topAppKey, long topAppMs) {
             this.totalMs = totalMs;
@@ -43,6 +48,11 @@ public final class ScreenTime {
             this.topAppLabel = topAppLabel;
             this.topAppKey = topAppKey;
             this.topAppMs = topAppMs;
+        }
+
+        public long appMs(String pkg) {
+            Long v = perApp.get(pkg);
+            return v == null ? 0 : v;
         }
     }
 
@@ -126,7 +136,16 @@ public final class ScreenTime {
                 key = appKeyFor(app, pkg);
             }
         }
-        return new Result(total, counter.unlocks(), pkg, label, key, topMs);
+        Result r = new Result(total, counter.unlocks(), pkg, label, key, topMs);
+        r.perApp = counter.perPkgAt(now);
+        r.curPkg = counter.currentPkg();
+        if (r.curPkg != null) {
+            r.curLabel = labelFor(app, r.curPkg);
+            r.curKey = appKeyFor(app, r.curPkg);
+            r.sessionMs = counter.sessionAt(now);
+            r.curAppMs = r.appMs(r.curPkg);
+        }
+        return r;
     }
 
     /**
@@ -208,7 +227,7 @@ public final class ScreenTime {
     }
 
     /** Groups apps for the app-specific roasts. */
-    private static String appKeyFor(Context ctx, String pkg) {
+    static String appKeyFor(Context ctx, String pkg) {
         if (appKeys.containsKey(pkg)) return appKeys.get(pkg);
         String k;
         switch (pkg) {

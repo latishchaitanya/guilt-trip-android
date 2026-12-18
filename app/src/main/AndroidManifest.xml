@@ -10,6 +10,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <!-- Lets us find the home-screen app so launcher time isn't counted -->
     <queries>
@@ -31,7 +32,8 @@
 
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -41,6 +43,16 @@
         <activity
             android:name=".AllowListActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".AppLimitsActivity"
+            android:exported="false" />
+
+        <provider
+            android:name=".Share"
+            android:authorities="com.guilttrip.app.share"
+            android:exported="false"
+            android:grantUriPermissions="true" />
 
         <service
             android:name=".OverlayService"
@@ -61,6 +73,10 @@
         </receiver>
         <receiver
             android:name=".ReportReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".Challenge"
             android:exported="false" />
     </application>
 </manifest>

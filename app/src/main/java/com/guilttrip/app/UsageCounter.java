@@ -15,6 +15,9 @@ final class UsageCounter {
     // Android UsageEvents.Event types we care about
     static final int RESUMED = 1, PAUSED = 2, SCREEN_OFF = 16, UNLOCKED = 18, STOPPED = 23, SHUTDOWN = 26;
 
+    /** Leaving an app for less than this (opening a post, a quick reply) still counts as nonstop. */
+    static final long SESSION_GAP_MS = 30_000L;
+
     final long dayStart;
     private final Set<String> ignored;
 
@@ -26,6 +29,10 @@ final class UsageCounter {
     private final Map<String, Integer> pkgActive = new HashMap<>();
     private final Map<String, Long> pkgStart = new HashMap<>();
     private final Map<String, Long> perPkg = new HashMap<>();
+    // Nonstop sessions (for the doomscroll detector)
+    private final Map<String, Long> sessionStart = new HashMap<>();
+    private final Map<String, Long> lastLeft = new HashMap<>();
+    private String front;                                          // app most recently brought to the front
 
     UsageCounter(long dayStart, Set<String> ignored) {
         this.dayStart = dayStart;
@@ -51,6 +58,9 @@ final class UsageCounter {
             active.clear();
             pkgActive.clear();
             pkgStart.clear();
+            sessionStart.clear(); // screen off breaks any nonstop session
+            lastLeft.clear();
+            front = null;
             return;
         }
         if (pkg == null || ignored.contains(pkg)) return;
@@ -60,9 +70,15 @@ final class UsageCounter {
             sawAny = true;
             if (active.add(key)) {
                 int n = pkgActive.getOrDefault(pkg, 0);
-                if (n == 0) pkgStart.put(pkg, t);
+                if (n == 0) {
+                    pkgStart.put(pkg, t);
+                    Long left = lastLeft.get(pkg);
+                    boolean continuing = sessionStart.containsKey(pkg) && left != null && t - left <= SESSION_GAP_MS;
+                    if (!continuing) sessionStart.put(pkg, t);
+                }
                 pkgActive.put(pkg, n + 1);
             }
+            front = pkg;
         } else if (type == PAUSED || type == STOPPED) {
             if (active.remove(key)) {
                 int n = pkgActive.getOrDefault(pkg, 1) - 1;
@@ -70,6 +86,7 @@ final class UsageCounter {
                     pkgActive.remove(pkg);
                     Long s = pkgStart.remove(pkg);
                     if (s != null) add(perPkg, pkg, t - s);
+                    lastLeft.put(pkg, t);
                 } else {
                     pkgActive.put(pkg, n);
                 }
@@ -101,6 +118,35 @@ final class UsageCounter {
             if (best == null || e.getValue() > best.getValue()) best = e;
         }
         return best;
+    }
+
+    /** Each app's time today, including whatever is open right now. */
+    Map<String, Long> perPkgAt(long now) {
+        Map<String, Long> m = new HashMap<>(perPkg);
+        for (String p : pkgActive.keySet()) {
+            Long s = pkgStart.get(p);
+            if (s != null) add(m, p, Math.max(0, now - s));
+        }
+        return m;
+    }
+
+    /** The app on screen right now, or null. */
+    String currentPkg() {
+        if (front != null && pkgActive.containsKey(front)) return front;
+        String best = null;
+        long bestStart = Long.MIN_VALUE;
+        for (String p : pkgActive.keySet()) {
+            Long s = pkgStart.get(p);
+            if (s != null && s > bestStart) { bestStart = s; best = p; }
+        }
+        return best;
+    }
+
+    /** How long the current app has been open nonstop (0 if unknown). */
+    long sessionAt(long now) {
+        String p = currentPkg();
+        Long s = p == null ? null : sessionStart.get(p);
+        return s == null ? 0 : Math.max(0, now - s);
     }
 
     private static void add(Map<String, Long> m, String k, long v) {

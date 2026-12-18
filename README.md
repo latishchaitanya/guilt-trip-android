@@ -8,15 +8,16 @@
 In English, Telugu or Hinglish. A new roast every minute. Harsher the longer you scroll.
 
 ![Android 8+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.3.1-ff5a4e)
-![Roasts](https://img.shields.io/badge/roasts-834-8e44ad)
+![Version](https://img.shields.io/badge/version-0.4-ff5a4e)
+![Roasts](https://img.shields.io/badge/roasts-1068-8e44ad)
 ![Languages](https://img.shields.io/badge/languages-English%20%C2%B7%20Telugu%20%C2%B7%20Hinglish-orange)
 ![No internet](https://img.shields.io/badge/internet%20permission-none-2ea44f)
-![APK size](https://img.shields.io/badge/APK-~80%20KB-blue)
+![APK size](https://img.shields.io/badge/APK-~110%20KB-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 
 <br/>
 
-<a href="https://github.com/latishchaitanya/guilt-trip-android/raw/main/download/GuiltTrip.apk"><img src="https://img.shields.io/badge/Download%20APK-v0.3.1-ff5a4e?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/></a>
+<a href="https://github.com/latishchaitanya/guilt-trip-android/raw/main/download/GuiltTrip.apk"><img src="https://img.shields.io/badge/Download%20APK-v0.4-ff5a4e?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/></a>
 
 <br/><br/>
 
@@ -42,12 +43,17 @@ In English, Telugu or Hinglish. A new roast every minute. Harsher the longer you
 - [Roadmap](#%EF%B8%8F-roadmap)
 - [FAQ](#-faq)
 - [Version history](#-version-history)
+- [License](#-license)
 
 ---
 
 ## 📸 Screenshots
 
 <img src="docs/showcase.png" alt="Setup, dashboard, zero-goal mode and the allow-list screen" width="100%"/>
+
+**New in v0.4**
+
+<img src="docs/showcase-v04.png" alt="The Are you sure screen, the shareable roast card, the phone-down challenge and app limits" width="100%"/>
 
 <details>
 <summary><b>See the whole dashboard</b></summary>
@@ -63,10 +69,16 @@ In English, Telugu or Hinglish. A new roast every minute. Harsher the longer you
 |---|---|---|
 | 💊 | **The pill** | Sits just under the status bar, over every app. Never blocks your taps. |
 | 🔁 | **Fresh roast every minute** | Or every 30 s / 2 min / 5 min. Lines are never repeated until the pool runs out. |
-| 🗣️ | **3 languages** | English, Telugu (in English letters) and Hinglish. 278 roasts each. |
+| 🗣️ | **3 languages** | English, Telugu (in English letters) and Hinglish. 356 roasts each. |
 | 🌶️ | **4 tones** | Gentle → Honest → Savage → **Pro Max**. |
 | 🎨 | **5 levels** | Colour and harshness climb as you go past your daily goal. |
 | 0️⃣ | **Zero-goal mode** | Set your goal to zero and every minute gets roasted, with its own set of lines. |
+| 🌀 | **Doomscroll detector** | 20 minutes nonstop on one app? *"26m of nonstop Reels. Blink."* Again every 10 minutes. |
+| ⏱️ | **App limits** | Give Instagram 45 min a day. Go over and it gets its own roasts. |
+| ✋ | **"Are you sure?" screen** | Once you're over your goal (or an app's limit), opening Instagram, YouTube & co. shows a full-screen pause first. "Open anyway" unlocks after 5 seconds. |
+| ⏳ | **Phone-down challenge** | Pick 15 min, 30 min or 1 hour and lock your phone. Unlock early and you get roasted; make it and you get bragging rights. |
+| 📸 | **Shareable roast card** | A story-sized image of your day and your roast, for WhatsApp status and Instagram stories. |
+| 💓 | **Escalating pill** | A buzz when you cross your goal, a longer one at double, and the pill blinks when a harsh roast lands. |
 | 🎯 | **App-specific roasts** | Instagram, YouTube, WhatsApp, Facebook, Snapchat, X, Netflix/Hotstar/Prime/JioCinema, and games. |
 | 🔓 | **Unlock counter** | *"87 unlocks. Your fridge gets opened less."* |
 | 🎬 | **Real-world equivalents** | *"5h. That's 2 full movies. With interval."* |
@@ -142,12 +154,17 @@ Click a language to expand.
 </details>
 
 <details>
-<summary><b>🎯 Bonus roasts</b> (apps, late night, unlocks, streaks, report card)</summary>
+<summary><b>🎯 Bonus roasts</b> (doomscrolling, app limits, challenges, late night, unlocks, streaks, report card)</summary>
 
 | Trigger | Example |
 |---|---|
 | Zero goal, 1h 10m used | *Goal: zero. Reality: 1h 10m. Bade sapne the.* |
 | Nothing used yet today | *Clean so far. I'm watching.* |
+| 20+ min nonstop on Instagram | *26m of nonstop Reels. Blink.* |
+| Over an app's limit | *You gave YouTube 45m. It took 1h 10m.* |
+| Quit a challenge early | *You lasted 12m of a 30m challenge. Weak.* |
+| Finished a challenge | *30m phone-free. Who even are you?* |
+| "Are you sure?" screen | *Open Instagram and lose another hour? Bold.* |
 | Top app is Instagram (20+ min) | *1h 10m of Reels. Your attention span just packed its bags.* |
 | Top app is YouTube | *50m on YouTube. Autoplay is not a life plan.* |
 | Top app is WhatsApp | *40m on WhatsApp. Forwarding good-morning messages isn't a job.* |
@@ -199,6 +216,7 @@ Just install the new APK over the old one. Settings and permissions are kept, an
 | **Run in the background** | Stops the battery saver from quietly killing the pill. |
 | **Brand autostart** *(Xiaomi, Samsung, Oppo, Realme, OnePlus, Vivo)* | These phones have an extra battery killer. The app opens the right screen for you. |
 | **Start at boot** | Brings the pill back after a restart, if it was on. |
+| **Vibrate** | The buzz when you cross your goal (can be turned off). |
 
 ---
 
@@ -218,6 +236,7 @@ Guilt Trip was built to be the lightest app on your phone:
 - ➕ **Counts only what's new.** Each 30-second update reads the last 30 seconds, not the whole day.
 - 🧠 **Remembers instead of re-checking.** App names, your home screen and past days are cached.
 - 🖌️ **Redraws only when the text changes.**
+- 👀 **Watches app switches closely only when it matters.** Every 2 seconds while you're over your goal or an app's limit (for the "Are you sure?" screen), every 30 seconds otherwise.
 - 📦 **~80 KB APK**, no libraries.
 
 ---
@@ -245,6 +264,9 @@ Every rotation period (default 1 minute) the app builds a set of pools and picks
 
 | Pool | When it's eligible | Weight |
 |---|---|:-:|
+| Phone-down challenge | Challenge armed, just won or just lost | takes over the pill |
+| App over its limit | The app on screen is over its daily limit | 12 |
+| Doomscroll | Same app open 20+ min nonstop | 9 + 9 |
 | Level lines | Always | 6 |
 | Late night | 11 pm – 5 am | 4 |
 | Morning | 5 am – 9 am | 3 |
@@ -287,7 +309,13 @@ app/src/main/
 │   │   ├── AllowListScreen.java   Apps that don't count
 │   │   ├── RingView.java          Progress ring
 │   │   └── Segmented.java         Segmented control
+│   │   ├── GateScreen.java        "Are you sure?" screen
+│   │   ├── LimitsScreen.java      App limits
+│   │   └── ShareCard.java         Draws the shareable roast card
 │   ├── MainActivity.java      Switches between setup and dashboard
+│   ├── AppLimitsActivity.java Per-app daily limits
+│   ├── Challenge.java         Phone-down challenge
+│   ├── Share.java             Share sheet + private file provider for the card
 │   ├── AllowListActivity.java Apps that don't count
 │   ├── OverlayService.java    The pill: draws, hides, updates every 30 s
 │   ├── ScreenTime.java        Reads usage, caches, streak history
@@ -362,7 +390,7 @@ All roasts live in plain JSON, so **no coding is needed**. Edit `app/src/main/as
 }
 ```
 
-Other sections: `zero` (5 levels of mild/harsh lines used when the goal is zero), `clean` (nothing used yet today), `night`, `morning`, `unlocks`, `equiv`, `streak`, `streak_broken`, `report`.
+Other sections: `zero` (5 levels of mild/harsh lines used when the goal is zero), `clean` (nothing used yet today), `doom` and `doom_apps` (nonstop scrolling), `limit`, `challenge_armed` / `challenge_fail` / `challenge_win`, `gate` and `gate_title_*` ("Are you sure?" screen), `share_text`, `night`, `morning`, `unlocks`, `equiv`, `streak`, `streak_broken`, `report`.
 
 <details>
 <summary><b>Placeholders you can use</b></summary>
@@ -379,6 +407,10 @@ Other sections: `zero` (5 levels of mild/harsh lines used when the goal is zero)
 | `%M` / `%E` | Movies (2.5 h) / episodes (45 min) worth | `2` / `4` |
 | `%K` / `%P` | Km you could've walked / pages you could've read | `15` / `95` |
 | `%G` | Report card grade | `F` |
+| `%c` | App on screen right now | `Instagram` |
+| `%n` | How long it's been open nonstop | `26m` |
+| `%x` / `%l` | Its time today / its daily limit | `1h 10m` / `45m` |
+| `%w` / `%h` | How long a challenge lasted / its length | `12m` / `30m` |
 
 Lines whose placeholders don't make sense right now (e.g. `%a` before any app has 5 minutes) are skipped automatically.
 </details>
@@ -400,13 +432,23 @@ Lines whose placeholders don't make sense right now (e.g. `%a` before any app ha
 - [x] Production UI: setup screen, dashboard with progress ring, tone cards
 - [x] Zero-goal mode with its own roasts
 
-**v0.4** 🚧
-- [ ] 📸 Shareable roast card for WhatsApp status and Instagram stories
-- [ ] ⏳ Phone-down challenge: the pill becomes a countdown
-- [ ] 🌀 Doomscroll detector: *"25 minutes of nonstop Reels. Blink."*
-- [ ] 💓 Escalating pill: pulses when way over, vibrates when you cross your goal
-- [ ] ✋ "Are you sure?" screen before opening Instagram or YouTube once you're over
-- [ ] ⏱️ Per-app limits
+**v0.4** ✅
+- [x] 📸 Shareable roast card for WhatsApp status and Instagram stories
+- [x] ⏳ Phone-down challenge
+- [x] 🌀 Doomscroll detector
+- [x] 💓 Escalating pill: blinks when way over, vibrates when you cross your goal
+- [x] ✋ "Are you sure?" screen before time-sink apps once you're over
+- [x] ⏱️ Per-app limits
+- [x] 📜 MIT licence
+- [x] 🗣️ 240 new roasts across the three languages
+
+**v0.5** (planned) 🚧
+- [ ] 🌙 Quiet hours and bedtime mode
+- [ ] 📅 Weekly report card
+- [ ] 🏅 Achievements
+- [ ] 🧩 Home-screen widget
+- [ ] 📊 Hour-by-hour chart
+- [ ] 🗣️ More languages and new roasts
 
 **Later** 💭
 - [ ] Accountability buddy and friends leaderboard
@@ -453,6 +495,18 @@ No. Taps go straight through it.
 </details>
 
 <details>
+<summary><b>How does the challenge know I picked up my phone?</b></summary>
+
+It starts when your screen goes off and ends at your next unlock. Lighting the screen up for a notification doesn't count; unlocking does. A quick unlock within 10 seconds of locking just restarts it.
+</details>
+
+<details>
+<summary><b>Can I turn off the "Are you sure?" screen or the vibration?</b></summary>
+
+Yes, both are switches under Settings on the main screen, along with the blinking pill.
+</details>
+
+<details>
 <summary><b>Is there an iPhone version?</b></summary>
 
 Not yet. iOS doesn't let apps draw over other apps, so an iPhone version would have to work differently (for example, through the Dynamic Island).
@@ -467,6 +521,19 @@ Not yet. Roasts are written in English letters the way most people text. Telugu 
 ---
 
 ## 📜 Version history
+
+<details>
+<summary><b>v0.4</b> · share card, challenges, doomscroll, app limits</summary>
+
+- Shareable roast card (1080×1920) with a "Share my roast" button and a share action on the report card
+- Phone-down challenge: 15 min, 30 min or 1 hour, with win/lose notifications and a record
+- Doomscroll detector: roasts after 20 minutes nonstop on one app, and every 10 minutes after
+- Per-app daily limits with their own roasts
+- "Are you sure?" screen before time-sink apps once you're over your goal or an app's limit
+- Escalating pill: vibrates at your goal and at double, blinks when a harsh roast lands
+- 240 new roasts (80 per language), including fresh lines for every tone and level
+- MIT licence
+</details>
 
 <details>
 <summary><b>v0.3.1</b> · new design, zero-goal mode</summary>
@@ -500,6 +567,12 @@ Not yet. Roasts are written in English letters the way most people text. Telugu 
 
 - The pill, today's screen time, 3 tones, daily goal, snooze
 </details>
+
+---
+
+## 📄 License
+
+[MIT](LICENSE) © latishchaitanya. Use it, change it, share it; just keep the licence notice.
 
 ---
 

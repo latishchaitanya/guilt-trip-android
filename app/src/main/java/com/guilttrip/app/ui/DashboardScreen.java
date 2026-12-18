@@ -38,6 +38,13 @@ public class DashboardScreen {
         public boolean protectedBg;    // battery exemption granted
         public boolean allPermissions; // every setup step done
         public String version = "";
+        // v0.4
+        public String challenge = "none";    // none / armed / running
+        public int challengeLen = 1;          // index into CHALLENGE
+        public int wins, losses;
+        public String lastResult;             // e.g. "Last time: lasted 12m of 30m"
+        public int limitCount;
+        public boolean gate = true, vibrate = true, pulse = true;
     }
 
     public interface Actions {
@@ -53,7 +60,18 @@ public class DashboardScreen {
         void onPermissions();
         void onToggle();
         void onShuffle();
+        // v0.4
+        void onShare();
+        void onChallengeLength(int i);
+        void onChallengeStart();
+        void onChallengeCancel();
+        void onAppLimits();
+        void onGate(boolean on);
+        void onVibrate(boolean on);
+        void onPulse(boolean on);
     }
+
+    public static final String[] CHALLENGE = {"15 min", "30 min", "1 hour"};
 
     public static final String[] LANGS = {"English", "Telugu", "Hinglish"};
     public static final String[] TONE_NAMES = {"Gentle", "Honest", "Savage", "Pro Max"};
@@ -74,7 +92,9 @@ public class DashboardScreen {
     private final LinearLayout[] toneCards = new LinearLayout[4];
     private TextView goalVal, goalSub;
     private SeekBar goalBar;
-    private Switch onlyOverSwitch;
+    private Switch onlyOverSwitch, gateSwitch, vibrateSwitch, pulseSwitch;
+    private Segmented challengeSeg;
+    private TextView challengeBtn, challengeStatus, challengeRecord, limitsTrail;
     private TextView allowTrail, bgTrail, permTrail;
     private TextView cta, footer;
     private boolean binding;
@@ -158,6 +178,18 @@ public class DashboardScreen {
         TextView hint = Ui.text(c, "Tap for another roast", 12, Ui.FAINT, Ui.REGULAR);
         hint.setGravity(Gravity.CENTER);
         pillCard.addView(hint);
+        TextView share = Ui.text(c, "Share my roast", 14, 0xFFFFFFFF, Ui.MEDIUM);
+        share.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_share, 0, 0, 0);
+        share.setCompoundDrawablePadding(dp(8));
+        share.setCompoundDrawableTintList(ColorStateList.valueOf(0xFFFFFFFF));
+        share.setGravity(Gravity.CENTER);
+        share.setPadding(dp(18), dp(10), dp(18), dp(10));
+        share.setBackground(Ui.ripple(c, Ui.gradient(c, Ui.ACCENT, Ui.ACCENT2, 20), 20));
+        share.setOnClickListener(v -> a.onShare());
+        LinearLayout.LayoutParams shl = Ui.wrap();
+        shl.gravity = Gravity.CENTER_HORIZONTAL;
+        shl.topMargin = dp(14);
+        pillCard.addView(share, shl);
         pillCard.setBackground(Ui.ripple(c, Ui.outlined(c, Ui.SURFACE, Ui.STROKE, 1, 22), 22));
         pillCard.setOnClickListener(v -> a.onShuffle());
         col.addView(pillCard, Ui.matchWrap(c, 0, 14));
@@ -171,6 +203,33 @@ public class DashboardScreen {
         topVal = stat(stats, R.drawable.ic_phone, 0xFFBA68C8, "Top app", true, top2);
         topSub = top2[0];
         col.addView(stats, Ui.matchWrap(c, 0, 26));
+
+        // Phone-down challenge
+        col.addView(Ui.sectionTitle(c, "Phone-down challenge"), Ui.matchWrap(c, 0, 10));
+        LinearLayout ch = Ui.card(c);
+        LinearLayout chHead = Ui.row(c);
+        chHead.setGravity(Gravity.TOP);
+        chHead.addView(Ui.iconTile(c, R.drawable.ic_timer, 0xFF4DD0E1, 40));
+        LinearLayout chText = Ui.column(c);
+        chText.setPadding(dp(14), 0, 0, 0);
+        chText.addView(Ui.text(c, "Put it down. Don't touch it.", 15, Ui.TEXT, Ui.MEDIUM));
+        TextView chSub = Ui.text(c, "Starts when you lock your phone. Unlock early and you get roasted.", 12, Ui.MUTED, Ui.REGULAR);
+        chSub.setLineSpacing(0, 1.2f);
+        chSub.setPadding(0, dp(4), 0, 0);
+        chText.addView(chSub);
+        chHead.addView(chText, Ui.weight(1));
+        ch.addView(chHead);
+        challengeSeg = new Segmented(c, CHALLENGE, i -> { if (!binding) a.onChallengeLength(i); });
+        ch.addView(challengeSeg.view(), Ui.matchWrap(c, 16, 12));
+        challengeStatus = Ui.text(c, "", 13, Ui.lighten(0xFF4DD0E1, 0.3f), Ui.MEDIUM);
+        challengeStatus.setGravity(Gravity.CENTER);
+        ch.addView(challengeStatus, Ui.matchWrap(c, 0, 10));
+        challengeBtn = Ui.primaryButton(c, "");
+        ch.addView(challengeBtn, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(50)));
+        challengeRecord = Ui.text(c, "", 12, Ui.FAINT, Ui.REGULAR);
+        challengeRecord.setGravity(Gravity.CENTER);
+        ch.addView(challengeRecord, Ui.matchWrap(c, 12, 0));
+        col.addView(ch, Ui.matchWrap(c, 0, 26));
 
         // Roast style
         col.addView(Ui.sectionTitle(c, "Roast style"), Ui.matchWrap(c, 0, 10));
@@ -239,14 +298,25 @@ public class DashboardScreen {
         col.addView(Ui.sectionTitle(c, "Settings"), Ui.matchWrap(c, 0, 10));
         LinearLayout list = Ui.column(c);
         list.setBackground(Ui.outlined(c, Ui.SURFACE, Ui.STROKE, 1, 22));
-        onlyOverSwitch = new Switch(c);
-        onlyOverSwitch.setThumbTintList(new ColorStateList(
-                new int[][]{{android.R.attr.state_checked}, {}}, new int[]{0xFFFFFFFF, 0xFFB0B0BA}));
-        onlyOverSwitch.setTrackTintList(new ColorStateList(
-                new int[][]{{android.R.attr.state_checked}, {}}, new int[]{Ui.ACCENT, Ui.STROKE}));
-        onlyOverSwitch.setOnCheckedChangeListener((b, on) -> { if (!binding) a.onOnlyOver(on); });
+        onlyOverSwitch = toggle(on -> a.onOnlyOver(on));
+        gateSwitch = toggle(on -> a.onGate(on));
+        vibrateSwitch = toggle(on -> a.onVibrate(on));
+        pulseSwitch = toggle(on -> a.onPulse(on));
         list.addView(settingRow(R.drawable.ic_eye_off, 0xFF90A4AE, "Only when over goal",
                 "Keep the pill hidden until you've earned it", onlyOverSwitch, v -> onlyOverSwitch.toggle()));
+        list.addView(Ui.divider(c, 72));
+        limitsTrail = trail();
+        list.addView(settingRow(R.drawable.ic_timer, Ui.ACCENT2, "App limits",
+                "A daily allowance per app", limitsTrail, v -> a.onAppLimits()));
+        list.addView(Ui.divider(c, 72));
+        list.addView(settingRow(R.drawable.ic_hand, Ui.ACCENT, "\"Are you sure?\" screen",
+                "Before Instagram, YouTube & co. once you're over", gateSwitch, v -> gateSwitch.toggle()));
+        list.addView(Ui.divider(c, 72));
+        list.addView(settingRow(R.drawable.ic_vibrate, 0xFF64B5F6, "Vibrate when I cross my goal",
+                "A buzz at your goal, a longer one at double", vibrateSwitch, v -> vibrateSwitch.toggle()));
+        list.addView(Ui.divider(c, 72));
+        list.addView(settingRow(R.drawable.ic_pulse, 0xFFBA68C8, "Pulse when way over",
+                "The pill blinks when a harsh roast lands", pulseSwitch, v -> pulseSwitch.toggle()));
         list.addView(Ui.divider(c, 72));
         allowTrail = trail();
         list.addView(settingRow(R.drawable.ic_check_box, Ui.GOOD, "Apps that don't count",
@@ -275,6 +345,18 @@ public class DashboardScreen {
         footer.setLineSpacing(0, 1.3f);
         col.addView(footer, Ui.matchWrap(c, 18, 0));
         return col;
+    }
+
+    private interface OnToggle { void on(boolean on); }
+
+    private Switch toggle(OnToggle t) {
+        Switch sw = new Switch(c);
+        sw.setThumbTintList(new ColorStateList(
+                new int[][]{{android.R.attr.state_checked}, {}}, new int[]{0xFFFFFFFF, 0xFFB0B0BA}));
+        sw.setTrackTintList(new ColorStateList(
+                new int[][]{{android.R.attr.state_checked}, {}}, new int[]{Ui.ACCENT, Ui.STROKE}));
+        sw.setOnCheckedChangeListener((b, on) -> { if (!binding) t.on(on); });
+        return sw;
     }
 
     private TextView stat(LinearLayout parent, int icon, int color, String name, boolean gap, TextView[] subOut) {
@@ -424,8 +506,33 @@ public class DashboardScreen {
         goalSub.setText(s.goalMs <= 0 ? "Hard mode: every minute gets roasted" : "Roasts get harsher as you pass it");
         goalBar.setProgress((int) (s.goalMs / 60_000L / 15));
 
+        // challenge
+        challengeSeg.select(s.challengeLen);
+        if ("armed".equals(s.challenge)) {
+            challengeStatus.setText("Armed. Lock your phone to start the clock ⏳");
+            challengeStatus.setVisibility(View.VISIBLE);
+            challengeBtn.setText("Cancel challenge");
+            challengeBtn.setTextColor(Ui.TEXT);
+            challengeBtn.setBackground(Ui.ripple(c, Ui.outlined(c, Ui.SURFACE2, Ui.STROKE, 1, 16), 16));
+            challengeBtn.setOnClickListener(v -> a.onChallengeCancel());
+        } else {
+            challengeStatus.setVisibility(View.GONE);
+            boolean can = s.ready && s.enabled;
+            challengeBtn.setText(can ? "Start " + CHALLENGE[s.challengeLen] + " challenge" : "Start the guilt first");
+            challengeBtn.setTextColor(can ? 0xFFFFFFFF : Ui.MUTED);
+            challengeBtn.setBackground(can ? Ui.ripple(c, Ui.gradient(c, 0xFF26A69A, 0xFF4DD0E1, 16), 16)
+                    : Ui.round(c, Ui.SURFACE2, 16));
+            challengeBtn.setOnClickListener(can ? v -> a.onChallengeStart() : null);
+        }
+        String rec = "Won " + s.wins + " · Lost " + s.losses;
+        challengeRecord.setText(s.lastResult == null ? rec : rec + "\n" + s.lastResult);
+
         // settings
         onlyOverSwitch.setChecked(s.onlyOver);
+        gateSwitch.setChecked(s.gate);
+        vibrateSwitch.setChecked(s.vibrate);
+        pulseSwitch.setChecked(s.pulse);
+        limitsTrail.setText(s.limitCount == 0 ? "None" : s.limitCount + (s.limitCount == 1 ? " app" : " apps"));
         allowTrail.setText(s.allowCount + " apps");
         bgTrail.setText(s.protectedBg ? "On" : "Turn on");
         bgTrail.setTextColor(s.protectedBg ? Ui.GOOD : Ui.WARN);
@@ -448,6 +555,10 @@ public class DashboardScreen {
         }
         footer.setText("Version " + s.version + "\nNo internet. Everything stays on your phone.");
         binding = false;
+    }
+
+    public static String levelName(int tier, boolean zeroGoal) {
+        return (zeroGoal ? ZERO_LEVEL_NAMES : LEVEL_NAMES)[Math.max(0, Math.min(4, tier))];
     }
 
     public static String fmt(long ms) {

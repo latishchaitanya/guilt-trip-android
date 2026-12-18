@@ -49,7 +49,11 @@ public class ScreenshotTest {
         s.ready = true;
         s.protectedBg = true;
         s.allPermissions = true;
-        s.version = "0.3.1";
+        s.version = "0.4";
+        s.wins = 3;
+        s.losses = 1;
+        s.lastResult = "Last time: lasted 12m of 30m 💀";
+        s.limitCount = 2;
         return s;
     }
 
@@ -59,6 +63,9 @@ public class ScreenshotTest {
             public void onGoalChanging(int m) {} public void onGoalChanged(int m) {} public void onOnlyOver(boolean on) {}
             public void onAllowList() {} public void onReportPreview() {} public void onBackground() {}
             public void onPermissions() {} public void onToggle() {} public void onShuffle() {}
+            public void onShare() {} public void onChallengeLength(int i) {} public void onChallengeStart() {}
+            public void onChallengeCancel() {} public void onAppLimits() {} public void onGate(boolean on) {}
+            public void onVibrate(boolean on) {} public void onPulse(boolean on) {}
         };
     }
 
@@ -77,7 +84,7 @@ public class ScreenshotTest {
         List<android.view.View> kids = new ArrayList<>();
         for (int i = 0; i < col.getChildCount(); i++) kids.add(col.getChildAt(i));
         col.removeAllViews();
-        int[][] groups = {{0, 1}, {2, 3}, {4, 5}, {6, 7}, {8, 9}, {10, 11}};
+        int[][] groups = {{0, 1}, {2}, {3}, {4, 5}, {6, 7}, {8, 9}, {10, 11}, {12, 13}};
         for (int g = 0; g < groups.length; g++) {
             android.widget.LinearLayout part = new android.widget.LinearLayout(paparazzi.getContext());
             part.setOrientation(android.widget.LinearLayout.VERTICAL);
@@ -146,6 +153,28 @@ public class ScreenshotTest {
         android.graphics.Paint.FontMetrics fm = p.getFontMetrics();
         cv.drawText(name.substring(0, 1), s / 2f, s / 2f - (fm.ascent + fm.descent) / 2f, p);
         return new android.graphics.drawable.BitmapDrawable(c.getResources(), b);
+    }
+
+    @Test public void gateScreen() {
+        com.guilttrip.app.ui.GateScreen g = new com.guilttrip.app.ui.GateScreen(paparazzi.getContext(), "Instagram",
+                "30m over your goal.", "Is Instagram really worth it?", "Today 2h 30m  ·  goal 2h",
+                Guilt.TIER_COLORS[2], new com.guilttrip.app.ui.GateScreen.Actions() {
+                    public void onLeave() {} public void onOpenAnyway() {}
+                });
+        paparazzi.snapshot(g.view(), "gate", 0L);
+    }
+
+    @Test public void appLimits() {
+        Context c = paparazzi.getContext();
+        String[][] apps = {{"Instagram", "#E1306C", "72", "45"}, {"YouTube", "#FF0000", "50", "60"},
+                {"WhatsApp", "#25D366", "41", "0"}, {"Chrome", "#FBBC04", "22", "0"}, {"Netflix", "#E50914", "15", "0"},
+                {"Snapchat", "#FFC400", "6", "0"}, {"X", "#111111", "3", "0"}};
+        List<com.guilttrip.app.ui.LimitsScreen.App> list = new ArrayList<>();
+        for (String[] a : apps) list.add(new com.guilttrip.app.ui.LimitsScreen.App(a[0], a[0], appIcon(c, a[0], a[1]),
+                Long.parseLong(a[2]) * M, Integer.parseInt(a[3])));
+        com.guilttrip.app.ui.LimitsScreen s = new com.guilttrip.app.ui.LimitsScreen(c, list,
+                new com.guilttrip.app.ui.LimitsScreen.Actions() { public void onBack() {} public void onPick(com.guilttrip.app.ui.LimitsScreen.App a) {} });
+        paparazzi.snapshot(s.view(), "app_limits", 0L);
     }
 
     @Test public void allowList() {

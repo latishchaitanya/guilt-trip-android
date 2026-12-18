@@ -4,7 +4,9 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 public final class Prefs {
@@ -64,5 +66,77 @@ public final class Prefs {
 
     public static void setAllowList(Context c, Set<String> v) {
         p(c).edit().putStringSet("allow", new HashSet<>(v)).apply();
+    }
+
+    // ---- v0.4: escalation and the "Are you sure?" screen ----
+
+    public static boolean gateEnabled(Context c) { return p(c).getBoolean("gate", true); }
+    public static void setGateEnabled(Context c, boolean v) { p(c).edit().putBoolean("gate", v).apply(); }
+
+    public static boolean vibrateEnabled(Context c) { return p(c).getBoolean("vibrate", true); }
+    public static void setVibrateEnabled(Context c, boolean v) { p(c).edit().putBoolean("vibrate", v).apply(); }
+
+    public static boolean pulseEnabled(Context c) { return p(c).getBoolean("pulse", true); }
+    public static void setPulseEnabled(Context c, boolean v) { p(c).edit().putBoolean("pulse", v).apply(); }
+
+    /** Highest level we've already buzzed for today, so each crossing vibrates only once. */
+    public static int buzzedLevel(Context c, long day) {
+        return p(c).getLong("buzz_day", 0) == day ? p(c).getInt("buzz_level", -1) : -1;
+    }
+    public static void setBuzzedLevel(Context c, long day, int level) {
+        p(c).edit().putLong("buzz_day", day).putInt("buzz_level", level).apply();
+    }
+
+    // ---- v0.4: per-app limits (package -> minutes per day) ----
+
+    public static Map<String, Integer> appLimits(Context c) {
+        Map<String, Integer> out = new HashMap<>();
+        for (String e : p(c).getStringSet("limits", new HashSet<>())) {
+            int i = e.lastIndexOf('=');
+            if (i <= 0) continue;
+            try { out.put(e.substring(0, i), Integer.parseInt(e.substring(i + 1))); } catch (NumberFormatException ignored) {}
+        }
+        return out;
+    }
+
+    public static void setAppLimit(Context c, String pkg, int minutes) {
+        Map<String, Integer> m = appLimits(c);
+        if (minutes <= 0) m.remove(pkg); else m.put(pkg, minutes);
+        Set<String> out = new HashSet<>();
+        for (Map.Entry<String, Integer> e : m.entrySet()) out.add(e.getKey() + "=" + e.getValue());
+        p(c).edit().putStringSet("limits", out).apply();
+    }
+
+    // ---- v0.4: phone-down challenge ----
+
+    /** "none", "armed" (waiting for the screen to lock) or "running". */
+    public static String challengeState(Context c) { return p(c).getString("ch_state", "none"); }
+    public static long challengeLenMs(Context c) { return p(c).getLong("ch_len", 30 * 60_000L); }
+    public static long challengeStart(Context c) { return p(c).getLong("ch_start", 0); }
+    public static int challengeWins(Context c) { return p(c).getInt("ch_wins", 0); }
+    public static int challengeLosses(Context c) { return p(c).getInt("ch_losses", 0); }
+    /** Last result: "win" or "fail", when it happened and how long it lasted. */
+    public static String challengeResult(Context c) { return p(c).getString("ch_result", null); }
+    public static long challengeResultAt(Context c) { return p(c).getLong("ch_result_at", 0); }
+    public static long challengeLasted(Context c) { return p(c).getLong("ch_lasted", 0); }
+
+    public static void armChallenge(Context c, long lenMs) {
+        p(c).edit().putString("ch_state", "armed").putLong("ch_len", lenMs).putLong("ch_start", 0).apply();
+    }
+    public static void startChallenge(Context c, long now) {
+        p(c).edit().putString("ch_state", "running").putLong("ch_start", now).apply();
+    }
+    public static void cancelChallenge(Context c) {
+        p(c).edit().putString("ch_state", "none").apply();
+    }
+    public static void finishChallenge(Context c, boolean won, long now, long lasted) {
+        SharedPreferences.Editor e = p(c).edit()
+                .putString("ch_state", "none")
+                .putString("ch_result", won ? "win" : "fail")
+                .putLong("ch_result_at", now)
+                .putLong("ch_lasted", lasted);
+        if (won) e.putInt("ch_wins", challengeWins(c) + 1);
+        else e.putInt("ch_losses", challengeLosses(c) + 1);
+        e.apply();
     }
 }

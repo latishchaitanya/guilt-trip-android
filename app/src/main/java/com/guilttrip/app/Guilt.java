@@ -56,6 +56,32 @@ public final class Guilt {
     /** Pick a new line on the next call, e.g. after the user changes language or tone. */
     public static synchronized void reshuffle() { picker.reset(); }
 
+    /** A win/fail line for the challenge notification (only needs the challenge numbers). */
+    public static synchronized String challengeLine(Context ctx, String event) {
+        RoastPicker.Facts f = new RoastPicker.Facts();
+        f.tone = Prefs.tone(ctx);
+        f.challenge = event;
+        f.challengeLenMs = Prefs.challengeLenMs(ctx);
+        f.challengeLastedMs = Prefs.challengeLasted(ctx);
+        f.totalMs = 60_000L;
+        java.util.List<String> ok = new java.util.ArrayList<>();
+        for (String l : book(ctx, Prefs.lang(ctx)).extra("challenge_" + event, f.tone <= 1)) {
+            if (RoastPicker.valid(l, f)) ok.add(l);
+        }
+        return ok.isEmpty() ? "" : RoastPicker.render(ok.get(new Random().nextInt(ok.size())), f);
+    }
+
+    /** {title, line} for the "Are you sure?" screen. */
+    public static synchronized String[] gate(Context ctx, ScreenTime.Result r) {
+        return RoastPicker.gate(book(ctx, Prefs.lang(ctx)), facts(ctx, r), new Random());
+    }
+
+    /** A caption to go with a shared roast card. */
+    public static String shareText(Context ctx) {
+        java.util.List<String> l = book(ctx, Prefs.lang(ctx)).shareText;
+        return l.isEmpty() ? "My phone just roasted me" : l.get(new Random().nextInt(l.size()));
+    }
+
     /** {title, line, summary} for the nightly report card. */
     public static synchronized String[] report(Context ctx, ScreenTime.Result r) {
         return RoastPicker.report(book(ctx, Prefs.lang(ctx)), facts(ctx, r), new Random());
@@ -72,6 +98,18 @@ public final class Guilt {
         f.streakBefore = ScreenTime.streakBeforeToday(ctx, f.goalMs);
         f.hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         f.tone = Prefs.tone(ctx);
+        // v0.4: the app on screen, its limit, and any challenge event
+        f.curLabel = r.curLabel;
+        f.curKey = r.curKey;
+        f.sessionMs = r.sessionMs;
+        f.curAppMs = r.curAppMs;
+        if (r.curPkg != null) {
+            Integer lim = Prefs.appLimits(ctx).get(r.curPkg);
+            f.curLimitMs = lim == null ? 0 : lim * 60_000L;
+        }
+        f.challenge = Challenge.pillEvent(ctx);
+        f.challengeLenMs = Prefs.challengeLenMs(ctx);
+        f.challengeLastedMs = Prefs.challengeLasted(ctx);
         return f;
     }
 
@@ -111,9 +149,22 @@ public final class Guilt {
             String k = it.next();
             b.apps.put(k, mildHarsh(apps.getJSONObject(k)));
         }
-        for (String k : new String[]{"clean", "night", "morning", "unlocks", "equiv", "streak", "streak_broken"}) {
+        for (String k : new String[]{"clean", "night", "morning", "unlocks", "equiv", "streak", "streak_broken",
+                "doom", "limit", "challenge_armed", "challenge_fail", "challenge_win", "gate"}) {
             if (o.has(k)) b.extras.put(k, mildHarsh(o.getJSONObject(k)));
         }
+        JSONObject doomApps = o.optJSONObject("doom_apps");
+        if (doomApps != null) {
+            for (Iterator<String> it = doomApps.keys(); it.hasNext(); ) {
+                String k = it.next();
+                b.doomApps.put(k, mildHarsh(doomApps.getJSONObject(k)));
+            }
+        }
+        b.gateTitleGoal = o.optString("gate_title_goal", b.gateTitleGoal);
+        b.gateTitleZero = o.optString("gate_title_zero", b.gateTitleZero);
+        b.gateTitleLimit = o.optString("gate_title_limit", b.gateTitleLimit);
+        JSONArray share = o.optJSONArray("share_text");
+        if (share != null) b.shareText.addAll(strings(share));
         JSONObject rep = o.getJSONObject("report");
         for (Iterator<String> it = rep.keys(); it.hasNext(); ) {
             String g = it.next();
