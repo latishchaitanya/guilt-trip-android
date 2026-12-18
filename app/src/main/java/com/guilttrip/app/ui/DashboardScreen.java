@@ -45,6 +45,13 @@ public class DashboardScreen {
         public String lastResult;             // e.g. "Last time: lasted 12m of 30m"
         public int limitCount;
         public boolean gate = true, vibrate = true, pulse = true;
+        // v0.5
+        public long[] hours;
+        public String peak;                  // "Worst hour: 10 pm" or null
+        public long coachTarget = -1, coachAvg;
+        public int achCount;
+        public boolean bedtimeOn, quietOn, speak;
+        public String bedtimeText = "", quietText = "";
     }
 
     public interface Actions {
@@ -69,6 +76,18 @@ public class DashboardScreen {
         void onGate(boolean on);
         void onVibrate(boolean on);
         void onPulse(boolean on);
+        // v0.5
+        void onCoachAccept();
+        void onCoachDismiss();
+        void onAchievements();
+        void onBedtime(boolean on);
+        void onEditBedtime();
+        void onQuiet(boolean on);
+        void onEditQuiet();
+        void onSpeak(boolean on);
+        void onSay();
+        void onReportProblem();
+        void onSuggestRoast();
     }
 
     public static final String[] CHALLENGE = {"15 min", "30 min", "1 hour"};
@@ -95,6 +114,10 @@ public class DashboardScreen {
     private Switch onlyOverSwitch, gateSwitch, vibrateSwitch, pulseSwitch;
     private Segmented challengeSeg;
     private TextView challengeBtn, challengeStatus, challengeRecord, limitsTrail;
+    private LinearLayout coachCard;
+    private TextView coachText, peakText, achTrail, bedSub, quietSub;
+    private BarsView bars;
+    private Switch bedSwitch, quietSwitch, speakSwitch;
     private TextView allowTrail, bgTrail, permTrail;
     private TextView cta, footer;
     private boolean binding;
@@ -158,10 +181,40 @@ public class DashboardScreen {
         hero.addView(levelLine);
         col.addView(hero, Ui.matchWrap(c, 0, 14));
 
+        // Goal coach (only shown when it has a suggestion)
+        coachCard = Ui.card(c);
+        coachCard.setBackground(Ui.outlined(c, Ui.alpha(Ui.GOOD, 0.08f), Ui.alpha(Ui.GOOD, 0.4f), 1, 22));
+        LinearLayout ch1 = Ui.row(c);
+        ch1.setGravity(Gravity.TOP);
+        ch1.addView(Ui.iconTile(c, R.drawable.ic_target, Ui.GOOD, 40));
+        coachText = Ui.text(c, "", 14, Ui.TEXT, Ui.MEDIUM);
+        coachText.setLineSpacing(0, 1.2f);
+        coachText.setPadding(dp(14), 0, 0, 0);
+        ch1.addView(coachText, Ui.weight(1));
+        coachCard.addView(ch1);
+        LinearLayout ch2 = Ui.row(c);
+        ch2.setGravity(Gravity.END);
+        TextView later = Ui.text(c, "Not now", 14, Ui.MUTED, Ui.MEDIUM);
+        later.setPadding(dp(16), dp(10), dp(16), dp(10));
+        later.setOnClickListener(v -> a.onCoachDismiss());
+        ch2.addView(later);
+        TextView setIt = Ui.text(c, "Set it", 14, 0xFFFFFFFF, Ui.MEDIUM);
+        setIt.setPadding(dp(20), dp(10), dp(20), dp(10));
+        setIt.setBackground(Ui.ripple(c, Ui.round(c, Ui.GOOD, 16), 16));
+        setIt.setOnClickListener(v -> a.onCoachAccept());
+        ch2.addView(setIt);
+        coachCard.addView(ch2, Ui.matchWrap(c, 12, 0));
+        col.addView(coachCard, Ui.matchWrap(c, 0, 14));
+
         // Pill preview
         LinearLayout pillCard = Ui.card(c);
         LinearLayout pillHead = Ui.row(c);
         pillHead.addView(Ui.text(c, "On your screen now", 14, Ui.TEXT, Ui.MEDIUM), Ui.weight(1));
+        ImageView say = Ui.icon(c, R.drawable.ic_volume, Ui.MUTED, 20);
+        say.setOnClickListener(v -> a.onSay());
+        LinearLayout.LayoutParams sayL = new LinearLayout.LayoutParams(dp(20), dp(20));
+        sayL.rightMargin = dp(16);
+        pillHead.addView(say, sayL);
         ImageView shuffle = Ui.icon(c, R.drawable.ic_shuffle, Ui.MUTED, 18);
         pillHead.addView(shuffle);
         pillCard.addView(pillHead);
@@ -202,7 +255,19 @@ public class DashboardScreen {
         TextView[] top2 = new TextView[1];
         topVal = stat(stats, R.drawable.ic_phone, 0xFFBA68C8, "Top app", true, top2);
         topSub = top2[0];
-        col.addView(stats, Ui.matchWrap(c, 0, 26));
+        col.addView(stats, Ui.matchWrap(c, 0, 14));
+
+        // Today by hour
+        LinearLayout hourCard = Ui.card(c);
+        LinearLayout hh = Ui.row(c);
+        hh.addView(Ui.text(c, "Today by hour", 14, Ui.TEXT, Ui.MEDIUM), Ui.weight(1));
+        peakText = Ui.text(c, "", 12, Ui.lighten(Ui.ACCENT, 0.2f), Ui.MEDIUM);
+        hh.addView(peakText);
+        hourCard.addView(hh);
+        bars = new BarsView(c);
+        hourCard.addView(bars, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(90)));
+        ((LinearLayout.LayoutParams) bars.getLayoutParams()).topMargin = dp(14);
+        col.addView(hourCard, Ui.matchWrap(c, 0, 26));
 
         // Phone-down challenge
         col.addView(Ui.sectionTitle(c, "Phone-down challenge"), Ui.matchWrap(c, 0, 10));
@@ -302,8 +367,28 @@ public class DashboardScreen {
         gateSwitch = toggle(on -> a.onGate(on));
         vibrateSwitch = toggle(on -> a.onVibrate(on));
         pulseSwitch = toggle(on -> a.onPulse(on));
+        bedSwitch = toggle(on -> a.onBedtime(on));
+        quietSwitch = toggle(on -> a.onQuiet(on));
+        speakSwitch = toggle(on -> a.onSpeak(on));
         list.addView(settingRow(R.drawable.ic_eye_off, 0xFF90A4AE, "Only when over goal",
                 "Keep the pill hidden until you've earned it", onlyOverSwitch, v -> onlyOverSwitch.toggle()));
+        list.addView(Ui.divider(c, 72));
+        achTrail = trail();
+        list.addView(settingRow(R.drawable.ic_trophy, Ui.WARN, "Achievements",
+                "12 badges to earn", achTrail, v -> a.onAchievements()));
+        list.addView(Ui.divider(c, 72));
+        View bedRow = settingRow(R.drawable.ic_moon, 0xFF9575CD, "Bedtime mode",
+                "", bedSwitch, v -> a.onEditBedtime());
+        bedSub = (TextView) ((LinearLayout) ((LinearLayout) bedRow).getChildAt(1)).getChildAt(1);
+        list.addView(bedRow);
+        list.addView(Ui.divider(c, 72));
+        View quietRow = settingRow(R.drawable.ic_eye_off, 0xFF4DB6AC, "Quiet hours",
+                "", quietSwitch, v -> a.onEditQuiet());
+        quietSub = (TextView) ((LinearLayout) ((LinearLayout) quietRow).getChildAt(1)).getChildAt(1);
+        list.addView(quietRow);
+        list.addView(Ui.divider(c, 72));
+        list.addView(settingRow(R.drawable.ic_volume, 0xFF64B5F6, "Say roasts out loud",
+                "At your goal, doomscrolls and challenges", speakSwitch, v -> speakSwitch.toggle()));
         list.addView(Ui.divider(c, 72));
         limitsTrail = trail();
         list.addView(settingRow(R.drawable.ic_timer, Ui.ACCENT2, "App limits",
@@ -333,6 +418,16 @@ public class DashboardScreen {
         list.addView(settingRow(R.drawable.ic_shield, 0xFFBA68C8, "Permissions",
                 "What the app needs and why", permTrail, v -> a.onPermissions()));
         col.addView(list, Ui.matchWrap(c, 0, 26));
+
+        // Feedback
+        LinearLayout fb = Ui.column(c);
+        fb.setBackground(Ui.outlined(c, Ui.SURFACE, Ui.STROKE, 1, 22));
+        fb.addView(settingRow(R.drawable.ic_bug, Ui.ACCENT, "Report a problem",
+                "Opens GitHub with your phone details filled in", trail(), v -> a.onReportProblem()));
+        fb.addView(Ui.divider(c, 72));
+        fb.addView(settingRow(R.drawable.ic_sparkle, Ui.ACCENT2, "Suggest a roast",
+                "Any language. The best ones ship in the next version", trail(), v -> a.onSuggestRoast()));
+        col.addView(fb, Ui.matchWrap(c, 0, 26));
 
         // Main button
         cta = Ui.primaryButton(c, "");
@@ -533,6 +628,27 @@ public class DashboardScreen {
         vibrateSwitch.setChecked(s.vibrate);
         pulseSwitch.setChecked(s.pulse);
         limitsTrail.setText(s.limitCount == 0 ? "None" : s.limitCount + (s.limitCount == 1 ? " app" : " apps"));
+        // v0.5
+        if (s.coachTarget > 0) {
+            coachCard.setVisibility(View.VISIBLE);
+            coachText.setText("Goal coach: you've averaged " + fmt(s.coachAvg) + " a day this week. Try a goal of "
+                    + fmt(s.coachTarget) + "?");
+        } else {
+            coachCard.setVisibility(View.GONE);
+        }
+        bars.setHours(s.hours, -1);
+        if (s.hours != null) {
+            int pk = -1; long mx = 0;
+            for (int i = 0; i < 24; i++) if (s.hours[i] > mx) { mx = s.hours[i]; pk = i; }
+            bars.setHours(s.hours, pk);
+        }
+        peakText.setText(s.peak == null ? "" : s.peak);
+        achTrail.setText(s.achCount + " / 12");
+        bedSwitch.setChecked(s.bedtimeOn);
+        bedSub.setText(s.bedtimeText);
+        quietSwitch.setChecked(s.quietOn);
+        quietSub.setText(s.quietText);
+        speakSwitch.setChecked(s.speak);
         allowTrail.setText(s.allowCount + " apps");
         bgTrail.setText(s.protectedBg ? "On" : "Turn on");
         bgTrail.setTextColor(s.protectedBg ? Ui.GOOD : Ui.WARN);

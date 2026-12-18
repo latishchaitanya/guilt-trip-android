@@ -11,7 +11,8 @@
         "%t so far. Look at you, living life.",
         "%t. Your phone is getting a well-earned rest.",
         "%t today. This is what balance looks like.",
-        "%t so far. A calm day suits you."
+        "%t so far. A calm day suits you.",
+        "%t so far. Your future self says thanks."
       ],
       [
         "%t today. Maybe stretch a bit?",
@@ -22,7 +23,8 @@
         "%t. Your shoulders could use a stretch.",
         "%t so far, mostly %a.",
         "%t. Maybe check on a friend in person?",
-        "%t. Maybe a short walk before the next scroll?"
+        "%t. Maybe a short walk before the next scroll?",
+        "%t. A few minutes outside would do wonders."
       ],
       [
         "Past your %g goal. Small break?",
@@ -33,7 +35,8 @@
         "%t today. Some fresh air might help.",
         "%o past your goal. No stress, just a nudge.",
         "%t. Your goal says it's time for a pause.",
-        "%o past your goal. A stretch would feel nice now."
+        "%o past your goal. A stretch would feel nice now.",
+        "%o over. No guilt, just a gentle nudge to rest."
       ],
       [
         "%t today, mostly %a. Put it down for a bit?",
@@ -44,7 +47,8 @@
         "%t. Let's take a real break.",
         "%t. A cup of tea without the phone?",
         "%o over. Your eyes have been working hard.",
-        "%t today. Your eyes deserve a proper break."
+        "%t today. Your eyes deserve a proper break.",
+        "%t today. Give your thumbs the evening off."
       ],
       [
         "%t today. The world outside misses you.",
@@ -55,7 +59,8 @@
         "%t. Let's call it a day for the phone.",
         "%t. You deserve a break from this.",
         "%o over. Go do something that makes you smile.",
-        "%t. Let's put it down and do something kind for yourself."
+        "%t. Let's put it down and do something kind for yourself.",
+        "%t. Tomorrow's a clean slate. Tonight, rest."
       ]
     ],
     "honest": [
@@ -68,7 +73,8 @@
         "%t today. Enjoy this while it lasts.",
         "%t. Proof that you can, actually.",
         "%t. Low numbers. Keep them low.",
-        "%t. Low effort, high respect."
+        "%t. Low effort, high respect.",
+        "%t. This is what discipline looks like."
       ],
       [
         "%t today. %a is winning.",
@@ -79,7 +85,8 @@
         "%t already. The day isn't over.",
         "%t. Just checking: are you actually enjoying this?",
         "%t. Half your goal, gone.",
-        "%t. You're spending it faster than you think."
+        "%t. You're spending it faster than you think.",
+        "%t. Still fine. Don't push it."
       ],
       [
         "%o over your goal. You set that goal.",
@@ -90,7 +97,8 @@
         "%t today. Still scrolling?",
         "You passed %g a while ago. Just saying.",
         "%t. Goal missed. Scrolling continues.",
-        "%o over. The goal didn't move. You did."
+        "%o over. The goal didn't move. You did.",
+        "%o over. The phone won this round."
       ],
       [
         "%t today. That's a whole movie. Or two.",
@@ -101,7 +109,8 @@
         "%t. Remember when you had hobbies?",
         "%t. You'll want this time back. You won't get it.",
         "%o over. This is becoming a pattern.",
-        "%t. That's a long flight's worth of scrolling."
+        "%t. That's a long flight's worth of scrolling.",
+        "%t. You'll remember none of what you scrolled."
       ],
       [
         "%t. You could've learned a language.",
@@ -112,7 +121,8 @@
         "%t today. Something has to change.",
         "%t. That's not screen time, that's a shift.",
         "%o over. Tomorrow needs a different plan.",
-        "%t. At this point, the phone is the main character."
+        "%t. At this point, the phone is the main character.",
+        "%t. That's more screen than some people sleep."
       ]
     ],
     "savage": [
@@ -125,7 +135,8 @@
         "%t. I give it an hour before you crack.",
         "%t. Cute. Let's see you keep it.",
         "%t. Your thumb is just stretching.",
-        "%t. Even your thumb is confused."
+        "%t. Even your thumb is confused.",
+        "%t. Enjoy the moral high ground while it lasts."
       ],
       [
         "%t. %a doesn't love you back.",
@@ -136,7 +147,8 @@
         "%t. You're one reel away from regret.",
         "%t. Put it down before it gets embarrassing.",
         "%t. Your to-do list is crying in a corner.",
-        "%t. Your attention is on a payment plan."
+        "%t. Your attention is on a payment plan.",
+        "%t. Your thumb is clocking in for the night shift."
       ],
       [
         "%o over. Your goal was a suggestion, apparently.",
@@ -147,7 +159,8 @@
         "Goal: %g. Reality: %t. Yikes.",
         "%t. Your phone is tired of you.",
         "%o over. Your self-control is on silent mode.",
-        "%o over. The goal is crying in the corner."
+        "%o over. The goal is crying in the corner.",
+        "%o over. Your goal is now fan fiction."
       ],
       [
         "%t. Mostly %a. Touch grass.",
@@ -158,7 +171,8 @@
         "%t. This isn't a habit, it's a lifestyle.",
         "%t. Your neck is begging for mercy.",
         "%o over. At this point the phone owns you.",
-        "%t. Your phone gets more of your day than your friends do."
+        "%t. Your phone gets more of your day than your friends do.",
+        "%t. Your battery has more self-respect."
       ],
       [
         "%t. That's a part-time job with no salary.",
@@ -169,7 +183,8 @@
         "%t. Your eyes are applying for a transfer.",
         "%t. Your couch has given up on you.",
         "%o over. This is a hostage situation.",
-        "%t. You've basically moved into the phone."
+        "%t. You've basically moved into the phone.",
+        "%t. Your screen should be listed as a dependant."
       ]
     ],
     "promax": [
@@ -182,7 +197,8 @@
         "%t. Clean so far. Like a criminal on day one of parole.",
         "%t. Low score. Still a suspect.",
         "%t. Don't make me screenshot this for later.",
-        "%t. Don't worry, you'll ruin it later."
+        "%t. Don't worry, you'll ruin it later.",
+        "%t. Even saints slip. You will too."
       ],
       [
         "%t. Your phone has seen more of you than your family.",
@@ -193,7 +209,8 @@
         "%t. Your thumb has done more cardio than you.",
         "%t. %a thanks you for your free labour.",
         "%t. You call this a break? Your phone calls it a date.",
-        "%t. Your screen sees your face more than your mirror does."
+        "%t. Your screen sees your face more than your mirror does.",
+        "%t. Your attention span is in witness protection."
       ],
       [
         "%o over. You broke your own rule. Again.",
@@ -204,7 +221,8 @@
         "%t. This phone is your real full-time job.",
         "No time to call your mom, but %t for your phone?",
         "%t. Your screen-time graph looks like a stock that never crashes.",
-        "%o over. Self-control left you on read."
+        "%o over. Self-control left you on read.",
+        "%o over. You haggle with your goal like it owes you money."
       ],
       [
         "%t. Your thumb deserves employee of the month.",
@@ -215,7 +233,8 @@
         "%t. If doomscrolling were a sport, you'd have a medal.",
         "%t. Your eyes have filed for divorce.",
         "%o over. Your excuses are buffering.",
-        "%t. Even the Wi-Fi is tired of you."
+        "%t. Even the Wi-Fi is tired of you.",
+        "%t. Your phone knows your face better than your passport."
       ],
       [
         "%t. That's a full-time job. Unpaid. Sad.",
@@ -226,7 +245,8 @@
         "%t. Even your phone wants a break from you.",
         "%t. You've seen more ads today than sunlight.",
         "%o over. Your life is buffering. Please wait.",
-        "%t. Somebody send a search party for your free time."
+        "%t. Somebody send a search party for your free time.",
+        "%t. Doctors will study your thumb."
       ]
     ]
   },
@@ -593,5 +613,67 @@
   },
   "report_title": "Today's report card: %G",
   "report_summary": "%t screen time · %u unlocks · worst: %a (%d)",
-  "report_summary_noapp": "%t screen time · %u unlocks"
+  "report_summary_noapp": "%t screen time · %u unlocks",
+  "bedtime": {
+    "mild": [
+      "It's bedtime. %t today. Let the phone sleep too.",
+      "Bedtime mode is on. Every minute now counts double.",
+      "Past your bedtime. Your pillow misses you."
+    ],
+    "harsh": [
+      "Bedtime. Every minute now counts double. Keep going, I dare you.",
+      "It's past bedtime and you're still here. Bold.",
+      "Bedtime scrolling: double the guilt, zero the sleep.",
+      "Your alarm is going to take this personally."
+    ]
+  },
+  "recap": {
+    "mild": [
+      "Yesterday: %y. Today's a fresh start.",
+      "Yesterday you spent %y on screen, mostly on %b. Let's do better today.",
+      "%y yesterday. New day, new chance."
+    ],
+    "harsh": [
+      "Yesterday: %y, mostly %b. Today's a fresh start. Don't waste it.",
+      "%y yesterday. Let's not repeat that.",
+      "Yesterday: %y, and %b got most of it. Today, take it back.",
+      "%y yesterday. Your phone had a great day. You didn't."
+    ]
+  },
+  "achievement": {
+    "mild": [
+      "%A! Proud of you.",
+      "New badge: %A. Keep going."
+    ],
+    "harsh": [
+      "%A. Don't let it go to your head.",
+      "%A unlocked. Suspicious, but okay.",
+      "%A. Who even are you?"
+    ]
+  },
+  "weekly": {
+    "A": [
+      "Grade A week. Frame it.",
+      "A week like this deserves a medal. Or a nap."
+    ],
+    "B": [
+      "Solid B week. Close to great.",
+      "B. Respectable. Next week, aim higher."
+    ],
+    "C": [
+      "C week. Average, and you know it.",
+      "C. Your goal and your week barely know each other."
+    ],
+    "D": [
+      "D week. Your thumbs worked overtime.",
+      "D. Next week can only go up. Hopefully."
+    ],
+    "F": [
+      "F week. The phone won. Every day.",
+      "F. That wasn't a week, that was a screen-time marathon."
+    ]
+  },
+  "weekly_title": "This week's report card: %G",
+  "weekly_summary": "Avg %t a day · best %B · worst %W · top: %a",
+  "weekly_summary_noapp": "Avg %t a day · best %B · worst %W"
 }

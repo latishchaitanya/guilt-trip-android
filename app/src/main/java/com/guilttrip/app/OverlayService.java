@@ -76,6 +76,8 @@ public class OverlayService extends Service {
     private int shownTier = -1;
     private String notifText;   // what the notification currently says
     private boolean eventShowing; // a challenge message is on the pill
+    private long lastAchCheck;    // achievements are checked at most every 5 minutes
+    private long lastDoomSaid = -1;
 
     // "Are you sure?" screen
     private boolean gateWatch;            // over goal or over a limit: watch app switches
@@ -106,14 +108,24 @@ public class OverlayService extends Service {
                 Challenge.onScreenOff(c);
                 stopTicking();
             } else if (Intent.ACTION_USER_PRESENT.equals(a)) {
-                if (Challenge.onUnlock(c)) buzz(new long[]{0, 60, 80, 60});
+                unlocked(c);
                 startTicking(); // unlocked
             } else if (Intent.ACTION_SCREEN_ON.equals(a) && !isLocked()) {
-                if (Challenge.onUnlock(c)) buzz(new long[]{0, 60, 80, 60});
+                unlocked(c);
                 startTicking(); // screen on with no lock screen (e.g. no PIN set)
             }
         }
     };
+
+    /** On every unlock: settle a running challenge, and the first one of the day gets a recap. */
+    private void unlocked(Context c) {
+        if (Challenge.onUnlock(c)) {
+            buzz(new long[]{0, 60, 80, 60});
+            String ev = Challenge.pillEvent(c);
+            if (ev != null && !"armed".equals(ev)) speak(Guilt.challengeLine(c, ev));
+        }
+        try { HabitsRunner.maybeRecap(c); } catch (Exception ignored) {}
+    }
 
     public static void start(Context c) {
         try {
@@ -182,6 +194,7 @@ public class OverlayService extends Service {
     }
 
     @Override public void onDestroy() {
+        Speaker.shutdown();
         stopTicking();
         try { unregisterReceiver(screenReceiver); } catch (Exception ignored) {}
         super.onDestroy();
@@ -248,7 +261,7 @@ public class OverlayService extends Service {
                 + Guilt.goalText(goalMs));
 
         String msg = Guilt.message(this, r);
-        int tier = Guilt.tier(r.totalMs, goalMs);
+        int tier = Guilt.tier(this, r); // includes the bedtime penalty
         boolean changed = !msg.equals(shownText);
         if (changed) {                         // skip redraw if nothing changed
             pill.setText(msg);
@@ -260,7 +273,33 @@ public class OverlayService extends Service {
         }
         applyVisibility();
         if (changed && tier >= 3 && Prefs.pulseEnabled(this)) pulse(tier == 4 ? 4 : 2);
-        maybeBuzzForLevel(tier);
+        maybeBuzzForLevel(tier, msg);
+        if (changed) {
+            try { GuiltWidget.update(this, r, msg); } catch (Exception ignored) {}
+        }
+        // Say each new doomscroll milestone (20m, 30m, 40m…) out loud
+        long doom = r.sessionMs >= RoastPicker.DOOM_MS ? r.sessionMs / (10 * 60_000L) : -1;
+        if (doom >= 2 && doom != lastDoomSaid) { lastDoomSaid = doom; speak(msg); }
+        if (doom < 0) lastDoomSaid = -1;
+        long now = System.currentTimeMillis();
+        if (now - lastAchCheck > 5 * 60_000L) {
+            lastAchCheck = now;
+            try { HabitsRunner.checkAchievements(this, r); } catch (Exception ignored) {}
+        }
+    }
+
+    /** Quiet hours: no pill, no gate, no buzzing, no talking. Time still counts. */
+    private boolean quietNow() {
+        if (!Prefs.quietOn(this)) return false;
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        int dow = cal.get(java.util.Calendar.DAY_OF_WEEK);
+        boolean weekend = dow == java.util.Calendar.SATURDAY || dow == java.util.Calendar.SUNDAY;
+        if (Prefs.quietWeekdaysOnly(this) && weekend) return false;
+        return Habits.inWindow(Prefs.quietStart(this), Prefs.quietEnd(this), cal.get(java.util.Calendar.HOUR_OF_DAY));
+    }
+
+    private void speak(String text) {
+        if (Prefs.speakOn(this) && !quietNow()) Speaker.say(this, text);
     }
 
     /** One place that decides whether the pill should be on screen right now. */
@@ -270,7 +309,8 @@ public class OverlayService extends Service {
                 && System.currentTimeMillis() >= snoozeUntil
                 && !landscape
                 && !fullscreen
-                && !(Prefs.onlyOverGoal(this) && underGoal && !eventShowing);
+                && !(Prefs.onlyOverGoal(this) && underGoal && !eventShowing)
+                && !quietNow();
         if (show) showPill(); else hidePill();
     }
 
@@ -290,15 +330,17 @@ public class OverlayService extends Service {
     }
 
     /** One buzz when you cross your goal, a longer one at double. Once a day each. */
-    private void maybeBuzzForLevel(int tier) {
-        if (!Prefs.vibrateEnabled(this)) return;
+    private void maybeBuzzForLevel(int tier, String msg) {
+        if (quietNow()) return;
         long day = ScreenTime.startOfToday();
         int done = Prefs.buzzedLevel(this, day);
         if (tier >= 4 && done < 4) {
-            buzz(new long[]{0, 400, 120, 400});
+            if (Prefs.vibrateEnabled(this)) buzz(new long[]{0, 400, 120, 400});
+            speak(msg);
             Prefs.setBuzzedLevel(this, day, 4);
         } else if (tier >= 2 && done < 2) {
-            buzz(new long[]{0, 120, 100, 120});
+            if (Prefs.vibrateEnabled(this)) buzz(new long[]{0, 120, 100, 120});
+            speak(msg);
             Prefs.setBuzzedLevel(this, day, 2);
         }
     }
@@ -352,7 +394,7 @@ public class OverlayService extends Service {
     }
 
     private boolean shouldGate(ScreenTime.Result r) {
-        if (!Prefs.gateEnabled(this) || r.curPkg == null || r.curPkg.equals(getPackageName())) return false;
+        if (!Prefs.gateEnabled(this) || quietNow() || r.curPkg == null || r.curPkg.equals(getPackageName())) return false;
         Long until = allowedUntil.get(r.curPkg);
         if (until != null && System.currentTimeMillis() < until) return false;
         Integer lim = Prefs.appLimits(this).get(r.curPkg);
@@ -371,6 +413,7 @@ public class OverlayService extends Service {
         gate = new GateScreen(this, name, text[0], text[1], stats, Guilt.TIER_COLORS[Math.max(tier, 2)],
                 new GateScreen.Actions() {
                     @Override public void onLeave() {
+                        Prefs.addGateLeave(OverlayService.this);
                         hideGate();
                         try {
                             startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
@@ -393,6 +436,7 @@ public class OverlayService extends Service {
             wm.addView(gateView, lp);
             gate.start();
             buzz(new long[]{0, 40});
+            speak(text[0] + " " + text[1]);
         } catch (Exception e) {
             gateView = null;
             gatedPkg = null;

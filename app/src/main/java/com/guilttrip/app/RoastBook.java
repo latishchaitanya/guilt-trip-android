@@ -21,6 +21,9 @@ final class RoastBook {
     final Map<String, Map<String, List<String>>> doomApps = new HashMap<>();
     String gateTitleGoal = "%o", gateTitleZero = "%t", gateTitleLimit = "%c";
     final List<String> shareText = new ArrayList<>();
+    /** v0.5: weekly report card, grade letter -> lines */
+    final Map<String, List<String>> weekly = new HashMap<>();
+    String weeklyTitle = "%G", weeklySummary = "%t", weeklySummaryNoApp = "%t";
     /** grade letter -> lines */
     final Map<String, List<String>> report = new HashMap<>();
     String reportTitle = "%G";

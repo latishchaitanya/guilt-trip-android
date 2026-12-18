@@ -54,6 +54,14 @@ public class PhoneScreenshotTest {
         s.losses = 1;
         s.lastResult = "Last time: lasted 12m of 30m 💀";
         s.limitCount = 2;
+        s.hours = new long[24];
+        long[] hv = {0,0,0,0,0,0,0,5,12,8,15,20,25,10,8,12,18,22,30,35,42,55,48,20};
+        for (int i = 0; i < 24; i++) s.hours[i] = hv[i] * M;
+        s.peak = "Worst hour: 9 pm";
+        s.coachTarget = 135 * M; s.coachAvg = 158 * M;
+        s.achCount = 4; s.bedtimeOn = true; s.bedtimeText = "Counts double from 11 pm to 6 am · tap to change";
+        s.quietText = "No pill on weekdays 10 am to 1 pm · tap to change";
+        s.version = "0.5";
         return s;
     }
 
@@ -66,6 +74,10 @@ public class PhoneScreenshotTest {
             public void onShare() {} public void onChallengeLength(int i) {} public void onChallengeStart() {}
             public void onChallengeCancel() {} public void onAppLimits() {} public void onGate(boolean on) {}
             public void onVibrate(boolean on) {} public void onPulse(boolean on) {}
+            public void onCoachAccept() {} public void onCoachDismiss() {} public void onAchievements() {}
+            public void onBedtime(boolean on) {} public void onEditBedtime() {} public void onQuiet(boolean on) {}
+            public void onEditQuiet() {} public void onSpeak(boolean on) {} public void onSay() {}
+            public void onReportProblem() {} public void onSuggestRoast() {}
         };
     }
 

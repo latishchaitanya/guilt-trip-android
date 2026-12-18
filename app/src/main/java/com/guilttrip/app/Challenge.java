@@ -36,6 +36,7 @@ public class Challenge extends BroadcastReceiver {
         long len = Prefs.challengeLenMs(c);
         if (now - Prefs.challengeStart(c) >= len) {
             Prefs.finishChallenge(c, true, now, len);
+            if (len >= 60 * 60_000L) Prefs.setWonHour(c);
             notifyResult(c, "win");
         }
     }
@@ -76,6 +77,7 @@ public class Challenge extends BroadcastReceiver {
             notifyResult(c, "fail");
         } else {
             Prefs.finishChallenge(c, true, now, len);
+            if (len >= 60 * 60_000L) Prefs.setWonHour(c);
             alarm(c, 0);
         }
         Guilt.reshuffle();

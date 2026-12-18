@@ -139,4 +139,65 @@ public final class Prefs {
         else e.putInt("ch_losses", challengeLosses(c) + 1);
         e.apply();
     }
+
+    // ---- v0.5: bedtime, quiet hours, out loud ----
+
+    public static boolean bedtimeOn(Context c) { return p(c).getBoolean("bed_on", false); }
+    public static int bedtimeStart(Context c) { return p(c).getInt("bed_start", 23); }
+    public static int bedtimeWake(Context c) { return p(c).getInt("bed_wake", 6); }
+    public static void setBedtime(Context c, boolean on, int start, int wake) {
+        p(c).edit().putBoolean("bed_on", on).putInt("bed_start", start).putInt("bed_wake", wake).apply();
+    }
+
+    public static boolean quietOn(Context c) { return p(c).getBoolean("quiet_on", false); }
+    public static int quietStart(Context c) { return p(c).getInt("quiet_start", 10); }
+    public static int quietEnd(Context c) { return p(c).getInt("quiet_end", 13); }
+    public static boolean quietWeekdaysOnly(Context c) { return p(c).getBoolean("quiet_weekdays", true); }
+    public static void setQuiet(Context c, boolean on, int start, int end, boolean weekdaysOnly) {
+        p(c).edit().putBoolean("quiet_on", on).putInt("quiet_start", start).putInt("quiet_end", end)
+                .putBoolean("quiet_weekdays", weekdaysOnly).apply();
+    }
+
+    public static boolean speakOn(Context c) { return p(c).getBoolean("speak", false); }
+    public static void setSpeakOn(Context c, boolean v) { p(c).edit().putBoolean("speak", v).apply(); }
+
+    // ---- v0.5: goal coach, morning recap, weekly report ----
+
+    /** The coach card stays hidden until this time after "Not now". */
+    public static long coachSnoozedUntil(Context c) { return p(c).getLong("coach_snooze", 0); }
+    public static void snoozeCoach(Context c, long until) { p(c).edit().putLong("coach_snooze", until).apply(); }
+
+    public static long recapDay(Context c) { return p(c).getLong("recap_day", 0); }
+    public static void setRecapDay(Context c, long day) { p(c).edit().putLong("recap_day", day).apply(); }
+
+    public static long weeklyDay(Context c) { return p(c).getLong("weekly_day", 0); }
+    public static void setWeeklyDay(Context c, long day) { p(c).edit().putLong("weekly_day", day).apply(); }
+
+    // ---- v0.5: achievements ----
+
+    /** Earned badges: id -> when. */
+    public static Map<String, Long> achievements(Context c) {
+        Map<String, Long> out = new HashMap<>();
+        for (String e : p(c).getStringSet("ach", new HashSet<>())) {
+            int i = e.lastIndexOf('=');
+            if (i <= 0) continue;
+            try { out.put(e.substring(0, i), Long.parseLong(e.substring(i + 1))); } catch (NumberFormatException ignored) {}
+        }
+        return out;
+    }
+
+    public static void addAchievement(Context c, String id, long when) {
+        Set<String> s = new HashSet<>(p(c).getStringSet("ach", new HashSet<>()));
+        s.add(id + "=" + when);
+        p(c).edit().putStringSet("ach", s).apply();
+    }
+
+    public static int gateLeaves(Context c) { return p(c).getInt("gate_leaves", 0); }
+    public static void addGateLeave(Context c) { p(c).edit().putInt("gate_leaves", gateLeaves(c) + 1).apply(); }
+
+    public static boolean shared(Context c) { return p(c).getBoolean("shared", false); }
+    public static void setShared(Context c) { p(c).edit().putBoolean("shared", true).apply(); }
+
+    public static boolean wonHour(Context c) { return p(c).getBoolean("won_hour", false); }
+    public static void setWonHour(Context c) { p(c).edit().putBoolean("won_hour", true).apply(); }
 }

@@ -56,6 +56,7 @@ public class Share extends ContentProvider {
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             send.setClipData(ClipData.newRawUri("roast", uri));
             a.startActivity(Intent.createChooser(send, "Share your roast"));
+            Prefs.setShared(a);
         } catch (Exception e) {
             Toast.makeText(a, "Couldn't make the card, sorry", Toast.LENGTH_SHORT).show();
         }

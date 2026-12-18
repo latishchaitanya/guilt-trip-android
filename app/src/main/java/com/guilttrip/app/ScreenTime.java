@@ -40,6 +40,9 @@ public final class ScreenTime {
         public long sessionMs;        // open nonstop for this long
         public long curAppMs;         // its time today
         public Map<String, Long> perApp = new HashMap<>();
+        // v0.5
+        public long[] hours = new long[24];  // screen time per hour today
+        public long firstUnlock = -1;       // time of today's first unlock
 
         Result(long totalMs, int unlocks, String topPkg, String topAppLabel, String topAppKey, long topAppMs) {
             this.totalMs = totalMs;
@@ -138,6 +141,8 @@ public final class ScreenTime {
         }
         Result r = new Result(total, counter.unlocks(), pkg, label, key, topMs);
         r.perApp = counter.perPkgAt(now);
+        r.hours = counter.hoursAt(now);
+        r.firstUnlock = counter.firstUnlock();
         r.curPkg = counter.currentPkg();
         if (r.curPkg != null) {
             r.curLabel = labelFor(app, r.curPkg);
@@ -169,6 +174,27 @@ public final class ScreenTime {
         streakGoal = goalMs;
         streakDays = n;
         return n;
+    }
+
+    /** Totals for the n finished days before today, oldest first (null where unknown). */
+    public static synchronized java.util.List<Long> lastDays(Context ctx, int n) {
+        Context app = ctx.getApplicationContext();
+        if (ignoredPkgs == null) ignoredPkgs = ignored(app);
+        long today = startOfToday();
+        java.util.List<Long> out = new java.util.ArrayList<>();
+        for (int i = n; i >= 1; i--) out.add(pastDayTotal(app, startOfDay(today, i), i <= HISTORY_LOOKBACK_DAYS));
+        return out;
+    }
+
+    /** The most-used app's name on a finished day (worked out on demand, not cached). */
+    public static synchronized String topAppOn(Context ctx, long dayStart) {
+        Context app = ctx.getApplicationContext();
+        if (ignoredPkgs == null) ignoredPkgs = ignored(app);
+        long dayEnd = startOfDay(dayStart + 36 * 3_600_000L, 0);
+        UsageCounter c = new UsageCounter(dayStart, ignoredPkgs);
+        if (!feed(app, c, dayStart, dayEnd)) return null;
+        Map.Entry<String, Long> top = c.topAt(dayEnd);
+        return top == null || top.getValue() < 5 * 60_000L ? null : labelFor(app, top.getKey());
     }
 
     /** Screen time for a finished day, from the saved history or worked out now. */

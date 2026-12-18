@@ -35,7 +35,13 @@ final class RoastPicker {
         long curLimitMs;              // its daily limit (0 = none)
         String challenge;             // null, "armed", "fail" or "win"
         long challengeLenMs, challengeLastedMs;
+        // v0.5
+        boolean bedtime;              // inside the bedtime window right now
+        long penaltyMs;               // bedtime minutes count double: this is the extra
     }
+
+    /** The time the level is judged on: real time plus the bedtime penalty. */
+    static long guiltMs(Facts f) { return f.totalMs + f.penaltyMs; }
 
     /** Nonstop time on one app before the doomscroll roasts start. */
     static final long DOOM_MS = 20 * 60_000L;
@@ -75,12 +81,12 @@ final class RoastPicker {
 
     /** The line to show right now. */
     String current(RoastBook book, String lang, Facts f, long nowMs, long rotateMs) {
-        int tier = tier(f.totalMs, f.goalMs);
+        int tier = tier(guiltMs(f), f.goalMs);
         // A new doomscroll milestone every 10 minutes, a limit crossing or a challenge
         // event changes the key, so the pill reacts immediately.
         long doom = dooming(f) ? f.sessionMs / (10 * MIN) : -1;
         String key = lang + "|" + f.tone + "|" + tier + "|" + doom + "|" + overLimit(f) + "|" + f.challenge
-                + "|" + (dooming(f) || overLimit(f) ? f.curLabel : "");
+                + "|" + (dooming(f) || overLimit(f) ? f.curLabel : "") + "|" + f.bedtime;
         long s = nowMs / Math.max(10_000L, rotateMs);
         if (template == null || !key.equals(stateKey) || s != slot || !valid(template, f)) {
             template = pick(book, f, tier);
@@ -117,7 +123,8 @@ final class RoastPicker {
         }
         if (f.unlocks >= 30) add(pools, weights, book.extra("unlocks", mild), 2, f);
         if (f.totalMs >= 60 * MIN) add(pools, weights, book.extra("equiv", mild), 2, f);
-        if (f.hour >= 23 || f.hour < 5) add(pools, weights, book.extra("night", mild), 4, f);
+        if (f.bedtime) add(pools, weights, book.extra("bedtime", mild), 10, f);
+        else if (f.hour >= 23 || f.hour < 5) add(pools, weights, book.extra("night", mild), 4, f);
         else if (f.hour < 9) add(pools, weights, book.extra("morning", mild), 3, f);
         if (f.streakBefore >= 2) {
             if (f.totalMs <= f.goalMs) add(pools, weights, book.extra("streak", mild), 2, f);
@@ -214,6 +221,45 @@ final class RoastPicker {
     static String fmtShort(long ms) {
         if (ms < MIN) return Math.max(0, ms / 1000) + "s";
         return fmt(ms);
+    }
+
+    // ---- v0.5: morning recap, weekly report, achievements ----
+
+    /** Yesterday in one line. %y = yesterday's total, %b = its top app (lines with %b need one). */
+    static String recap(RoastBook book, int tone, long yesterdayMs, String yesterdayApp, Random rnd) {
+        List<String> ok = new ArrayList<>();
+        for (String l : book.extra("recap", tone <= 1)) {
+            if (l.contains("%b") && yesterdayApp == null) continue;
+            ok.add(l);
+        }
+        if (ok.isEmpty()) return fmt(yesterdayMs);
+        return ok.get(rnd.nextInt(ok.size()))
+                .replace("%y", fmt(yesterdayMs))
+                .replace("%b", yesterdayApp == null ? "" : yesterdayApp);
+    }
+
+    /** Returns {title, line, summary} for the weekly report card. */
+    static String[] weekly(RoastBook book, Habits.Week w, long goalMs, String topApp, Random rnd) {
+        String g = grade(w.avgMs, goalMs);
+        List<String> lines = book.weekly.getOrDefault(g, new ArrayList<>());
+        String line = lines.isEmpty() ? "" : lines.get(rnd.nextInt(lines.size()));
+        String summary = (topApp != null ? book.weeklySummary : book.weeklySummaryNoApp)
+                .replace("%t", fmt(w.avgMs))
+                .replace("%B", w.bestDay == null ? "-" : w.bestDay)
+                .replace("%W", w.worstDay == null ? "-" : w.worstDay)
+                .replace("%a", topApp == null ? "" : topApp);
+        if (w.prevAvgMs >= 0) {
+            long diff = w.avgMs - w.prevAvgMs;
+            summary += Math.abs(diff) < MIN ? "  ·  = last week"
+                    : (diff < 0 ? "  ·  ↓ " : "  ·  ↑ ") + fmt(Math.abs(diff)) + " vs last week";
+        }
+        return new String[]{book.weeklyTitle.replace("%G", g), line.replace("%t", fmt(w.avgMs)), summary};
+    }
+
+    /** A line to go with a new achievement. %A = its name. */
+    static String achievement(RoastBook book, int tone, String name, Random rnd) {
+        List<String> l = book.extra("achievement", tone <= 1);
+        return l.isEmpty() ? name : l.get(rnd.nextInt(l.size())).replace("%A", name);
     }
 
     // ---- "Are you sure?" screen ----

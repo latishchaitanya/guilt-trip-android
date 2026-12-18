@@ -152,6 +152,25 @@ public class MainActivity extends Activity {
         s.gate = Prefs.gateEnabled(this);
         s.vibrate = Prefs.vibrateEnabled(this);
         s.pulse = Prefs.pulseEnabled(this);
+        // v0.5
+        if (s.hasData) {
+            ScreenTime.Result r5 = ScreenTime.today(this);
+            s.hours = r5.hours;
+            int pk = Habits.peakHour(r5.hours);
+            s.peak = pk < 0 ? null : "Worst hour: " + Habits.hourName(pk);
+            s.tier = Guilt.tier(this, r5);
+            s.tierColor = Guilt.TIER_COLORS[s.tier];
+            s.coachTarget = HabitsRunner.coach(this);
+            s.coachAvg = HabitsRunner.recentAverage(this);
+        }
+        s.achCount = Prefs.achievements(this).size();
+        s.bedtimeOn = Prefs.bedtimeOn(this);
+        s.bedtimeText = "Counts double from " + Habits.hourName(Prefs.bedtimeStart(this)) + " to "
+                + Habits.hourName(Prefs.bedtimeWake(this)) + " · tap to change";
+        s.quietOn = Prefs.quietOn(this);
+        s.quietText = "No pill " + (Prefs.quietWeekdaysOnly(this) ? "on weekdays " : "every day ") + Habits.hourName(Prefs.quietStart(this))
+                + " to " + Habits.hourName(Prefs.quietEnd(this)) + " · tap to change";
+        s.speak = Prefs.speakOn(this);
         dashboard.bind(s);
     }
 
@@ -216,7 +235,91 @@ public class MainActivity extends Activity {
         @Override public void onGate(boolean on) { Prefs.setGateEnabled(MainActivity.this, on); OverlayService.poke(MainActivity.this); }
         @Override public void onVibrate(boolean on) { Prefs.setVibrateEnabled(MainActivity.this, on); }
         @Override public void onPulse(boolean on) { Prefs.setPulseEnabled(MainActivity.this, on); }
+
+        // v0.5
+        @Override public void onCoachAccept() {
+            long t = HabitsRunner.coach(MainActivity.this);
+            if (t > 0) Prefs.setGoalMinutes(MainActivity.this, (int) (t / 60_000L));
+            Prefs.snoozeCoach(MainActivity.this, System.currentTimeMillis() + 7 * 24 * 3_600_000L);
+            settingsChanged();
+        }
+        @Override public void onCoachDismiss() {
+            Prefs.snoozeCoach(MainActivity.this, System.currentTimeMillis() + 7 * 24 * 3_600_000L);
+            refresh();
+        }
+        @Override public void onAchievements() {
+            java.util.Map<String, Long> have = Prefs.achievements(MainActivity.this);
+            java.util.List<String> rows = new java.util.ArrayList<>();
+            for (Habits.Badge b : Habits.BADGES.values()) {
+                rows.add((have.containsKey(b.id) ? b.emoji + "  " : "🔒  ") + b.name + "\n      " + b.desc);
+            }
+            new android.app.AlertDialog.Builder(MainActivity.this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                    .setTitle("Achievements · " + have.size() + " / " + Habits.BADGES.size())
+                    .setItems(rows.toArray(new String[0]), null)
+                    .setPositiveButton("Close", null).show();
+        }
+        @Override public void onBedtime(boolean on) {
+            Prefs.setBedtime(MainActivity.this, on, Prefs.bedtimeStart(MainActivity.this), Prefs.bedtimeWake(MainActivity.this));
+            settingsChanged();
+        }
+        @Override public void onEditBedtime() {
+            pickHour("Bedtime starts at", Prefs.bedtimeStart(MainActivity.this), start ->
+                    pickHour("Wake up at", Prefs.bedtimeWake(MainActivity.this), wake -> {
+                        Prefs.setBedtime(MainActivity.this, true, start, wake);
+                        settingsChanged();
+                    }));
+        }
+        @Override public void onQuiet(boolean on) {
+            Prefs.setQuiet(MainActivity.this, on, Prefs.quietStart(MainActivity.this), Prefs.quietEnd(MainActivity.this),
+                    Prefs.quietWeekdaysOnly(MainActivity.this));
+            settingsChanged();
+        }
+        @Override public void onEditQuiet() {
+            pickHour("Quiet hours start at", Prefs.quietStart(MainActivity.this), start ->
+                    pickHour("Quiet hours end at", Prefs.quietEnd(MainActivity.this), end ->
+                            new android.app.AlertDialog.Builder(MainActivity.this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                                    .setTitle("Which days?")
+                                    .setItems(new String[]{"Weekdays only", "Every day"}, (d, w) -> {
+                                        Prefs.setQuiet(MainActivity.this, true, start, end, w == 0);
+                                        settingsChanged();
+                                    }).show()));
+        }
+        @Override public void onSpeak(boolean on) {
+            Prefs.setSpeakOn(MainActivity.this, on);
+            if (on) Speaker.say(MainActivity.this, "Okay. I'll say it out loud.");
+        }
+        @Override public void onSay() {
+            if (usageOk()) Speaker.say(MainActivity.this, Guilt.message(MainActivity.this, ScreenTime.today(MainActivity.this)));
+        }
+        @Override public void onReportProblem() {
+            String body = "**What happened?**\n\n\n**What did you expect?**\n\n\n---\nPhone: " + Build.MANUFACTURER + " " + Build.MODEL
+                    + "\nAndroid: " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")\nGuilt Trip: " + versionName();
+            openIssue("Problem: ", body);
+        }
+        @Override public void onSuggestRoast() {
+            openIssue("Roast suggestion: ", "**Language:** " + Guilt.LANG_NAMES[indexOf(Guilt.LANG_CODES, Prefs.lang(MainActivity.this))]
+                    + "\n**Tone:** " + Guilt.TONE_NAMES[Prefs.tone(MainActivity.this)] + "\n**Roast:**\n\n");
+        }
     };
+
+    private interface HourPick { void on(int hour); }
+
+    private void pickHour(String title, int hour, HourPick done) {
+        android.app.TimePickerDialog d = new android.app.TimePickerDialog(this,
+                android.R.style.Theme_DeviceDefault_Dialog_Alert, (v, h, m) -> done.on(h), hour, 0, false);
+        d.setTitle(title);
+        d.show();
+    }
+
+    private void openIssue(String title, String body) {
+        try {
+            String url = "https://github.com/latishchaitanya/guilt-trip-android/issues/new?title="
+                    + java.net.URLEncoder.encode(title, "UTF-8") + "&body=" + java.net.URLEncoder.encode(body, "UTF-8");
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (Exception e) {
+            Toast.makeText(this, "Couldn't open the browser", Toast.LENGTH_SHORT).show();
+        }
+    }
 
     private final SetupScreen.Actions setupActions = new SetupScreen.Actions() {
         @Override public void onUsage() {

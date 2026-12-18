@@ -23,6 +23,8 @@ final class UsageCounter {
 
     private long total;
     private int unlocks;
+    private long firstUnlock = -1;                                 // time of the first unlock today
+    private final long[] hours = new long[24];                     // screen time per hour of the day
     private long last;
     private boolean sawAny;
     private final Set<String> active = new HashSet<>();           // package/class currently in front
@@ -42,11 +44,15 @@ final class UsageCounter {
 
     void onEvent(int type, String pkg, String cls, long ts) {
         long t = Math.max(last, Math.max(dayStart, ts));
-        if (!active.isEmpty()) total += t - last;
+        if (!active.isEmpty()) {
+            total += t - last;
+            addHours(hours, last, t);
+        }
         last = t;
 
         if (type == UNLOCKED) { // KEYGUARD_HIDDEN: the lock screen went away
             unlocks++;
+            if (firstUnlock < 0) firstUnlock = t;
             return;
         }
 
@@ -93,6 +99,7 @@ final class UsageCounter {
             } else if (!sawAny && type == PAUSED) {
                 // App was already open at midnight: count it from midnight.
                 total += t - dayStart;
+                addHours(hours, dayStart, t);
                 add(perPkg, pkg, t - dayStart);
                 sawAny = true;
             }
@@ -100,6 +107,28 @@ final class UsageCounter {
     }
 
     int unlocks() { return unlocks; }
+
+    /** Time of the first unlock today, or -1. */
+    long firstUnlock() { return firstUnlock; }
+
+    /** Screen time in each hour of the day (index 0 = midnight to 1 am), including what's open now. */
+    long[] hoursAt(long now) {
+        long[] h = hours.clone();
+        if (!active.isEmpty() && now > last) addHours(h, last, now);
+        return h;
+    }
+
+    /** Spreads the interval [from, to) over the hour buckets it covers. */
+    private void addHours(long[] h, long from, long to) {
+        long hourMs = 3_600_000L;
+        while (from < to) {
+            int i = (int) ((from - dayStart) / hourMs);
+            if (i < 0 || i > 23) break;
+            long end = Math.min(to, dayStart + (i + 1) * hourMs);
+            h[i] += end - from;
+            from = end;
+        }
+    }
 
     /** Total so far, including whatever is open right now. Doesn't change the state. */
     long totalAt(long now) {

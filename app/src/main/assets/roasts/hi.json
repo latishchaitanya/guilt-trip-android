@@ -11,7 +11,8 @@
         "%t. Perfect balance.",
         "%t. Phone ko bhi aaram mil raha hai.",
         "Aaj %t. Aisa hi hona chahiye.",
-        "Ab tak %t. Shaant din tum pe jachta hai."
+        "Ab tak %t. Shaant din tum pe jachta hai.",
+        "Ab tak %t. Future wale tum thanks bolenge."
       ],
       [
         "%t ho gaye. Thoda stretch kar lo.",
@@ -22,7 +23,8 @@
         "%t ho gaye, zyada %a pe.",
         "%t. Kandhe thoda stretch maang rahe hain.",
         "%t. Kisi dost se aamne-saamne mil lo?",
-        "%t. Agle scroll se pehle thoda tehel lo?"
+        "%t. Agle scroll se pehle thoda tehel lo?",
+        "%t. Thodi der bahar jao, accha lagega."
       ],
       [
         "%g ka goal paar. Chhota break?",
@@ -33,7 +35,8 @@
         "%t. Thodi fresh hawa le lo.",
         "Goal se %o zyada. Tension nahi, bas yaad dila raha hoon.",
         "%t. Goal keh raha hai, ab ek pause.",
-        "Goal se %o zyada. Ab ek stretch accha lagega."
+        "Goal se %o zyada. Ab ek stretch accha lagega.",
+        "%o zyada. Guilt nahi, bas thoda aaram."
       ],
       [
         "%t, zyada %a pe. Thoda break le lo?",
@@ -44,7 +47,8 @@
         "%t. Chalo ek asli break lete hain.",
         "%t. Phone ke bina ek chai?",
         "%o zyada. Aankhon ne bahut mehnat kar li.",
-        "%t ho gaye. Aankhon ko asli break chahiye."
+        "%t ho gaye. Aankhon ko asli break chahiye.",
+        "%t ho gaye. Aaj shaam thumbs ko chhutti do."
       ],
       [
         "%t ho gaye. Bahar ki duniya tumhe miss kar rahi hai.",
@@ -55,7 +59,8 @@
         "%t. Aaj ke liye phone ko bye bolo.",
         "%t. Tumhe ek break chahiye, sach mein.",
         "%o zyada. Kuch aisa karo jisse smile aaye.",
-        "%t. Phone rakh ke apne liye kuch accha karo."
+        "%t. Phone rakh ke apne liye kuch accha karo.",
+        "%t. Kal naya din. Aaj aaram."
       ]
     ],
     "honest": [
@@ -68,7 +73,8 @@
         "%t. Enjoy karo, jab tak chale.",
         "%t. Proof hai ki tum kar sakte ho.",
         "%t. Numbers kam hain. Kam hi rakhna.",
-        "%t. Kam effort, zyada respect."
+        "%t. Kam effort, zyada respect.",
+        "%t. Discipline aisa dikhta hai."
       ],
       [
         "%t ho gaye. %a jeet raha hai.",
@@ -79,7 +85,8 @@
         "Already %t. Din abhi baaki hai.",
         "%t. Bas pooch raha hoon: sach mein enjoy kar rahe ho?",
         "%t. Aadha goal, gaya.",
-        "%t. Jitna socha usse tez kharch ho raha hai."
+        "%t. Jitna socha usse tez kharch ho raha hai.",
+        "%t. Abhi theek hai. Zyada mat khecho."
       ],
       [
         "Goal se %o zyada. Goal tumne hi set kiya tha.",
@@ -90,7 +97,8 @@
         "%t ho gaye. Abhi bhi scroll?",
         "%g kab ka paar. Bas bata raha hoon.",
         "%t. Goal miss. Scrolling chalu.",
-        "%o zyada. Goal nahi hila. Tum hile."
+        "%o zyada. Goal nahi hila. Tum hile.",
+        "%o zyada. Yeh round phone jeeta."
       ],
       [
         "%t ho gaye. Ek poori movie. Ya do.",
@@ -101,7 +109,8 @@
         "%t. Yaad hai tumhari hobbies hoti thi?",
         "%t. Yeh time wapas chahiye hoga. Milega nahi.",
         "%o zyada. Yeh aadat banti ja rahi hai.",
-        "%t. Ek lambi flight jitna scroll."
+        "%t. Ek lambi flight jitna scroll.",
+        "%t. Jo scroll kiya, kuch yaad nahi rahega."
       ],
       [
         "%t. Ek nayi language seekh lete.",
@@ -112,7 +121,8 @@
         "%t. Ab kuch toh badalna padega.",
         "%t. Yeh screen time nahi, poori shift hai.",
         "%o zyada. Kal ke liye naya plan chahiye.",
-        "%t. Ab phone hi main character hai."
+        "%t. Ab phone hi main character hai.",
+        "%t. Kuch logon ki neend se zyada screen."
       ]
     ],
     "savage": [
@@ -125,7 +135,8 @@
         "%t. Ek ghante mein crack karoge, pata hai.",
         "%t. Cute. Dekhte hain kab tak.",
         "%t. Thumb abhi stretch kar raha hai.",
-        "%t. Thumb bhi confuse hai."
+        "%t. Thumb bhi confuse hai.",
+        "%t. Jab tak chale, achhe bachche bane raho."
       ],
       [
         "%t. %a tumse pyaar nahi karta.",
@@ -136,7 +147,8 @@
         "%t. Ek reel aur, phir regret.",
         "%t. Embarrassing hone se pehle rakh do.",
         "%t. To-do list kone mein baith ke ro rahi hai.",
-        "%t. Tumhara attention EMI pe chal raha hai."
+        "%t. Tumhara attention EMI pe chal raha hai.",
+        "%t. Thumb ne night shift join kar li."
       ],
       [
         "%o zyada. Goal sirf suggestion tha shayad.",
@@ -147,7 +159,8 @@
         "Goal: %g. Reality: %t. Uff.",
         "%t. Phone bhi tumse thak gaya.",
         "%o zyada. Self-control silent mode pe hai.",
-        "%o zyada. Goal kone mein ro raha hai."
+        "%o zyada. Goal kone mein ro raha hai.",
+        "%o zyada. Tumhara goal ab ek kahaani hai."
       ],
       [
         "%t. Zyada %a pe. Bahar jaake ghaas chhoo lo.",
@@ -158,7 +171,8 @@
         "%t. Yeh habit nahi, lifestyle hai.",
         "%t. Gardan raham ki bheekh maang rahi hai.",
         "%o zyada. Ab phone tumhara maalik hai.",
-        "%t. Doston se zyada time phone ko diya."
+        "%t. Doston se zyada time phone ko diya.",
+        "%t. Battery mein tumse zyada self-respect hai."
       ],
       [
         "%t. Bina salary ki part-time job.",
@@ -169,7 +183,8 @@
         "%t. Aankhon ne transfer ki application di hai.",
         "%t. Sofa ne bhi tumse umeed chhod di.",
         "%o zyada. Yeh hostage situation hai.",
-        "%t. Tum toh phone mein hi shift ho gaye."
+        "%t. Tum toh phone mein hi shift ho gaye.",
+        "%t. Screen ko ration card mein add karwa do."
       ]
     ],
     "promax": [
@@ -182,7 +197,8 @@
         "%t. Abhi tak clean. Parole ka pehla din jaisa.",
         "%t. Score kam hai. Phir bhi suspect ho.",
         "%t. Screenshot le liya hai, baad mein baat karenge.",
-        "%t. Tension mat lo, baad mein barbaad karoge."
+        "%t. Tension mat lo, baad mein barbaad karoge.",
+        "%t. Sant bhi fisalte hain. Tum bhi fisloge."
       ],
       [
         "%t. Family se zyada phone ne tumhe dekha hai.",
@@ -193,7 +209,8 @@
         "%t. Tumse zyada cardio tumhare thumb ne kiya.",
         "%t. Free labour ke liye %a tumhe thanks bolta hai.",
         "%t. Tum ise break kehte ho, phone ise date kehta hai.",
-        "%t. Aaine se zyada screen tumhara chehra dekhti hai."
+        "%t. Aaine se zyada screen tumhara chehra dekhti hai.",
+        "%t. Attention span witness protection mein hai."
       ],
       [
         "%o zyada. Apna rule khud toda. Phir se.",
@@ -204,7 +221,8 @@
         "%t. Yeh phone hi tumhari asli full-time job hai.",
         "Mummy ko call karne ka time nahi, phone ke liye %t hai?",
         "%t. Screen-time graph aisa stock hai jo kabhi crash nahi hota.",
-        "%o zyada. Self-control ne seen karke chhod diya."
+        "%o zyada. Self-control ne seen karke chhod diya.",
+        "%o zyada. Goal se aise mol-bhaav jaise usne udhaar liya ho."
       ],
       [
         "%t. Thumb ko employee of the month do.",
@@ -215,7 +233,8 @@
         "%t. Scrolling sport hota toh gold medal tumhara.",
         "Itna time padhai mein lagaya hota toh IAS ban jaate.",
         "%o zyada. Tumhare bahaane buffering pe hain.",
-        "%t. Wi-Fi bhi tumse thak gaya."
+        "%t. Wi-Fi bhi tumse thak gaya.",
+        "%t. Passport se zyada phone tumhara chehra pehchaanta hai."
       ],
       [
         "%t. Full-time job. Salary zero. Sad.",
@@ -226,7 +245,8 @@
         "%t. Phone bhi tumse break maang raha hai.",
         "%t. Aaj dhoop se zyada ads dekhe.",
         "%o zyada. Zindagi buffering pe hai. Please wait.",
-        "%t. Tumhare free time ke liye search party bhejo."
+        "%t. Tumhare free time ke liye search party bhejo.",
+        "%t. Doctor tumhare thumb pe research karenge."
       ]
     ]
   },
@@ -593,5 +613,67 @@
   },
   "report_title": "Aaj ka report card: %G",
   "report_summary": "%t screen time · %u unlocks · sabse zyada: %a (%d)",
-  "report_summary_noapp": "%t screen time · %u unlocks"
+  "report_summary_noapp": "%t screen time · %u unlocks",
+  "bedtime": {
+    "mild": [
+      "Sone ka time. Aaj %t. Phone ko bhi sone do.",
+      "Bedtime mode on. Ab har minute double.",
+      "Bedtime nikal gaya. Takiya tumhe miss kar raha hai."
+    ],
+    "harsh": [
+      "Bedtime. Ab har minute double. Chalao, dekhte hain.",
+      "Bedtime ke baad bhi yahin ho. Himmat hai.",
+      "Bedtime scrolling: guilt double, neend zero.",
+      "Kal tumhara alarm ise personally lega."
+    ]
+  },
+  "recap": {
+    "mild": [
+      "Kal: %y. Aaj naya din.",
+      "Kal %y screen pe, zyada %b pe. Aaj behtar karein.",
+      "Kal %y. Naya din, naya mauka."
+    ],
+    "harsh": [
+      "Kal: %y, zyada %b. Aaj barbaad mat karna.",
+      "Kal %y. Dobara mat karna.",
+      "Kal %y, aur zyada hissa %b ka. Aaj wapas lo.",
+      "Kal %y. Phone ka din badhiya tha. Tumhara nahi."
+    ]
+  },
+  "achievement": {
+    "mild": [
+      "%A! Proud of you.",
+      "Naya badge: %A. Aise hi chalo."
+    ],
+    "harsh": [
+      "%A. Zyada hawa mein mat udna.",
+      "%A unlocked. Suspicious, par theek hai.",
+      "%A. Tum ho kaun?"
+    ]
+  },
+  "weekly": {
+    "A": [
+      "Grade A hafta. Frame karwa lo.",
+      "Aise hafte ke liye medal banta hai."
+    ],
+    "B": [
+      "B hafta. Great ke kareeb.",
+      "B. Theek hai. Agle hafte aur upar."
+    ],
+    "C": [
+      "C hafta. Average, aur tumhe pata hai.",
+      "C. Goal aur tumhara hafta ek doosre ko jaante bhi nahi."
+    ],
+    "D": [
+      "D hafta. Thumbs ne overtime kiya.",
+      "D. Agla hafta upar hi jaayega. Shayad."
+    ],
+    "F": [
+      "F hafta. Har din phone jeeta.",
+      "F. Yeh hafta nahi, screen-time marathon tha."
+    ]
+  },
+  "weekly_title": "Is hafte ka report card: %G",
+  "weekly_summary": "Avg %t roz · best %B · worst %W · top: %a",
+  "weekly_summary_noapp": "Avg %t roz · best %B · worst %W"
 }

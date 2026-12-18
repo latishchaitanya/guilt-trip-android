@@ -41,6 +41,21 @@ public final class Guilt {
         return goalMs <= 0 ? "zero" : ScreenTime.format(goalMs);
     }
 
+    /** The level for today's numbers, including the bedtime penalty. */
+    public static int tier(Context ctx, ScreenTime.Result r) {
+        long goal = Prefs.goalMinutes(ctx) * 60_000L;
+        long extra = 0;
+        if (Prefs.bedtimeOn(ctx)) extra = Habits.bedtimePenalty(r.hours, Prefs.bedtimeStart(ctx), Prefs.bedtimeWake(ctx));
+        return RoastPicker.tier(r.totalMs + extra, goal);
+    }
+
+    public static long bedtimePenalty(Context ctx, ScreenTime.Result r) {
+        if (!Prefs.bedtimeOn(ctx)) return 0;
+        return Habits.bedtimePenalty(r.hours, Prefs.bedtimeStart(ctx), Prefs.bedtimeWake(ctx));
+    }
+
+    public static RoastBook bookFor(Context ctx) { return book(ctx, Prefs.lang(ctx)); }
+
     public static int tier(long totalMs, long goalMs) {
         return RoastPicker.tier(totalMs, goalMs);
     }
@@ -108,6 +123,12 @@ public final class Guilt {
             f.curLimitMs = lim == null ? 0 : lim * 60_000L;
         }
         f.challenge = Challenge.pillEvent(ctx);
+        // v0.5: bedtime counts double
+        if (Prefs.bedtimeOn(ctx)) {
+            int bs = Prefs.bedtimeStart(ctx), bw = Prefs.bedtimeWake(ctx);
+            f.bedtime = Habits.inWindow(bs, bw, f.hour);
+            f.penaltyMs = Habits.bedtimePenalty(r.hours, bs, bw);
+        }
         f.challengeLenMs = Prefs.challengeLenMs(ctx);
         f.challengeLastedMs = Prefs.challengeLasted(ctx);
         return f;

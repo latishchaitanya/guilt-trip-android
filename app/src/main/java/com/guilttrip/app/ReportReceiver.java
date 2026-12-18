@@ -21,6 +21,7 @@ public class ReportReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent i) {
         if (Prefs.enabled(c)) {
             post(c);
+            try { HabitsRunner.maybeWeekly(c); } catch (Exception ignored) {} // Sundays
             schedule(c);
         }
     }

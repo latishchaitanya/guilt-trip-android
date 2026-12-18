@@ -8,16 +8,16 @@
 In English, Tenglish or Hinglish. A new roast every minute. Harsher the longer you scroll.
 
 ![Android 8+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.4-ff5a4e)
-![Roasts](https://img.shields.io/badge/roasts-1068-8e44ad)
+![Version](https://img.shields.io/badge/version-0.5-ff5a4e)
+![Roasts](https://img.shields.io/badge/roasts-1224-8e44ad)
 ![Languages](https://img.shields.io/badge/languages-English%20%C2%B7%20Tenglish%20%C2%B7%20Hinglish-orange)
 ![No internet](https://img.shields.io/badge/internet%20permission-none-2ea44f)
-![APK size](https://img.shields.io/badge/APK-~110%20KB-blue)
+![APK size](https://img.shields.io/badge/APK-~130%20KB-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 
 <br/>
 
-<a href="https://github.com/latishchaitanya/guilt-trip-android/raw/main/download/GuiltTrip.apk"><img src="https://img.shields.io/badge/Download%20APK-v0.4-ff5a4e?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/></a>
+<a href="https://github.com/latishchaitanya/guilt-trip-android/raw/main/download/GuiltTrip.apk"><img src="https://img.shields.io/badge/Download%20APK-v0.5-ff5a4e?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/></a>
 
 <br/><br/>
 
@@ -69,7 +69,7 @@ In English, Tenglish or Hinglish. A new roast every minute. Harsher the longer y
 |---|---|---|
 | 💊 | **The pill** | Sits just under the status bar, over every app. Never blocks your taps. |
 | 🔁 | **Fresh roast every minute** | Or every 30 s / 2 min / 5 min. Lines are never repeated until the pool runs out. |
-| 🗣️ | **3 languages** | English, Tenglish and Hinglish. 356 roasts each. |
+| 🗣️ | **3 languages** | English, Tenglish and Hinglish. 408 roasts each. |
 | 🌶️ | **4 tones** | Gentle → Honest → Savage → **Pro Max**. |
 | 🎨 | **5 levels** | Colour and harshness climb as you go past your daily goal. |
 | 0️⃣ | **Zero-goal mode** | Set your goal to zero and every minute gets roasted, with its own set of lines. |
@@ -78,6 +78,16 @@ In English, Tenglish or Hinglish. A new roast every minute. Harsher the longer y
 | ✋ | **"Are you sure?" screen** | Once you're over your goal (or an app's limit), opening Instagram, YouTube & co. shows a full-screen pause first. "Open anyway" unlocks after 5 seconds. |
 | ⏳ | **Phone-down challenge** | Pick 15 min, 30 min or 1 hour and lock your phone. Unlock early and you get roasted; make it and you get bragging rights. |
 | 📸 | **Shareable roast card** | A story-sized image of your day and your roast, for WhatsApp status and Instagram stories. |
+| 🎯 | **Goal coach** | Looks at your last 7 days and suggests a realistic goal, 10% under your average. |
+| 📊 | **Today by hour** | A bar chart of your day, with your worst hour called out. |
+| 🌙 | **Bedtime mode** | After your bedtime, every minute counts double and the roasts get sleepy. |
+| 🤫 | **Quiet hours** | No pill during work or class hours, on weekdays or every day. |
+| ☀️ | **Morning recap** | At your first unlock: *"Yesterday: 4h 10m, and YouTube got most of it. Today, take it back."* |
+| 📅 | **Weekly report card** | Sunday at 10 pm: the week's grade, best and worst day, top app, and the trend vs last week. |
+| 🏅 | **Achievements** | 12 badges, from "Early bird" to "Monk mode". |
+| 🧩 | **Home-screen widget** | Today's ring, your streak and the current roast. |
+| 🔊 | **Roasts out loud** | Your phone reads the roast aloud at key moments (off by default). |
+| 🐞 | **Report a problem / Suggest a roast** | Opens GitHub with your phone details filled in. |
 | 💓 | **Escalating pill** | A buzz when you cross your goal, a longer one at double, and the pill blinks when a harsh roast lands. |
 | 🎯 | **App-specific roasts** | Instagram, YouTube, WhatsApp, Facebook, Snapchat, X, Netflix/Hotstar/Prime/JioCinema, and games. |
 | 🔓 | **Unlock counter** | *"87 unlocks. Your fridge gets opened less."* |
@@ -442,13 +452,21 @@ Lines whose placeholders don't make sense right now (e.g. `%a` before any app ha
 - [x] 📜 MIT licence
 - [x] 🗣️ 240 new roasts across the three languages
 
-**v0.5** (planned) 🚧
-- [ ] 🌙 Quiet hours and bedtime mode
-- [ ] 📅 Weekly report card
-- [ ] 🏅 Achievements
-- [ ] 🧩 Home-screen widget
-- [ ] 📊 Hour-by-hour chart
-- [ ] 🗣️ More languages and new roasts
+**v0.5** ✅
+- [x] 🎯 Goal coach
+- [x] 📊 Hour-by-hour chart
+- [x] 🌙 Bedtime mode and 🤫 quiet hours
+- [x] ☀️ Morning recap and 📅 weekly report card
+- [x] 🏅 Achievements
+- [x] 🧩 Home-screen widget
+- [x] 🔊 Roasts out loud
+- [x] 🐞 Report a problem / suggest a roast
+- [x] 🗣️ 156 new roasts; "Telugu in English letters" is now called Tenglish
+
+**v0.6** (planned) 🚧
+- [ ] 🗣️ Tanglish (Tamil) and Kanglish (Kannada)
+- [ ] ⚙️ Automatic builds, roast-suggestion form and a website
+- [ ] 👥 Group limits, unlock limit, quick-settings tile
 
 **Later** 💭
 - [ ] Accountability buddy and friends leaderboard
@@ -521,6 +539,15 @@ Not yet. Roasts are in Tenglish, the way most people text. Telugu script could b
 ---
 
 ## 📜 Version history
+
+<details>
+<summary><b>v0.5</b> · habits: coach, bedtime, recap, weekly report, achievements, widget</summary>
+
+- Goal coach, hour-by-hour chart, bedtime mode (counts double), quiet hours
+- Morning recap notification, Sunday weekly report card, 12 achievements
+- Home-screen widget, roasts out loud (built-in voice), report-a-problem and suggest-a-roast links
+- 156 new roasts (52 per language); "Telugu in English letters" renamed Tenglish
+</details>
 
 <details>
 <summary><b>v0.4</b> · share card, challenges, doomscroll, app limits</summary>
