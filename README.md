@@ -14,6 +14,7 @@ In English, Tenglish or Hinglish. A new roast every minute. Harsher the longer y
 ![No internet](https://img.shields.io/badge/internet%20permission-none-2ea44f)
 ![APK size](https://img.shields.io/badge/APK-~130%20KB-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
+[![Build](https://github.com/latishchaitanya/guilt-trip-android/actions/workflows/build.yml/badge.svg)](https://github.com/latishchaitanya/guilt-trip-android/actions/workflows/build.yml)
 
 <br/>
 
@@ -460,12 +461,13 @@ Lines whose placeholders don't make sense right now (e.g. `%a` before any app ha
 - [x] 🏅 Achievements
 - [x] 🧩 Home-screen widget
 - [x] 🔊 Roasts out loud
-- [x] 🐞 Report a problem / suggest a roast
+- [x] 🐞 Report a problem / suggest a roast, with GitHub issue forms
+- [x] ⚙️ Automatic builds on every push (GitHub Actions)
 - [x] 🗣️ 156 new roasts; "Telugu in English letters" is now called Tenglish
 
 **v0.6** (planned) 🚧
 - [ ] 🗣️ Tanglish (Tamil) and Kanglish (Kannada)
-- [ ] ⚙️ Automatic builds, roast-suggestion form and a website
+- [ ] 🌐 A website
 - [ ] 👥 Group limits, unlock limit, quick-settings tile
 
 **Later** 💭

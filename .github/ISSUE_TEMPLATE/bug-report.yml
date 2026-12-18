@@ -1,0 +1,25 @@
+name: Report a problem
+description: Something broken, slow, or the pill disappeared? Tell us.
+title: "Problem: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: "Xiaomi Redmi Note 12, Android 14"
+  - type: input
+    id: version
+    attributes:
+      label: Guilt Trip version
+      placeholder: "0.5"

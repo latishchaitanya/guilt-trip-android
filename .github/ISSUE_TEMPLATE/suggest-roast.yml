@@ -1,0 +1,30 @@
+name: Suggest a roast
+description: Got a line that would hurt (in a funny way)? Send it in. The best ones ship in the next version.
+title: "Roast suggestion: "
+labels: ["roast"]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [English, Tenglish, Hinglish, Tanglish, Kanglish, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: tone
+    attributes:
+      label: Tone
+      options: [Gentle, Honest, Savage, Pro Max]
+    validations:
+      required: true
+  - type: textarea
+    id: roast
+    attributes:
+      label: Your roast(s)
+      description: One per line. You can use %t for today's screen time and %a for the most-used app.
+      placeholder: "%t. Your thumb deserves a pension."
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "House rules: brutal is fine, but no swear words, no jokes about looks, and nothing about anyone's family honour."
