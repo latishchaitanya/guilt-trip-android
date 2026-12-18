@@ -73,7 +73,7 @@ public class DashboardScreen {
 
     public static final String[] CHALLENGE = {"15 min", "30 min", "1 hour"};
 
-    public static final String[] LANGS = {"English", "Telugu", "Hinglish"};
+    public static final String[] LANGS = {"English", "Tenglish", "Hinglish"};
     public static final String[] TONE_NAMES = {"Gentle", "Honest", "Savage", "Pro Max"};
     private static final String[] TONE_EMOJI = {"🌱", "🪞", "🔪", "🔥"};
     private static final String[] TONE_DESC = {"Kind nudges", "Dry facts", "Mean but funny", "No mercy"};

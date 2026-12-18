@@ -24,7 +24,7 @@ public final class Prefs {
     public static int tone(Context c) { return p(c).getInt("tone", 1); }
     public static void setTone(Context c, int v) { p(c).edit().putInt("tone", v).apply(); }
 
-    /** "en", "te" (Telugu in English letters) or "hi" (Hinglish) */
+    /** "en", "te" (Tenglish) or "hi" (Hinglish) */
     public static String lang(Context c) { return p(c).getString("lang", "en"); }
     public static void setLang(Context c, String v) { p(c).edit().putString("lang", v).apply(); }
 

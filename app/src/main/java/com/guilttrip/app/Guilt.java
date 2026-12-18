@@ -20,7 +20,7 @@ public final class Guilt {
 
     public static final String[] TONE_NAMES = {"Gentle", "Honest", "Savage", "Pro Max"};
     public static final String[] LANG_CODES = {"en", "te", "hi"};
-    public static final String[] LANG_NAMES = {"English", "Telugu", "Hinglish"};
+    public static final String[] LANG_NAMES = {"English", "Tenglish", "Hinglish"};
 
     /** Pill colours, from "fine" to "way over". */
     public static final int[] TIER_COLORS = {
@@ -150,7 +150,8 @@ public final class Guilt {
             b.apps.put(k, mildHarsh(apps.getJSONObject(k)));
         }
         for (String k : new String[]{"clean", "night", "morning", "unlocks", "equiv", "streak", "streak_broken",
-                "doom", "limit", "challenge_armed", "challenge_fail", "challenge_win", "gate"}) {
+                "doom", "limit", "challenge_armed", "challenge_fail", "challenge_win", "gate",
+                "bedtime", "recap", "achievement"}) {
             if (o.has(k)) b.extras.put(k, mildHarsh(o.getJSONObject(k)));
         }
         JSONObject doomApps = o.optJSONObject("doom_apps");
@@ -165,6 +166,16 @@ public final class Guilt {
         b.gateTitleLimit = o.optString("gate_title_limit", b.gateTitleLimit);
         JSONArray share = o.optJSONArray("share_text");
         if (share != null) b.shareText.addAll(strings(share));
+        JSONObject weekly = o.optJSONObject("weekly");
+        if (weekly != null) {
+            for (Iterator<String> it = weekly.keys(); it.hasNext(); ) {
+                String g = it.next();
+                b.weekly.put(g, strings(weekly.getJSONArray(g)));
+            }
+        }
+        b.weeklyTitle = o.optString("weekly_title", b.weeklyTitle);
+        b.weeklySummary = o.optString("weekly_summary", b.weeklySummary);
+        b.weeklySummaryNoApp = o.optString("weekly_summary_noapp", b.weeklySummaryNoApp);
         JSONObject rep = o.getJSONObject("report");
         for (Iterator<String> it = rep.keys(); it.hasNext(); ) {
             String g = it.next();

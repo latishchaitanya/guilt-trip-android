@@ -5,12 +5,12 @@
 # Guilt Trip 📱🔥
 
 **A tiny pill under your status bar that roasts you for your screen time.**
-In English, Telugu or Hinglish. A new roast every minute. Harsher the longer you scroll.
+In English, Tenglish or Hinglish. A new roast every minute. Harsher the longer you scroll.
 
 ![Android 8+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 ![Version](https://img.shields.io/badge/version-0.4-ff5a4e)
 ![Roasts](https://img.shields.io/badge/roasts-1068-8e44ad)
-![Languages](https://img.shields.io/badge/languages-English%20%C2%B7%20Telugu%20%C2%B7%20Hinglish-orange)
+![Languages](https://img.shields.io/badge/languages-English%20%C2%B7%20Tenglish%20%C2%B7%20Hinglish-orange)
 ![No internet](https://img.shields.io/badge/internet%20permission-none-2ea44f)
 ![APK size](https://img.shields.io/badge/APK-~110%20KB-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
@@ -69,7 +69,7 @@ In English, Telugu or Hinglish. A new roast every minute. Harsher the longer you
 |---|---|---|
 | 💊 | **The pill** | Sits just under the status bar, over every app. Never blocks your taps. |
 | 🔁 | **Fresh roast every minute** | Or every 30 s / 2 min / 5 min. Lines are never repeated until the pool runs out. |
-| 🗣️ | **3 languages** | English, Telugu (in English letters) and Hinglish. 356 roasts each. |
+| 🗣️ | **3 languages** | English, Tenglish and Hinglish. 356 roasts each. |
 | 🌶️ | **4 tones** | Gentle → Honest → Savage → **Pro Max**. |
 | 🎨 | **5 levels** | Colour and harshness climb as you go past your daily goal. |
 | 0️⃣ | **Zero-goal mode** | Set your goal to zero and every minute gets roasted, with its own set of lines. |
@@ -128,7 +128,7 @@ Click a language to expand.
 </details>
 
 <details>
-<summary><b>Telugu</b> (in English letters)</summary>
+<summary><b>Tenglish</b></summary>
 
 | Level | Gentle | Savage | Pro Max |
 |:-:|---|---|---|
@@ -299,7 +299,7 @@ Gentle/Honest use the *mild* version of the bonus pools; Savage/Pro Max use the 
 app/src/main/
 ├── assets/roasts/
 │   ├── en.json            English roasts
-│   ├── te.json            Telugu (English letters)
+│   ├── te.json            Tenglish
 │   └── hi.json            Hinglish
 ├── java/com/guilttrip/app/
 │   ├── ui/                    Design system and screens
@@ -424,7 +424,7 @@ Lines whose placeholders don't make sense right now (e.g. `%a` before any app ha
 **v0.1 – v0.3** ✅
 - [x] The pill, with today's screen time
 - [x] Battery-optimised counting, hides in full screen and on the lock screen
-- [x] 726 roasts in English, Telugu and Hinglish, 4 tones, changing every minute
+- [x] 726 roasts in English, Tenglish and Hinglish, 4 tones, changing every minute
 - [x] App roasts, late-night and morning roasts, unlock counter, real-world equivalents
 - [x] Streaks and the nightly report card
 - [x] Allow-list and "only when over goal"
@@ -515,7 +515,7 @@ Not yet. iOS doesn't let apps draw over other apps, so an iPhone version would h
 <details>
 <summary><b>Telugu in Telugu script?</b></summary>
 
-Not yet. Roasts are written in English letters the way most people text. Telugu script could be added as another language file.
+Not yet. Roasts are in Tenglish, the way most people text. Telugu script could be added as another language file.
 </details>
 
 ---
@@ -547,7 +547,7 @@ Not yet. Roasts are written in English letters the way most people text. Telugu 
 <details>
 <summary><b>v0.3</b> · roasts, languages, streaks, report card</summary>
 
-- English, Telugu (English letters) and Hinglish, 242 roasts each
+- English, Tenglish and Hinglish, 242 roasts each
 - Pro Max tone; roast changes every 30 s / 1 / 2 / 5 min
 - App-specific, late-night, morning, unlock, equivalent and streak roasts
 - Unlock counter, streaks, nightly report card (A–F)
