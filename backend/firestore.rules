@@ -52,7 +52,16 @@ service cloud.firestore {
         allow delete: if signedIn() && (uid == me() || fid == me());
       }
 
-      // Daily totals (used from v0.7b): numbers only, written by you, read by your friends.
+      // Where to send your push notifications. Only you (and the push server) can see it.
+      match /private/{doc} {
+        allow read, delete: if signedIn() && uid == me();
+        allow create, update: if signedIn() && uid == me() && doc == 'push'
+          && request.resource.data.keys().hasOnly(['token', 'updated'])
+          && request.resource.data.token is string
+          && request.resource.data.token.size() > 0 && request.resource.data.token.size() < 4096;
+      }
+
+      // Daily totals: numbers only, written by you, read by your friends.
       match /days/{day} {
         allow read: if signedIn() && (uid == me() || isFriendOf(uid));
         allow write: if signedIn() && uid == me()
@@ -64,7 +73,55 @@ service cloud.firestore {
       }
     }
 
-    // Everything else is closed.
+    // Dinner challenges: phones down at the table, first to unlock loses.
+    // The 6-letter id is shared by QR code at the table.
+    match /challenges/{cid} {
+      function joined() { return exists(/databases/$(database)/documents/challenges/$(cid)/players/$(me())); }
+      function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+      allow get: if signedIn();
+      allow list, delete: if false;
+      allow create: if signedIn()
+        && cid.matches('^[A-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['host', 'hostNick', 'stake', 'minutes', 'status', 'created'])
+        && request.resource.data.host == me()
+        && request.resource.data.status == 'lobby'
+        && request.resource.data.stake is string && request.resource.data.stake.size() <= 60
+        && request.resource.data.hostNick is string && request.resource.data.hostNick.size() <= 20
+        && request.resource.data.minutes is int
+        && request.resource.data.minutes >= 5 && request.resource.data.minutes <= 240;
+      allow update: if signedIn() && (
+        // the host starts it
+        (resource.data.host == me() && resource.data.status == 'lobby' && request.resource.data.status == 'live'
+          && changed().hasOnly(['status', 'startAt', 'endAt'])
+          && request.resource.data.startAt is int && request.resource.data.endAt is int
+          && request.resource.data.endAt > request.resource.data.startAt)
+        // the host cancels it before it starts
+        || (resource.data.host == me() && resource.data.status == 'lobby' && request.resource.data.status == 'ended'
+          && changed().hasOnly(['status', 'endedAt']))
+        // any player ends it early ("the bill is here")
+        || (resource.data.status == 'live' && request.resource.data.status == 'ended' && joined()
+          && changed().hasOnly(['status', 'endedAt']) && request.resource.data.endedAt is int)
+      );
+
+      match /players/{pid} {
+        // Players see each other; nobody else does.
+        allow read: if signedIn() && joined();
+        // Join while it hasn't started.
+        allow create: if signedIn() && pid == me()
+          && get(/databases/$(database)/documents/challenges/$(cid)).data.status == 'lobby'
+          && request.resource.data.keys().hasOnly(['nick', 'joined'])
+          && request.resource.data.nick is string
+          && request.resource.data.nick.size() >= 1 && request.resource.data.nick.size() <= 20;
+        // Record your own unlock, once.
+        allow update: if signedIn() && pid == me()
+          && !('lostAt' in resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lostAt'])
+          && request.resource.data.lostAt is int;
+        allow delete: if signedIn() && pid == me();
+      }
+    }
+
+    // Everything else is closed (rate-limit counters are written by the push server only).
     match /{path=**} {
       allow read, write: if false;
     }

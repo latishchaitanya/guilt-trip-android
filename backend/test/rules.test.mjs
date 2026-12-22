@@ -1,6 +1,6 @@
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
 import { readFileSync } from 'fs';
-import { doc, setDoc, getDoc, getDocs, collection, writeBatch, deleteDoc, updateDoc, query } from 'firebase/firestore';
+import { doc, setDoc, getDoc, getDocs, collection, writeBatch, deleteDoc, updateDoc, query, where, documentId } from 'firebase/firestore';
 
 const env = await initializeTestEnvironment({
   projectId: 'guilt-trip-927c4',
@@ -78,6 +78,47 @@ await t('alice deletes everything', assertSucceeds((async () => {
   b.delete(doc(A, 'codes', 'NEWAL5'));
   b.delete(doc(A, 'users', 'alice'));
   await b.commit(); })()));
+
+// ---- v0.7b: friends list each other's days (leaderboard) ----
+const C = db('carol');
+await t('carol joins', assertSucceeds(join(C, 'carol', 'CAROL4', 'Carol')));
+await t('bob befriends carol', assertSucceeds(befriend(B, 'bob', 'carol', 'CAROL4')));
+await t('carol writes days', assertSucceeds((async () => { for (const d of ['2026-12-20', '2026-12-21', '2026-12-22']) await setDoc(doc(C, 'users', 'carol', 'days', d), day); })()));
+await t('bob queries carol week', assertSucceeds(getDocs(query(collection(B, 'users', 'carol', 'days'), where(documentId(), '>=', '2026-12-16')))));
+await t('mallory queries carol week', assertFails(getDocs(query(collection(M, 'users', 'carol', 'days'), where(documentId(), '>=', '2026-12-16')))));
+
+// ---- v0.7c: push token is private ----
+await t('carol saves push token', assertSucceeds(setDoc(doc(C, 'users', 'carol', 'private', 'push'), { token: 'tok123', updated: 1 })));
+await t('friend cannot read token', assertFails(getDoc(doc(B, 'users', 'carol', 'private', 'push'))));
+await t('cannot write other token', assertFails(setDoc(doc(B, 'users', 'carol', 'private', 'push'), { token: 'evil', updated: 1 })));
+await t('only the push doc', assertFails(setDoc(doc(C, 'users', 'carol', 'private', 'other'), { token: 'x', updated: 1 })));
+await t('token extra fields refused', assertFails(setDoc(doc(C, 'users', 'carol', 'private', 'push'), { token: 'x', updated: 1, apps: 'insta' })));
+await t('rate-limit docs closed', assertFails(setDoc(doc(C, 'nudges', 'x'), { n: 1 })));
+
+// ---- v0.7d: dinner challenges ----
+const ch = { host: 'carol', hostNick: 'Carol', stake: 'Pays the bill', minutes: 60, status: 'lobby', created: 1 };
+await t('host creates challenge', assertSucceeds(setDoc(doc(C, 'challenges', 'DIN234'), ch)));
+await t('bad challenge id', assertFails(setDoc(doc(C, 'challenges', 'din'), ch)));
+await t('challenge for someone else', assertFails(setDoc(doc(M, 'challenges', 'DIN999'), { ...ch, host: 'carol' })));
+await t('cannot take over a challenge', assertFails(setDoc(doc(M, 'challenges', 'DIN234'), { ...ch, host: 'mallory' })));
+await t('too long', assertFails(setDoc(doc(C, 'challenges', 'DIN235'), { ...ch, minutes: 999 })));
+await t('anyone signed in can see it', assertSucceeds(getDoc(doc(M, 'challenges', 'DIN234'))));
+await t('cannot list challenges', assertFails(getDocs(collection(M, 'challenges'))));
+await t('carol joins her own', assertSucceeds(setDoc(doc(C, 'challenges', 'DIN234', 'players', 'carol'), { nick: 'Carol', joined: 1 })));
+await t('bob joins', assertSucceeds(setDoc(doc(B, 'challenges', 'DIN234', 'players', 'bob'), { nick: 'Bob', joined: 2 })));
+await t('cannot join as someone else', assertFails(setDoc(doc(M, 'challenges', 'DIN234', 'players', 'alice'), { nick: 'Al', joined: 2 })));
+await t('outsider cannot see players', assertFails(getDocs(collection(M, 'challenges', 'DIN234', 'players'))));
+await t('players see players', assertSucceeds(getDocs(collection(B, 'challenges', 'DIN234', 'players'))));
+await t('non-host cannot start', assertFails(updateDoc(doc(B, 'challenges', 'DIN234'), { status: 'live', startAt: 10, endAt: 20 })));
+await t('host starts', assertSucceeds(updateDoc(doc(C, 'challenges', 'DIN234'), { status: 'live', startAt: 10, endAt: 3600010 })));
+await t('cannot change the stake', assertFails(updateDoc(doc(C, 'challenges', 'DIN234'), { stake: 'nothing' })));
+await t('late join refused', assertFails(setDoc(doc(M, 'challenges', 'DIN234', 'players', 'mallory'), { nick: 'Mal', joined: 3 })));
+await t('bob records his unlock', assertSucceeds(updateDoc(doc(B, 'challenges', 'DIN234', 'players', 'bob'), { lostAt: 500000 })));
+await t('bob cannot undo it', assertFails(updateDoc(doc(B, 'challenges', 'DIN234', 'players', 'bob'), { lostAt: 9999999 })));
+await t('bob cannot mark carol', assertFails(updateDoc(doc(B, 'challenges', 'DIN234', 'players', 'carol'), { lostAt: 1 })));
+await t('outsider cannot end it', assertFails(updateDoc(doc(M, 'challenges', 'DIN234'), { status: 'ended', endedAt: 1 })));
+await t('a player ends it (bill is here)', assertSucceeds(updateDoc(doc(B, 'challenges', 'DIN234'), { status: 'ended', endedAt: 900000 })));
+await t('bob leaves', assertSucceeds(deleteDoc(doc(B, 'challenges', 'DIN234', 'players', 'bob'))));
 await t('other paths closed', assertFails(setDoc(doc(A, 'stuff', 'x'), { a: 1 })));
 console.log(`rules tests: ${pass} passed, ${fail} failed`);
 await env.cleanup();
