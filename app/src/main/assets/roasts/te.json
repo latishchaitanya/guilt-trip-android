@@ -675,5 +675,63 @@
   },
   "weekly_title": "Ee week report card: %G",
   "weekly_summary": "Avg roju ki %t · best %B · worst %W · top: %a",
-  "weekly_summary_noapp": "Avg roju ki %t · best %B · worst %W"
+  "weekly_summary_noapp": "Avg roju ki %t · best %B · worst %W",
+  "social": {
+    "mild": [
+      "%t ivvala. Nee friends ki inka kanapadatledu. Ippude enjoy chey.",
+      "Ippudu ikkada friends unnaru. Konchem padhathi ga vaadu phone ni.",
+      "%t. Ee number ni nee %F friends ki choopistava?",
+      "Nee friends bayata unnaru emo. Just cheptunna.",
+      "%t. Next update lo nee friends ki idi kanipistundi. Practice start chey.",
+      "Ekkado oka friend ippude phone kinda pettadu. Nuvvu kaadu.",
+      "Phone takkuva vaadataniki unna app lo friends ni add chesav. Super. Ippudu takkuva vaadu.",
+      "%t. Nee %F friends ki inka manchi competition kavali.",
+      "Friends doomscroll cheyyanivvaru. Neeku nuvve friend avvu.",
+      "%t inthavaraku. Oka friend ki call chey. Tarvata phone pakkana pettu."
+    ],
+    "harsh": [
+      "%t. Nee friends ee number chusinappudu, chala prashnalu vastai.",
+      "%F friends, okka screen addict. Evaro guess chey.",
+      "%t. Nee friends ninnu roast kosame add chesaru. Ichestunna.",
+      "Nee friends grass touch chestunnaru. Nuvvu glass touch chestunnav.",
+      "%t. Nee friends phones kooda nee phone ni judge chestunnayi.",
+      "Leaderboard vastondi. Spirit lo already last nuvve.",
+      "%t. Nee friends anukuntunnaru nuvvu busy ani. Nuvvu scroll chestunnav.",
+      "Nee %F friends ippudu ninnu chustunnaru anuko. Avunu, ade.",
+      "%t. Neetho dinner challenge chala chinnadi ga aipotundi.",
+      "Neeku friends unnaru. %t screen kooda undi. Okati select chesko."
+    ]
+  },
+  "friends_empty": {
+    "mild": [
+      "Inka friends evaru leru. Nee screen time ke neekante ekkuva company undi.",
+      "Zero friends. Nee phone e nee okka friend, adi kooda alasipoyindi.",
+      "Ikkada chala silent ga undi. Code share chesi evarinaina roast cheyyadaniki techuko.",
+      "Khali friends list. Chala peaceful. Chala suspicious.",
+      "Compete cheyyadaniki evaru leru. First raavadam easy. Last raavadam kooda easy."
+    ],
+    "harsh": [
+      "Zero friends. Nee notifications lo kooda inka ekkuva mandi unnaru.",
+      "Inka friends leru. Nee phone andariki saripoyenantha clingy.",
+      "Khali. Nee screen time excuses laage.",
+      "Friends ni add cheyyaledu. Nee numbers chustarani bhayama? Correct e.",
+      "Friends list: khali. Screen time: full. Rendintlo okati sari chey."
+    ]
+  },
+  "friend_added": {
+    "mild": [
+      "%N add ayyaru. Roasting start.",
+      "%N vachesaru. Ippudu evaro chustunnaru.",
+      "Nuvvu, %N ippudu friends. Jagratha.",
+      "%N added. Accountability unlock ayyindi.",
+      "Welcome %N. Screen time tho raa, shame memu istam."
+    ],
+    "harsh": [
+      "%N add ayyaru. Vaallu neekante worst ani aasha padu.",
+      "%N vachesaru. Nee excuses ki ippudu oka witness undi.",
+      "%N added. Dinner lo evaro okaru bill kadataru. Nuvve emo.",
+      "Nuvvu, %N kalisi. Rendu phones, zero self-control.",
+      "%N join ayyaru. Ika daakkovadam ledu."
+    ]
+  }
 }

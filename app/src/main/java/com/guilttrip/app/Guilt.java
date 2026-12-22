@@ -131,7 +131,16 @@ public final class Guilt {
         }
         f.challengeLenMs = Prefs.challengeLenMs(ctx);
         f.challengeLastedMs = Prefs.challengeLasted(ctx);
+        // v0.7: friends (only counted while Friends is on)
+        f.friends = Prefs.onlineOn(ctx) ? Prefs.friendCount(ctx) : 0;
         return f;
+    }
+
+    /** A line for the Friends screen: "friends_empty", or "friend_added" with %N = their nickname. */
+    public static synchronized String friendLine(Context ctx, String key, String name) {
+        java.util.List<String> l = book(ctx, Prefs.lang(ctx)).extra(key, Prefs.tone(ctx) <= 1);
+        if (l.isEmpty()) return "";
+        return RoastPicker.friendLine(l.get(new Random().nextInt(l.size())), name);
     }
 
     // ---- loading assets/roasts/<lang>.json ----
@@ -172,7 +181,7 @@ public final class Guilt {
         }
         for (String k : new String[]{"clean", "night", "morning", "unlocks", "equiv", "streak", "streak_broken",
                 "doom", "limit", "challenge_armed", "challenge_fail", "challenge_win", "gate",
-                "bedtime", "recap", "achievement"}) {
+                "bedtime", "recap", "achievement", "social", "friends_empty", "friend_added"}) {
             if (o.has(k)) b.extras.put(k, mildHarsh(o.getJSONObject(k)));
         }
         JSONObject doomApps = o.optJSONObject("doom_apps");

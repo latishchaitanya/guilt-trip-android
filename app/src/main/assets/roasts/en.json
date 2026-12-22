@@ -675,5 +675,63 @@
   },
   "weekly_title": "This week's report card: %G",
   "weekly_summary": "Avg %t a day · best %B · worst %W · top: %a",
-  "weekly_summary_noapp": "Avg %t a day · best %B · worst %W"
+  "weekly_summary_noapp": "Avg %t a day · best %B · worst %W",
+  "social": {
+    "mild": [
+      "%t today. Your friends can't see it yet. Enjoy that while it lasts.",
+      "You have friends on here now. Act like it.",
+      "%t. Would you show this number to your %F friends?",
+      "Your friends are probably outside. Just saying.",
+      "%t. Next update, your friends see this. Start practising.",
+      "Somewhere, a friend just put their phone down. Not you.",
+      "You added friends to an app about using your phone less. Respect. Now use it less.",
+      "%t. Your %F friends deserve a better rival.",
+      "Friends don't let friends doomscroll. Be a friend to yourself.",
+      "%t so far. Call a friend. Then put it down."
+    ],
+    "harsh": [
+      "%t. When your friends see this number, there will be questions.",
+      "%F friends, one screen addict. Guess which one is you.",
+      "%t. Your friends added you for the roasts. Delivering.",
+      "Your friends are touching grass. You're touching glass.",
+      "%t. Even your friends' phones are judging yours.",
+      "The leaderboard is coming. You're already last in spirit.",
+      "%t. Your friends think you're busy. You're scrolling.",
+      "Imagine your %F friends watching you right now. Yeah.",
+      "%t. A dinner challenge with you would be very short.",
+      "You've got friends. You've also got %t on a screen. Pick one."
+    ]
+  },
+  "friends_empty": {
+    "mild": [
+      "No friends here yet. Your screen time has more company than you.",
+      "Zero friends added. Your phone is your only friend, and it's tired.",
+      "It's quiet in here. Share your code and bring someone to roast.",
+      "An empty friends list. Very peaceful. Very suspicious.",
+      "No one to compete with. Easy to come first. Also easy to come last."
+    ],
+    "harsh": [
+      "Zero friends. Even your notifications have more people in them.",
+      "No friends yet. Your phone is clingy enough for everyone.",
+      "Empty. Just like your excuses for that screen time.",
+      "No friends added. Scared they'll see your numbers? Fair.",
+      "Friends list: empty. Screen time: full. Fix one of these."
+    ]
+  },
+  "friend_added": {
+    "mild": [
+      "Added %N. Let the roasting begin.",
+      "%N is in. Now someone's watching.",
+      "You and %N are friends now. Behave.",
+      "%N added. Accountability unlocked.",
+      "Welcome, %N. Bring your screen time, we'll bring the shame."
+    ],
+    "harsh": [
+      "Added %N. Hope they're worse than you.",
+      "%N is in. Your excuses just got a witness.",
+      "%N added. Someone's paying for dinner. Probably you.",
+      "You and %N. Two phones, zero self-control.",
+      "%N joined. No more hiding."
+    ]
+  }
 }

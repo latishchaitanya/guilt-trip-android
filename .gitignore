@@ -7,3 +7,5 @@ local.properties
 *.keystore
 *.jks
 keystore.properties
+# Firebase app config (added locally / by CI from a secret)
+app/google-services.json

@@ -675,5 +675,63 @@
   },
   "weekly_title": "Is hafte ka report card: %G",
   "weekly_summary": "Avg %t roz · best %B · worst %W · top: %a",
-  "weekly_summary_noapp": "Avg %t roz · best %B · worst %W"
+  "weekly_summary_noapp": "Avg %t roz · best %B · worst %W",
+  "social": {
+    "mild": [
+      "%t aaj. Tumhare friends ko abhi dikhta nahi. Jab tak hai, maze le lo.",
+      "Ab yahan friends hain. Thoda dhang se phone chalao.",
+      "%t. Ye number apne %F friends ko dikhaoge?",
+      "Tumhare friends shayad bahar hain. Bas bata raha hoon.",
+      "%t. Next update mein tumhare friends ko ye dikhega. Practice shuru karo.",
+      "Kahin ek friend ne abhi phone neeche rakha. Tum nahi.",
+      "Phone kam chalane wale app mein friends add kiye. Respect. Ab kam chalao.",
+      "%t. Tumhare %F friends ko behtar competition chahiye.",
+      "Dost dost ko doomscroll nahi karne dete. Apne dost bano.",
+      "%t ab tak. Kisi friend ko call karo. Phir phone side mein rakho."
+    ],
+    "harsh": [
+      "%t. Jab friends ye number dekhenge, sawaal honge.",
+      "%F friends, ek screen addict. Guess karo kaun.",
+      "%t. Friends ne tumhe roast ke liye add kiya. Delivery ho rahi hai.",
+      "Tumhare friends grass touch kar rahe hain. Tum glass.",
+      "%t. Tumhare friends ke phone bhi tumhare phone ko judge kar rahe hain.",
+      "Leaderboard aa raha hai. Spirit mein tum already last ho.",
+      "%t. Friends sochte hain tum busy ho. Tum scroll kar rahe ho.",
+      "Socho tumhare %F friends tumhe abhi dekh rahe hain. Haan, wahi.",
+      "%t. Tumhare saath dinner challenge bahut chhota hoga.",
+      "Friends bhi hain. %t screen bhi hai. Ek chuno."
+    ]
+  },
+  "friends_empty": {
+    "mild": [
+      "Abhi koi friend nahi. Tumhare screen time ki company tumse zyada hai.",
+      "Zero friends. Tumhara phone hi tumhara dost hai, aur woh bhi thak gaya.",
+      "Yahan bada sannata hai. Code share karo, kisi ko roast karne lao.",
+      "Khaali friends list. Bahut peaceful. Bahut suspicious.",
+      "Compete karne ko koi nahi. First aana easy. Last aana bhi easy."
+    ],
+    "harsh": [
+      "Zero friends. Tumhare notifications mein bhi zyada log hain.",
+      "Abhi koi friend nahi. Tumhara phone sabke liye kaafi clingy hai.",
+      "Khaali. Bilkul tumhare screen time ke bahanon jaisa.",
+      "Friends add nahi kiye. Darr hai numbers dekh lenge? Sahi darr hai.",
+      "Friends list: khaali. Screen time: full. Ek toh theek karo."
+    ]
+  },
+  "friend_added": {
+    "mild": [
+      "%N add ho gaye. Roasting shuru.",
+      "%N aa gaye. Ab koi dekh raha hai.",
+      "Tum aur %N ab friends ho. Sambhal ke.",
+      "%N added. Accountability unlock.",
+      "Welcome %N. Screen time laao, sharam hum denge."
+    ],
+    "harsh": [
+      "%N add ho gaye. Dua karo woh tumse bure hon.",
+      "%N aa gaye. Tumhare bahanon ka ab gawah hai.",
+      "%N added. Dinner pe koi toh bill bharega. Shayad tum.",
+      "Tum aur %N, saath mein. Do phone, zero self-control.",
+      "%N join ho gaye. Ab chhupna mana hai."
+    ]
+  }
 }

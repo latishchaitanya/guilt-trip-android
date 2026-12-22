@@ -7,6 +7,7 @@ import android.graphics.drawable.GradientDrawable;
 import com.android.ide.common.rendering.api.SessionParams;
 import com.guilttrip.app.ui.AllowListScreen;
 import com.guilttrip.app.ui.DashboardScreen;
+import com.guilttrip.app.ui.FriendsScreen;
 import com.guilttrip.app.ui.SetupScreen;
 
 import org.junit.Rule;
@@ -78,6 +79,7 @@ public class PhoneScreenshotTest {
             public void onBedtime(boolean on) {} public void onEditBedtime() {} public void onQuiet(boolean on) {}
             public void onEditQuiet() {} public void onSpeak(boolean on) {} public void onSay() {}
             public void onReportProblem() {} public void onSuggestRoast() {}
+            public void onFriends() {}
         };
     }
 
@@ -123,6 +125,47 @@ public class PhoneScreenshotTest {
                 ? "Turn on Autostart for Guilt Trip, then set Battery saver to \"No restrictions\"." : KeepAlive.brandSteps();
         sc.bind(s);
         paparazzi.snapshot(sc.view(), "setup", 0L);
+    }
+
+    // ---- v0.7: Friends ----
+
+    private static FriendsScreen.Actions friendsNoop() {
+        return new FriendsScreen.Actions() {
+            public void onBack() {} public void onTurnOn(String n) {} public void onShareCode() {}
+            public void onNewCode() {} public void onAdd(String c) {} public void onRemove(int i) {}
+            public void onEditNick() {} public void onPrivacy() {} public void onDelete() {}
+        };
+    }
+
+    @Test public void friendsOff() {
+        FriendsScreen f = new FriendsScreen(paparazzi.getContext(), friendsNoop());
+        FriendsScreen.State s = new FriendsScreen.State();
+        f.bind(s);
+        paparazzi.snapshot(f.view(), "friends_off", 0L);
+    }
+
+    @Test public void friendsOn() {
+        FriendsScreen f = new FriendsScreen(paparazzi.getContext(), friendsNoop());
+        FriendsScreen.State s = new FriendsScreen.State();
+        s.on = true;
+        s.nick = "Latish";
+        s.code = "K7P 4QX";
+        s.names = new ArrayList<>(Arrays.asList("Priya", "Ravi", "Sai"));
+        s.since = new ArrayList<>(Arrays.asList("Friends since 22 Dec 2026", "Friends since 22 Dec 2026", "Friends since 23 Dec 2026"));
+        s.message = "Added Sai. Hope they're worse than you.";
+        f.bind(s);
+        paparazzi.snapshot(f.view(), "friends_on", 0L);
+    }
+
+    @Test public void friendsEmpty() {
+        FriendsScreen f = new FriendsScreen(paparazzi.getContext(), friendsNoop());
+        FriendsScreen.State s = new FriendsScreen.State();
+        s.on = true;
+        s.nick = "Latish";
+        s.code = "K7P 4QX";
+        s.emptyRoast = "Zero friends added. Your phone is your only friend, and it's tired.";
+        f.bind(s);
+        paparazzi.snapshot(f.view(), "friends_empty", 0L);
     }
 
     /** A stand-in app icon: rounded tile in the app's colour with its first letter. */

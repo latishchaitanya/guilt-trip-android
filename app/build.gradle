@@ -3,6 +3,11 @@ plugins {
     id 'app.cash.paparazzi' // screenshot tests: ./gradlew recordPaparazziRelease
 }
 
+// Online features (friends, challenges) use Firebase. app/google-services.json is kept
+// out of git; without it the app builds fine and simply hides the online features.
+def hasFirebase = file("google-services.json").exists()
+if (hasFirebase) apply plugin: 'com.google.gms.google-services'
+
 // Signing key is kept out of git. Put guilttrip.keystore and keystore.properties in app/
 // (storePassword, keyAlias, keyPassword). Without them, release builds use the debug key.
 def keystoreProps = new Properties()
@@ -18,8 +23,8 @@ android {
         applicationId "com.guilttrip.app"
         minSdk 26
         targetSdk 34
-        versionCode 6
-        versionName "0.5"
+        versionCode 7
+        versionName "0.7a"
     }
 
     signingConfigs {
@@ -35,7 +40,9 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
+            // Shrinks the Firebase libraries; our own code is kept whole (see proguard-rules.pro).
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
         }
     }
@@ -51,5 +58,8 @@ android {
 }
 
 dependencies {
+    implementation platform('com.google.firebase:firebase-bom:35.3.0')
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-firestore'
     testImplementation 'junit:junit:4.13.2'
 }

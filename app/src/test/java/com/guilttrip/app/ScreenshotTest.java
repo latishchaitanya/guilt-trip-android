@@ -78,6 +78,7 @@ public class ScreenshotTest {
             public void onBedtime(boolean on) {} public void onEditBedtime() {} public void onQuiet(boolean on) {}
             public void onEditQuiet() {} public void onSpeak(boolean on) {} public void onSay() {}
             public void onReportProblem() {} public void onSuggestRoast() {}
+            public void onFriends() {}
         };
     }
 

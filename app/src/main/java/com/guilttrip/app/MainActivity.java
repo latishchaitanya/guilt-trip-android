@@ -171,6 +171,10 @@ public class MainActivity extends Activity {
         s.quietText = "No pill " + (Prefs.quietWeekdaysOnly(this) ? "on weekdays " : "every day ") + Habits.hourName(Prefs.quietStart(this))
                 + " to " + Habits.hourName(Prefs.quietEnd(this)) + " · tap to change";
         s.speak = Prefs.speakOn(this);
+        // v0.7
+        s.friendsOn = Online.on(this);
+        s.friendCount = Prefs.friendCount(this);
+        s.friendCode = FriendCode.pretty(Prefs.myCode(this));
         dashboard.bind(s);
     }
 
@@ -296,6 +300,7 @@ public class MainActivity extends Activity {
                     + "\nAndroid: " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")\nGuilt Trip: " + versionName();
             openIssue("Problem: ", body);
         }
+        @Override public void onFriends() { startActivity(new Intent(MainActivity.this, FriendsActivity.class)); }
         @Override public void onSuggestRoast() {
             openIssue("Roast suggestion: ", "**Language:** " + Guilt.LANG_NAMES[indexOf(Guilt.LANG_CODES, Prefs.lang(MainActivity.this))]
                     + "\n**Tone:** " + Guilt.TONE_NAMES[Prefs.tone(MainActivity.this)] + "\n**Roast:**\n\n");

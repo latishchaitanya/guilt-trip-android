@@ -8,17 +8,17 @@
 In English, Tenglish or Hinglish. A new roast every minute. Harsher the longer you scroll.
 
 ![Android 8+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.5-ff5a4e)
-![Roasts](https://img.shields.io/badge/roasts-1224-8e44ad)
+![Version](https://img.shields.io/badge/version-0.7a-ff5a4e)
+![Roasts](https://img.shields.io/badge/roasts-1344-8e44ad)
 ![Languages](https://img.shields.io/badge/languages-English%20%C2%B7%20Tenglish%20%C2%B7%20Hinglish-orange)
-![No internet](https://img.shields.io/badge/internet%20permission-none-2ea44f)
-![APK size](https://img.shields.io/badge/APK-~130%20KB-blue)
+![Offline by default](https://img.shields.io/badge/online-only%20if%20you%20turn%20on%20Friends-2ea44f)
+![APK size](https://img.shields.io/badge/APK-~1.9%20MB-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 [![Build](https://github.com/latishchaitanya/guilt-trip-android/actions/workflows/build.yml/badge.svg)](https://github.com/latishchaitanya/guilt-trip-android/actions/workflows/build.yml)
 
 <br/>
 
-<a href="https://github.com/latishchaitanya/guilt-trip-android/raw/main/download/GuiltTrip.apk"><img src="https://img.shields.io/badge/Download%20APK-v0.5-ff5a4e?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/></a>
+<a href="https://github.com/latishchaitanya/guilt-trip-android/raw/main/download/GuiltTrip.apk"><img src="https://img.shields.io/badge/Download%20APK-v0.7a-ff5a4e?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/></a>
 
 <br/><br/>
 
@@ -56,6 +56,10 @@ In English, Tenglish or Hinglish. A new roast every minute. Harsher the longer y
 
 <img src="docs/showcase-v04.png" alt="The Are you sure screen, the shareable roast card, the phone-down challenge and app limits" width="100%"/>
 
+**New in v0.7a: Friends**
+
+<img src="docs/showcase-v07.png" alt="Turning on Friends, your friend code and friends list, and the empty-list roast" width="100%"/>
+
 <details>
 <summary><b>See the whole dashboard</b></summary>
 <br/>
@@ -70,7 +74,7 @@ In English, Tenglish or Hinglish. A new roast every minute. Harsher the longer y
 |---|---|---|
 | 💊 | **The pill** | Sits just under the status bar, over every app. Never blocks your taps. |
 | 🔁 | **Fresh roast every minute** | Or every 30 s / 2 min / 5 min. Lines are never repeated until the pool runs out. |
-| 🗣️ | **3 languages** | English, Tenglish and Hinglish. 408 roasts each. |
+| 🗣️ | **3 languages** | English, Tenglish and Hinglish. 448 roasts each. |
 | 🌶️ | **4 tones** | Gentle → Honest → Savage → **Pro Max**. |
 | 🎨 | **5 levels** | Colour and harshness climb as you go past your daily goal. |
 | 0️⃣ | **Zero-goal mode** | Set your goal to zero and every minute gets roasted, with its own set of lines. |
@@ -88,6 +92,7 @@ In English, Tenglish or Hinglish. A new roast every minute. Harsher the longer y
 | 🏅 | **Achievements** | 12 badges, from "Early bird" to "Monk mode". |
 | 🧩 | **Home-screen widget** | Today's ring, your streak and the current roast. |
 | 🔊 | **Roasts out loud** | Your phone reads the roast aloud at key moments (off by default). |
+| 👥 | **Friends** *(new, optional)* | Pick a nickname, share your 6-letter code, add friends by theirs. Off until you turn it on; turning it off deletes you from the server. Next: daily totals, nudges, dinner challenges, leaderboard. |
 | 🐞 | **Report a problem / Suggest a roast** | Opens GitHub with your phone details filled in. |
 | 💓 | **Escalating pill** | A buzz when you cross your goal, a longer one at double, and the pill blinks when a harsh roast lands. |
 | 🎯 | **App-specific roasts** | Instagram, YouTube, WhatsApp, Facebook, Snapchat, X, Netflix/Hotstar/Prime/JioCinema, and games. |
@@ -228,14 +233,18 @@ Just install the new APK over the old one. Settings and permissions are kept, an
 | **Brand autostart** *(Xiaomi, Samsung, Oppo, Realme, OnePlus, Vivo)* | These phones have an extra battery killer. The app opens the right screen for you. |
 | **Start at boot** | Brings the pill back after a restart, if it was on. |
 | **Vibrate** | The buzz when you cross your goal (can be turned off). |
+| **Internet** *(v0.7a+)* | Only used if you turn on **Friends**. With Friends off, the app never connects to anything. |
 
 ---
 
 ## 🔒 Privacy
 
-- **No internet permission.** The app physically cannot send anything anywhere.
-- No accounts, no analytics, no ads, no trackers.
-- Everything (your screen time, streaks, settings) stays on your phone.
+- **Offline by default.** Your screen time, the apps you use, streaks and settings stay on your phone.
+- **Friends is optional** and off until you turn it on. Then it stores only a nickname, a friend code and your friends list (from v0.7b: daily totals). **Which apps you use never leaves your phone.**
+- **No email, phone number or contacts.** Friends uses an anonymous account.
+- **Turning Friends off deletes everything about you from the server**, including your place in your friends' lists.
+- No analytics, no ads, no trackers. The server's [security rules](backend/firestore.rules) are public and tested on every change.
+- Full details: [privacy policy](docs/PRIVACY.md).
 
 ---
 
@@ -248,7 +257,7 @@ Guilt Trip was built to be the lightest app on your phone:
 - 🧠 **Remembers instead of re-checking.** App names, your home screen and past days are cached.
 - 🖌️ **Redraws only when the text changes.**
 - 👀 **Watches app switches closely only when it matters.** Every 2 seconds while you're over your goal or an app's limit (for the "Are you sure?" screen), every 30 seconds otherwise.
-- 📦 **~80 KB APK**, no libraries.
+- 📦 **~1.9 MB APK.** Almost all of that is the Firebase library for Friends, which does nothing until you turn Friends on.
 
 ---
 
@@ -284,6 +293,7 @@ Every rotation period (default 1 minute) the app builds a set of pools and picks
 | App roast | Top app has 20+ min and you're past level 1 | 3 |
 | Streak broken | You had a 2+ day streak and are over goal today | 3 |
 | Unlocks | 30+ unlocks today | 2 |
+| Friends | Friends on, with 1+ friend, and 1 min+ today | 2 |
 | Real-world equivalents | 1 h+ today | 2 |
 | Streak going | 2+ day streak and still under goal | 2 |
 
@@ -346,7 +356,9 @@ app/src/main/
 
 ## 🛠️ Build from source
 
-Requirements: JDK 17+ and the Android SDK (platform 34). No other dependencies.
+Requirements: JDK 17+ and the Android SDK (platform 34). The only libraries are Firebase Auth and Firestore, for the optional Friends feature.
+
+Friends needs a Firebase config file, `app/google-services.json`, which isn't in git. Without it the app still builds and works; the Friends screen just says it isn't in this build. The backend (security rules, tests, deploy) lives in [`backend/`](backend/).
 
 ```bash
 git clone https://github.com/latishchaitanya/guilt-trip-android.git
@@ -465,13 +477,24 @@ Lines whose placeholders don't make sense right now (e.g. `%a` before any app ha
 - [x] ⚙️ Automatic builds on every push (GitHub Actions)
 - [x] 🗣️ 156 new roasts; "Telugu in English letters" is now called Tenglish
 
-**v0.6** (planned) 🚧
+**v0.7a** ✅ *friends, part 1*
+- [x] 👥 Friends: nickname, 6-letter friend code, add and remove friends
+- [x] 🔒 Off by default; turning it off deletes your data from the server
+- [x] 🛡️ Server security rules, tested automatically (43 checks) and deployed by GitHub Actions
+- [x] 📄 Privacy policy
+- [x] 🗣️ 120 new roasts: friend roasts on the pill, empty-list and friend-added lines
+
+**v0.7b – v0.7d** (next) 🚧
+- [ ] 🤝 Buddy: see each other's daily total and tier, nudges, "crossed goal" alerts (push notifications)
+- [ ] 🍽️ Dinner challenge: phones down at the table, first to unlock loses (QR join, live, works on bad signal)
+- [ ] 🏆 Friends leaderboard and a Sunday-night results push
+
+**v0.6** (planned) 💭
 - [ ] 🗣️ Tanglish (Tamil) and Kanglish (Kannada)
 - [ ] 🌐 A website
 - [ ] 👥 Group limits, unlock limit, quick-settings tile
 
 **Later** 💭
-- [ ] Accountability buddy and friends leaderboard
 - [ ] Play Store release
 
 ---
@@ -527,6 +550,12 @@ Yes, both are switches under Settings on the main screen, along with the blinkin
 </details>
 
 <details>
+<summary><b>Does it need the internet?</b></summary>
+
+Only for Friends, and only after you turn it on. Everything else works offline. Your friends never see which apps you use.
+</details>
+
+<details>
 <summary><b>Is there an iPhone version?</b></summary>
 
 Not yet. iOS doesn't let apps draw over other apps, so an iPhone version would have to work differently (for example, through the Dynamic Island).
@@ -541,6 +570,16 @@ Not yet. Roasts are in Tenglish, the way most people text. Telugu script could b
 ---
 
 ## 📜 Version history
+
+<details>
+<summary><b>v0.7a</b> · friends, part 1 (online, optional)</summary>
+
+- Friends screen: turn on with a nickname (anonymous account), share your 6-letter code, add friends by theirs, remove them, get a new code
+- "Turn off and delete my data" removes everything from the server, on both sides of every friendship
+- Backend: Firebase, with security rules tested on every change (43 checks) and deployed automatically
+- Privacy policy (docs/PRIVACY.md)
+- 120 new roasts (40 per language): friend roasts on the pill, empty friends list, friend added
+</details>
 
 <details>
 <summary><b>v0.5</b> · habits: coach, bedtime, recap, weekly report, achievements, widget</summary>

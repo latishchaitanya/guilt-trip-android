@@ -14,6 +14,12 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Add the Firebase config (online features), if the secret is set
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json;
+          else echo "No GOOGLE_SERVICES_JSON secret: building without online features"; fi
       - name: Build the APK
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties

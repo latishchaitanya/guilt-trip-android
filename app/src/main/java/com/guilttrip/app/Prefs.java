@@ -200,4 +200,24 @@ public final class Prefs {
 
     public static boolean wonHour(Context c) { return p(c).getBoolean("won_hour", false); }
     public static void setWonHour(Context c) { p(c).edit().putBoolean("won_hour", true).apply(); }
+
+    // ---- v0.7: friends (online, off by default) ----
+
+    /** True once the user has turned on Friends. Nothing is sent anywhere while this is false. */
+    public static boolean onlineOn(Context c) { return p(c).getBoolean("online", false); }
+    public static void setOnlineOn(Context c, boolean v) { p(c).edit().putBoolean("online", v).apply(); }
+
+    public static String nick(Context c) { return p(c).getString("nick", ""); }
+    public static void setNick(Context c, String v) { p(c).edit().putString("nick", v).apply(); }
+
+    public static String myCode(Context c) { return p(c).getString("my_code", ""); }
+    public static void setMyCode(Context c, String v) { p(c).edit().putString("my_code", v).apply(); }
+
+    /** Friend count, cached so the dashboard can show it without going online. */
+    public static int friendCount(Context c) { return p(c).getInt("friend_count", 0); }
+    public static void setFriendCount(Context c, int v) { p(c).edit().putInt("friend_count", v).apply(); }
+
+    public static void clearOnline(Context c) {
+        p(c).edit().remove("online").remove("nick").remove("my_code").remove("friend_count").apply();
+    }
 }

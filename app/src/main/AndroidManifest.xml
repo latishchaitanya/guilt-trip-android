@@ -48,6 +48,11 @@
             android:name=".AppLimitsActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".FriendsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <provider
             android:name=".Share"
             android:authorities="com.guilttrip.app.share"

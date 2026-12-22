@@ -38,6 +38,8 @@ final class RoastPicker {
         // v0.5
         boolean bedtime;              // inside the bedtime window right now
         long penaltyMs;               // bedtime minutes count double: this is the extra
+        // v0.7
+        int friends;                  // friends added (0 when Friends is off)
     }
 
     /** The time the level is judged on: real time plus the bedtime penalty. */
@@ -122,6 +124,7 @@ final class RoastPicker {
             add(pools, weights, book.app(f.appKey, mild), 3, f);
         }
         if (f.unlocks >= 30) add(pools, weights, book.extra("unlocks", mild), 2, f);
+        if (f.friends > 0 && f.totalMs >= MIN) add(pools, weights, book.extra("social", mild), 2, f);
         if (f.totalMs >= 60 * MIN) add(pools, weights, book.extra("equiv", mild), 2, f);
         if (f.bedtime) add(pools, weights, book.extra("bedtime", mild), 10, f);
         else if (f.hour >= 23 || f.hour < 5) add(pools, weights, book.extra("night", mild), 4, f);
@@ -180,6 +183,7 @@ final class RoastPicker {
         if ((l.contains("%x") || l.contains("%l")) && f.curLimitMs <= 0) return false;
         if (l.contains("%h") && f.challengeLenMs < MIN) return false;
         if (l.contains("%w") && f.challengeLastedMs < 0) return false;
+        if (l.contains("%F") && f.friends < 2) return false;  // "your 1 friends" reads badly
         return true;
     }
 
@@ -204,9 +208,15 @@ final class RoastPicker {
                 .replace("%l", fmt(f.curLimitMs))
                 .replace("%h", fmt(f.challengeLenMs))
                 .replace("%w", fmtShort(f.challengeLastedMs))
+                .replace("%F", Integer.toString(f.friends))
                 // app names last, so a name can never be mistaken for a placeholder
                 .replace("%a", f.appLabel == null ? "" : f.appLabel)
                 .replace("%c", f.curLabel == null ? "" : f.curLabel);
+    }
+
+    /** A Friends-screen line with %N replaced by a nickname. */
+    static String friendLine(String template, String name) {
+        return template.replace("%N", name == null || name.isEmpty() ? "Your friend" : name);
     }
 
     static String fmt(long ms) {

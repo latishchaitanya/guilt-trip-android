@@ -52,6 +52,10 @@ public class DashboardScreen {
         public int achCount;
         public boolean bedtimeOn, quietOn, speak;
         public String bedtimeText = "", quietText = "";
+        // v0.7
+        public boolean friendsOn;
+        public int friendCount;
+        public String friendCode = "";
     }
 
     public interface Actions {
@@ -88,6 +92,8 @@ public class DashboardScreen {
         void onSay();
         void onReportProblem();
         void onSuggestRoast();
+        // v0.7
+        void onFriends();
     }
 
     public static final String[] CHALLENGE = {"15 min", "30 min", "1 hour"};
@@ -116,6 +122,7 @@ public class DashboardScreen {
     private TextView challengeBtn, challengeStatus, challengeRecord, limitsTrail;
     private LinearLayout coachCard;
     private TextView coachText, peakText, achTrail, bedSub, quietSub;
+    private TextView friendsSub, friendsTrail;
     private BarsView bars;
     private Switch bedSwitch, quietSwitch, speakSwitch;
     private TextView allowTrail, bgTrail, permTrail;
@@ -268,6 +275,17 @@ public class DashboardScreen {
         hourCard.addView(bars, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(90)));
         ((LinearLayout.LayoutParams) bars.getLayoutParams()).topMargin = dp(14);
         col.addView(hourCard, Ui.matchWrap(c, 0, 26));
+
+        // Friends (v0.7)
+        col.addView(Ui.sectionTitle(c, "Friends"), Ui.matchWrap(c, 0, 10));
+        LinearLayout fr = Ui.column(c);
+        fr.setBackground(Ui.outlined(c, Ui.SURFACE, Ui.STROKE, 1, 22));
+        friendsTrail = trail();
+        View frRow = settingRow(R.drawable.ic_users, Ui.ACCENT, "Roast each other",
+                "", friendsTrail, v -> a.onFriends());
+        friendsSub = (TextView) ((LinearLayout) ((LinearLayout) frRow).getChildAt(1)).getChildAt(1);
+        fr.addView(frRow);
+        col.addView(fr, Ui.matchWrap(c, 0, 26));
 
         // Phone-down challenge
         col.addView(Ui.sectionTitle(c, "Phone-down challenge"), Ui.matchWrap(c, 0, 10));
@@ -644,6 +662,14 @@ public class DashboardScreen {
         }
         peakText.setText(s.peak == null ? "" : s.peak);
         achTrail.setText(s.achCount + " / 12");
+        if (s.friendsOn) {
+            friendsSub.setText(s.friendCount == 0 ? "No friends yet · your code " + s.friendCode
+                    : (s.friendCount == 1 ? "1 friend" : s.friendCount + " friends") + " · code " + s.friendCode);
+            friendsTrail.setText("On");
+        } else {
+            friendsSub.setText("Add friends with a code · off until you turn it on");
+            friendsTrail.setText("Off");
+        }
         bedSwitch.setChecked(s.bedtimeOn);
         bedSub.setText(s.bedtimeText);
         quietSwitch.setChecked(s.quietOn);
