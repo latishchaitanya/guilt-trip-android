@@ -54,4 +54,4 @@ jobs:
             rm -f "$RUNNER_TEMP/sa.json"
             echo "::error title=Deploy failed::$(grep -vE '^\s*$' ../step.log | tail -n 25 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
           rm -f "$RUNNER_TEMP/sa.json"
-          echo "::notice title=Deployed::$(grep -iE 'released|deploy complete' ../step.log | tr '\n' ' ')"
+          echo "::notice title=Deployed::$(grep -iE 'released' ../step.log | tr '\n' ' ')"

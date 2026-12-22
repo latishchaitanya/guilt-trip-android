@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "test:rules": "firebase emulators:exec --only firestore --project guilt-trip-927c4 \"node test/rules.test.mjs\"",
-    "deploy:rules": "firebase deploy --only firestore:rules --project guilt-trip-927c4 --non-interactive"
+    "deploy:rules": "node scripts/deploy-rules.mjs"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^5.0.0",
     "firebase": "^12.0.0",
+    "firebase-admin": "^14.7.0",
     "firebase-tools": "14.27.0"
   }
 }
