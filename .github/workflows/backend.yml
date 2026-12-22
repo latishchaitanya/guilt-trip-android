@@ -16,26 +16,42 @@ jobs:
     defaults:
       run:
         working-directory: backend
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
-      - run: npm ci
+      - name: Install tools
+        run: |
+          # On failure, show the last lines as an annotation (readable without the full log).
+          npm ci --no-audit --no-fund > ../step.log 2>&1 || {
+            echo "::error title=npm ci failed::$(tail -n 25 ../step.log | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
       - name: Test the security rules
-        run: npm run test:rules
+        run: |
+          npm run test:rules > ../step.log 2>&1 || {
+            echo "::error title=Rules tests failed::$(grep -E 'FAIL|rules tests|Error' ../step.log | tail -n 25 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
+          grep "rules tests" ../step.log
+          echo "::notice title=Rules tests::$(grep 'rules tests' ../step.log)"
       - name: Deploy the security rules
         env:
           SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
           if [ -z "$SERVICE_ACCOUNT" ]; then
-            echo "::error::FIREBASE_SERVICE_ACCOUNT secret is missing"; exit 1
+            echo "::error title=Missing secret::FIREBASE_SERVICE_ACCOUNT is not set in the repo's Actions secrets"; exit 1
           fi
           printf '%s' "$SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
+          if ! python3 -c "import json,sys; d=json.load(open(sys.argv[1])); assert d.get('type')=='service_account'; print(d['client_email'].split('@')[0], d['project_id'])" "$RUNNER_TEMP/sa.json" > ../sa.txt 2>&1; then
+            echo "::error title=Bad secret::FIREBASE_SERVICE_ACCOUNT is not a service account key file (paste the whole JSON file)"; exit 1
+          fi
+          echo "::notice title=Service account::$(cat ../sa.txt)"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
-          npm run deploy:rules
+          npm run deploy:rules > ../step.log 2>&1 || {
+            rm -f "$RUNNER_TEMP/sa.json"
+            echo "::error title=Deploy failed::$(grep -vE '^\s*$' ../step.log | tail -n 25 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
           rm -f "$RUNNER_TEMP/sa.json"
+          echo "::notice title=Deployed::$(grep -iE 'released|deploy complete' ../step.log | tr '\n' ' ')"
