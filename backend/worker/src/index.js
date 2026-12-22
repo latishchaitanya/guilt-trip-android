@@ -50,7 +50,8 @@ async function nudge(g, from, to) {
     return json(429, { message: "That's enough nudging for today." });
   const nick = await nickOf(g, from);
   const r = await push(g, to, { type: 'nudge', from: nick });
-  return json(200, { sent: r ? 1 : 0, message: r ? 'Sent.' : "They'll see it when they open the app." });
+  return json(200, { sent: r === true ? 1 : 0, reason: r === true ? undefined : r,
+    message: r === true ? 'Sent.' : "They'll see it when they open the app." });
 }
 
 async function goal(g, from) {
@@ -62,17 +63,18 @@ async function goal(g, from) {
   for (const fid of friends.slice(0, 14)) {
     // Only real friendships (both sides) get alerts.
     if (!(await exists(g, `users/${fid}/friends/${from}`))) continue;
-    if (await push(g, fid, { type: 'goal', from: nick })) sent++;
+    if ((await push(g, fid, { type: 'goal', from: nick })) === true) sent++;
   }
   return json(200, { sent, message: 'Sent.' });
 }
 
 // ---------------------------------------------------------------- FCM
 
+/** true when delivered to Google, otherwise a short reason ("no-token", "INVALID_ARGUMENT", …). */
 async function push(g, uid, data) {
   const doc = await get(g, `users/${uid}/private/push`);
   const token = doc && doc.fields && doc.fields.token && doc.fields.token.stringValue;
-  if (!token) return false;
+  if (!token) return 'no-token';
   const r = await fetch(`https://fcm.googleapis.com/v1/projects/${PROJECT}/messages:send`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${g.token}`, 'Content-Type': 'application/json' },
@@ -83,7 +85,8 @@ async function push(g, uid, data) {
   console.log('fcm', r.status, err.slice(0, 300));
   // A dead token (app uninstalled): forget it.
   if (r.status === 404 || err.includes('UNREGISTERED')) await del(g, `users/${uid}/private/push`);
-  return false;
+  const m = err.match(/"status":\s*"([A-Z_]+)"/);
+  return m ? m[1] : `http-${r.status}`;
 }
 
 // ---------------------------------------------------------------- Firestore (REST, as the service account)
