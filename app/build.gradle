@@ -23,8 +23,8 @@ android {
         applicationId "com.guilttrip.app"
         minSdk 26
         targetSdk 34
-        versionCode 7
-        versionName "0.7a"
+        versionCode 8
+        versionName "0.7"
     }
 
     signingConfigs {
@@ -61,5 +61,9 @@ dependencies {
     implementation platform('com.google.firebase:firebase-bom:35.3.0')
     implementation 'com.google.firebase:firebase-auth'
     implementation 'com.google.firebase:firebase-firestore'
+    implementation 'com.google.firebase:firebase-messaging'
+    // Dinner challenge: QR codes (draw) and Google's code scanner (no camera permission needed)
+    implementation 'io.nayuki:qrcodegen:1.8.0'
+    implementation 'com.google.android.gms:play-services-code-scanner:16.1.0'
     testImplementation 'junit:junit:4.13.2'
 }

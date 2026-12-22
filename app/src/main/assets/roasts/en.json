@@ -733,5 +733,133 @@
       "You and %N. Two phones, zero self-control.",
       "%N joined. No more hiding."
     ]
+  },
+  "nudge": {
+    "mild": [
+      "%N says put the phone down. %N is right.",
+      "%N nudged you. That's a sign.",
+      "A nudge from %N. Look up, the world's still there.",
+      "%N noticed. Close the app.",
+      "%N wants you back in real life."
+    ],
+    "harsh": [
+      "%N nudged you. Even your friends are tired of this.",
+      "%N says: drop it. Now.",
+      "%N just caught you scrolling. Again.",
+      "Nudge from %N. Your thumbs have been reported.",
+      "%N is watching. Put it down before it gets embarrassing."
+    ]
+  },
+  "friend_goal": {
+    "mild": [
+      "%N just went over their goal. Don't be next.",
+      "%N crossed the line today. Keep your distance.",
+      "%N's goal is history. Yours?",
+      "%N slipped. Send support. Or a roast.",
+      "%N is over their goal. One down."
+    ],
+    "harsh": [
+      "%N blew past their goal. Tell them about it.",
+      "%N's goal didn't survive the day. Roast accordingly.",
+      "%N is officially over. Nudge them, it's your duty.",
+      "%N crossed their goal. Somebody take their phone.",
+      "%N fell. Are you next, or are you better?"
+    ]
+  },
+  "board_last": {
+    "mild": [
+      "%N is last today. Gently remind them.",
+      "%N is holding the leaderboard up from the bottom.",
+      "Bottom of the board: %N. There's still time.",
+      "%N, the phone will still be there tomorrow.",
+      "%N is last. Someone has to be."
+    ],
+    "harsh": [
+      "%N is last. The leaderboard has spoken.",
+      "%N, that's not a ranking, that's a cry for help.",
+      "%N is carrying the whole group's screen time.",
+      "Last place: %N. The phone is winning.",
+      "%N, even your battery wants a break."
+    ]
+  },
+  "board_me_last": {
+    "mild": [
+      "You're last on the board. Plenty of day left to fix that.",
+      "Bottom of the board. Your friends are being polite about it.",
+      "Last place. The only way is up.",
+      "You're last. Your friends are watching, kindly.",
+      "Last today. Tomorrow is a new board."
+    ],
+    "harsh": [
+      "You're last. Your friends can see this, by the way.",
+      "Bottom of the board. Your phone thanks you for your loyalty.",
+      "Last place. Everyone else found a life today.",
+      "You're last. Screenshot this. Remember it.",
+      "Dead last. The leaderboard isn't even close."
+    ]
+  },
+  "weekly_board": {
+    "mild": [
+      "%N finished the week last. Be kind. Or don't.",
+      "This week's bottom spot goes to %N.",
+      "%N had a long week. Mostly on their phone.",
+      "%N came last this week. Next week is a fresh start.",
+      "%N is last this week. Plan a phone-free dinner with them."
+    ],
+    "harsh": [
+      "%N finished last this week. Make them pay for dinner.",
+      "%N spent the week with their phone. Not with you.",
+      "Week's over. %N lost. To their phone.",
+      "%N came last. Frame it.",
+      "Last this week: %N. Dinner challenge, now."
+    ]
+  },
+  "dinner_lost": {
+    "mild": [
+      "%N lasted %w. Food's still hot, at least.",
+      "%N couldn't wait. %w, that's all.",
+      "%N touched it after %w. The deal: %S.",
+      "%N blinked first, after %w.",
+      "%N cracked at %w. Pass them the bill."
+    ],
+    "harsh": [
+      "%N lasted %w. That phone is their real dinner date.",
+      "%w. That's how long %N could ignore their phone. Tragic.",
+      "%N touched it after %w. The deal: %S. No refunds.",
+      "%N lost after %w. Take the menu away too, just in case.",
+      "%N, %w. The waiter was more patient than you."
+    ]
+  },
+  "dinner_you_lost": {
+    "mild": [
+      "You lasted %w. The phone won this round.",
+      "%w. You almost had it.",
+      "You touched it after %w. The deal: %S.",
+      "You cracked first. Next dinner, leave it in your bag.",
+      "After %w, you gave in. It happens."
+    ],
+    "harsh": [
+      "You lasted %w. Your friends will remember this.",
+      "%w. That's all it took. Wallet out.",
+      "You touched it after %w. The deal: %S. Pay up.",
+      "You lost the dinner challenge. To a notification, probably.",
+      "%w and you cracked. Your phone owns you."
+    ]
+  },
+  "dinner_win": {
+    "mild": [
+      "You didn't touch it. Proper dinner, proper company.",
+      "You held out the whole time. Rare these days.",
+      "Phone down, dinner up. Nice.",
+      "%N touched it. You didn't. Enjoy your free meal.",
+      "You won. %N didn't."
+    ],
+    "harsh": [
+      "You didn't touch it. Smug is allowed tonight.",
+      "You held out. Your phone is sulking somewhere.",
+      "%N cracked. You didn't. Order dessert on them.",
+      "Winner. %N, hand over the wallet.",
+      "You beat your phone and %N in one dinner."
+    ]
   }
 }

@@ -733,5 +733,133 @@
       "Nuvvu, %N kalisi. Rendu phones, zero self-control.",
       "%N join ayyaru. Ika daakkovadam ledu."
     ]
+  },
+  "nudge": {
+    "mild": [
+      "%N cheptunnaru: phone kinda pettu. %N correct.",
+      "%N nudge chesaru. Adi oka sign.",
+      "%N nundi nudge. Paiki chudu, prapancham inka undi.",
+      "%N gamaninchaaru. App close chey.",
+      "%N ninnu real life lo kavali antunnaru."
+    ],
+    "harsh": [
+      "%N nudge chesaru. Nee friends kooda visigipoyaru.",
+      "%N antunnaru: pettu. Ippude.",
+      "%N ninnu malli scroll chestu pattukunnaru.",
+      "%N nundi nudge. Nee thumbs meeda complaint vachindi.",
+      "%N chustunnaru. Siggu padakamundu phone pettu."
+    ]
+  },
+  "friend_goal": {
+    "mild": [
+      "%N ippude goal daatesaru. Next nuvvu kaavaddu.",
+      "%N ivvala line daatesaru. Dooram ga undu.",
+      "%N goal pothe poyindi. Nee sangathi enti?",
+      "%N jaaripoyaru. Support pampu. Leda roast.",
+      "%N goal daatesaru. Okaru out."
+    ],
+    "harsh": [
+      "%N goal ni daati vellipoyaru. Vaallaki cheppu.",
+      "%N goal ivvala bratakaledu. Roast cheyyi.",
+      "%N officially over. Nudge chey, nee duty.",
+      "%N goal daatesaru. Evaraina vaalla phone teesukondi.",
+      "%N padipoyaru. Next nuvva, leka nuvvu better aa?"
+    ]
+  },
+  "board_last": {
+    "mild": [
+      "%N ivvala last. Konchem gurthu cheyyi.",
+      "%N leaderboard ni kinda nundi pattukunnaru.",
+      "Board lo chivari: %N. Inka time undi.",
+      "%N, phone repu kooda untundi.",
+      "%N last. Evaro okaru undali kada."
+    ],
+    "harsh": [
+      "%N last. Leaderboard teerpu ichindi.",
+      "%N, idi ranking kaadu, help kosam arupu.",
+      "%N group motham screen time ni mostunnaru.",
+      "Last place: %N. Phone gelustondi.",
+      "%N, nee battery kooda break adugutondi."
+    ]
+  },
+  "board_me_last": {
+    "mild": [
+      "Board lo nuvve last. Sari cheyyadaniki inka roju undi.",
+      "Board lo chivari. Nee friends polite ga unnaru.",
+      "Last place. Ika paiki vellatame.",
+      "Nuvve last. Nee friends prema tho chustunnaru.",
+      "Ivvala last. Repu kotha board."
+    ],
+    "harsh": [
+      "Nuvve last. Nee friends ki idi kanipistundi, telusa.",
+      "Board lo chivari. Nee loyalty ki phone thanks chebutondi.",
+      "Last place. Migathavallaki ivvala life dorikindi.",
+      "Nuvve last. Screenshot teesko. Gurthupettuko.",
+      "Dead last. Leaderboard lo daggara kooda levu."
+    ]
+  },
+  "weekly_board": {
+    "mild": [
+      "%N ee week last. Kind ga undu. Leka vaddu.",
+      "Ee week chivari spot %N di.",
+      "%N ki long week. Ekkuva phone tho.",
+      "%N ee week last. Next week fresh start.",
+      "%N ee week last. Vaallatho phone-free dinner plan chey."
+    ],
+    "harsh": [
+      "%N ee week last. Dinner bill vaallade.",
+      "%N week antha phone tho gadipaaru. Neetho kaadu.",
+      "Week aipoyindi. %N odipoyaru. Phone ki.",
+      "%N last vachaaru. Frame kattinchu.",
+      "Ee week last: %N. Dinner challenge, ippude."
+    ]
+  },
+  "dinner_lost": {
+    "mild": [
+      "%N %w nilabaddaru. Food inka vediga undi kanisam.",
+      "%N aagaleka poyaru. %w, anthe.",
+      "%N %w tarvata phone muttukunnaru. Deal: %S.",
+      "%N %w tarvata first blink chesaru.",
+      "%N %w ki padipoyaru. Bill vaalla ki ivvu."
+    ],
+    "harsh": [
+      "%N %w matrame. Aa phone e vaalla asalu dinner date.",
+      "%w. %N phone ni ignore cheyyagaligindi inthe. Tragedy.",
+      "%N %w tarvata muttukunnaru. Deal: %S. Refund ledu.",
+      "%N %w ki odipoyaru. Menu kooda teesukondi, safety kosam.",
+      "%N, %w. Waiter neekante ekkuva opika tho unnadu."
+    ]
+  },
+  "dinner_you_lost": {
+    "mild": [
+      "Nuvvu %w nilabaddav. Ee round phone di.",
+      "%w. Konchem lo miss ayyav.",
+      "Nuvvu %w tarvata muttukunnav. Deal: %S.",
+      "Nuvve first padipoyav. Next dinner, bag lo pettu.",
+      "%w tarvata longipoyav. Jarugutundi."
+    ],
+    "harsh": [
+      "Nuvvu %w matrame. Nee friends idi marchiporu.",
+      "%w. Anthe chalu. Wallet teeyi.",
+      "Nuvvu %w tarvata muttukunnav. Deal: %S. Kattu.",
+      "Dinner challenge odipoyav. Oka notification ki, emo.",
+      "%w ki padipoyav. Nee phone ninnu own chestondi."
+    ]
+  },
+  "dinner_win": {
+    "mild": [
+      "Nuvvu muttukoledu. Correct dinner, correct company.",
+      "Motham time nilabaddav. Ee rojullo rare.",
+      "Phone kinda, dinner paina. Super.",
+      "%N muttukunnaru. Nuvvu kaadu. Free meal enjoy chey.",
+      "Nuvvu gelichav. %N kaadu."
+    ],
+    "harsh": [
+      "Nuvvu muttukoledu. Ivvala konchem pogaru allowed.",
+      "Nilabaddav. Nee phone ekkado alukkundi.",
+      "%N padipoyaru. Nuvvu kaadu. Dessert vaalla kharchu.",
+      "Winner. %N, wallet ivvandi.",
+      "Oke dinner lo nee phone ni, %N ni odinchav."
+    ]
   }
 }

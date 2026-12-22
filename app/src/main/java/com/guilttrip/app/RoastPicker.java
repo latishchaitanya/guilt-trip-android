@@ -214,6 +214,30 @@ final class RoastPicker {
                 .replace("%c", f.curLabel == null ? "" : f.curLabel);
     }
 
+    /** Picks a dinner line whose placeholders can all be filled. %N name, %w lasted, %S stake. */
+    static String dinnerLine(List<String> lines, String name, String lasted, String stake, Random rnd) {
+        List<String> ok = new ArrayList<>();
+        boolean hasName = name != null && !name.isEmpty(), hasLasted = lasted != null && !lasted.isEmpty(),
+                hasStake = stake != null && !stake.isEmpty();
+        for (String l : lines) {
+            if (l.contains("%N") && !hasName) continue;
+            if (l.contains("%w") && !hasLasted) continue;
+            if (l.contains("%S") && !hasStake) continue;
+            ok.add(l);
+        }
+        if (ok.isEmpty()) return "";
+        String t = ok.get(rnd.nextInt(ok.size()));
+        // the stake is typed by a person: replace it last so it can't be read as a placeholder
+        return t.replace("%w", hasLasted ? lasted : "").replace("%N", hasName ? name : "")
+                .replace("%S", hasStake ? lowerFirst(stake) : "");
+    }
+
+    /** "Pays the bill" reads better mid-sentence as "pays the bill". */
+    static String lowerFirst(String s) {
+        if (s.length() < 2 || !Character.isUpperCase(s.charAt(0)) || Character.isUpperCase(s.charAt(1))) return s;
+        return Character.toLowerCase(s.charAt(0)) + s.substring(1);
+    }
+
     /** A Friends-screen line with %N replaced by a nickname. */
     static String friendLine(String template, String name) {
         return template.replace("%N", name == null || name.isEmpty() ? "Your friend" : name);

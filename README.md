@@ -8,17 +8,17 @@
 In English, Tenglish or Hinglish. A new roast every minute. Harsher the longer you scroll.
 
 ![Android 8+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.7a-ff5a4e)
-![Roasts](https://img.shields.io/badge/roasts-1344-8e44ad)
+![Version](https://img.shields.io/badge/version-0.7-ff5a4e)
+![Roasts](https://img.shields.io/badge/roasts-1584-8e44ad)
 ![Languages](https://img.shields.io/badge/languages-English%20%C2%B7%20Tenglish%20%C2%B7%20Hinglish-orange)
 ![Offline by default](https://img.shields.io/badge/online-only%20if%20you%20turn%20on%20Friends-2ea44f)
-![APK size](https://img.shields.io/badge/APK-~1.9%20MB-blue)
+![APK size](https://img.shields.io/badge/APK-~2.1%20MB-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 [![Build](https://github.com/latishchaitanya/guilt-trip-android/actions/workflows/build.yml/badge.svg)](https://github.com/latishchaitanya/guilt-trip-android/actions/workflows/build.yml)
 
 <br/>
 
-<a href="https://github.com/latishchaitanya/guilt-trip-android/raw/main/download/GuiltTrip.apk"><img src="https://img.shields.io/badge/Download%20APK-v0.7a-ff5a4e?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/></a>
+<a href="https://github.com/latishchaitanya/guilt-trip-android/raw/main/download/GuiltTrip.apk"><img src="https://img.shields.io/badge/Download%20APK-v0.7-ff5a4e?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/></a>
 
 <br/><br/>
 
@@ -56,9 +56,9 @@ In English, Tenglish or Hinglish. A new roast every minute. Harsher the longer y
 
 <img src="docs/showcase-v04.png" alt="The Are you sure screen, the shareable roast card, the phone-down challenge and app limits" width="100%"/>
 
-**New in v0.7a: Friends**
+**New in v0.7: Friends, leaderboard and the dinner challenge**
 
-<img src="docs/showcase-v07.png" alt="Turning on Friends, your friend code and friends list, and the empty-list roast" width="100%"/>
+<img src="docs/showcase-v07.png" alt="The leaderboard on the Friends screen, the dinner challenge lobby with its QR code, the live game, and the result" width="100%"/>
 
 <details>
 <summary><b>See the whole dashboard</b></summary>
@@ -74,7 +74,7 @@ In English, Tenglish or Hinglish. A new roast every minute. Harsher the longer y
 |---|---|---|
 | 💊 | **The pill** | Sits just under the status bar, over every app. Never blocks your taps. |
 | 🔁 | **Fresh roast every minute** | Or every 30 s / 2 min / 5 min. Lines are never repeated until the pool runs out. |
-| 🗣️ | **3 languages** | English, Tenglish and Hinglish. 448 roasts each. |
+| 🗣️ | **3 languages** | English, Tenglish and Hinglish. 528 roasts each. |
 | 🌶️ | **4 tones** | Gentle → Honest → Savage → **Pro Max**. |
 | 🎨 | **5 levels** | Colour and harshness climb as you go past your daily goal. |
 | 0️⃣ | **Zero-goal mode** | Set your goal to zero and every minute gets roasted, with its own set of lines. |
@@ -92,7 +92,10 @@ In English, Tenglish or Hinglish. A new roast every minute. Harsher the longer y
 | 🏅 | **Achievements** | 12 badges, from "Early bird" to "Monk mode". |
 | 🧩 | **Home-screen widget** | Today's ring, your streak and the current roast. |
 | 🔊 | **Roasts out loud** | Your phone reads the roast aloud at key moments (off by default). |
-| 👥 | **Friends** *(new, optional)* | Pick a nickname, share your 6-letter code, add friends by theirs. Off until you turn it on; turning it off deletes you from the server. Next: daily totals, nudges, dinner challenges, leaderboard. |
+| 👥 | **Friends** *(new, optional)* | Pick a nickname, share your 6-letter code, add friends by theirs. Off until you turn it on; turning it off deletes you from the server. |
+| 🏆 | **Leaderboard** *(new)* | You and your friends, ranked by least screen time, today and this week. Last place gets roasted. A Sunday-night results notification. |
+| 👉 | **Nudges and goal alerts** *(new)* | Nudge a friend and their phone roasts them in *their* language. Friends get a ping when you cross your goal (switchable). |
+| 🍽️ | **Dinner challenge** *(new)* | Everyone at the table scans the host's QR code, phones go down, first to unlock pays the bill (or whatever you bet). Works on bad restaurant signal. |
 | 🐞 | **Report a problem / Suggest a roast** | Opens GitHub with your phone details filled in. |
 | 💓 | **Escalating pill** | A buzz when you cross your goal, a longer one at double, and the pill blinks when a harsh roast lands. |
 | 🎯 | **App-specific roasts** | Instagram, YouTube, WhatsApp, Facebook, Snapchat, X, Netflix/Hotstar/Prime/JioCinema, and games. |
@@ -233,14 +236,14 @@ Just install the new APK over the old one. Settings and permissions are kept, an
 | **Brand autostart** *(Xiaomi, Samsung, Oppo, Realme, OnePlus, Vivo)* | These phones have an extra battery killer. The app opens the right screen for you. |
 | **Start at boot** | Brings the pill back after a restart, if it was on. |
 | **Vibrate** | The buzz when you cross your goal (can be turned off). |
-| **Internet** *(v0.7a+)* | Only used if you turn on **Friends**. With Friends off, the app never connects to anything. |
+| **Internet** *(v0.7+)* | Only used if you turn on **Friends**. With Friends off, the app never connects to anything. |
 
 ---
 
 ## 🔒 Privacy
 
 - **Offline by default.** Your screen time, the apps you use, streaks and settings stay on your phone.
-- **Friends is optional** and off until you turn it on. Then it stores only a nickname, a friend code and your friends list (from v0.7b: daily totals). **Which apps you use never leaves your phone.**
+- **Friends is optional** and off until you turn it on. Then it stores a nickname, a friend code, your friends list and each day's totals (for the leaderboard). **Which apps you use never leaves your phone.**
 - **No email, phone number or contacts.** Friends uses an anonymous account.
 - **Turning Friends off deletes everything about you from the server**, including your place in your friends' lists.
 - No analytics, no ads, no trackers. The server's [security rules](backend/firestore.rules) are public and tested on every change.
@@ -257,7 +260,8 @@ Guilt Trip was built to be the lightest app on your phone:
 - 🧠 **Remembers instead of re-checking.** App names, your home screen and past days are cached.
 - 🖌️ **Redraws only when the text changes.**
 - 👀 **Watches app switches closely only when it matters.** Every 2 seconds while you're over your goal or an app's limit (for the "Are you sure?" screen), every 30 seconds otherwise.
-- 📦 **~1.9 MB APK.** Almost all of that is the Firebase library for Friends, which does nothing until you turn Friends on.
+- 📦 **~2.1 MB APK.** Almost all of that is the Firebase library for Friends, which does nothing until you turn Friends on.
+- 📡 **Friends sync is light.** Today's numbers go up a few times a day (every 3 hours, or when your level changes), not every minute.
 
 ---
 
@@ -477,17 +481,17 @@ Lines whose placeholders don't make sense right now (e.g. `%a` before any app ha
 - [x] ⚙️ Automatic builds on every push (GitHub Actions)
 - [x] 🗣️ 156 new roasts; "Telugu in English letters" is now called Tenglish
 
-**v0.7a** ✅ *friends, part 1*
+**v0.7** ✅ *friends*
 - [x] 👥 Friends: nickname, 6-letter friend code, add and remove friends
 - [x] 🔒 Off by default; turning it off deletes your data from the server
 - [x] 🛡️ Server security rules, tested automatically (43 checks) and deployed by GitHub Actions
 - [x] 📄 Privacy policy
 - [x] 🗣️ 120 new roasts: friend roasts on the pill, empty-list and friend-added lines
 
-**v0.7b – v0.7d** (next) 🚧
-- [ ] 🤝 Buddy: see each other's daily total and tier, nudges, "crossed goal" alerts (push notifications)
-- [ ] 🍽️ Dinner challenge: phones down at the table, first to unlock loses (QR join, live, works on bad signal)
-- [ ] 🏆 Friends leaderboard and a Sunday-night results push
+- [x] 🏆 Leaderboard: today and this week, least screen time wins; Sunday-night results
+- [x] 👉 Nudges and "crossed my goal" alerts (push notifications through a Cloudflare worker)
+- [x] 🍽️ Dinner challenge: QR join, 15-second countdown, first to unlock pays, works on bad signal
+- [x] 🗣️ 240 more roasts: nudges, alerts, leaderboard, dinner
 
 **v0.6** (planned) 💭
 - [ ] 🗣️ Tanglish (Tamil) and Kanglish (Kannada)
@@ -550,6 +554,12 @@ Yes, both are switches under Settings on the main screen, along with the blinkin
 </details>
 
 <details>
+<summary><b>How does the dinner challenge work?</b></summary>
+
+The host opens Friends › Dinner challenge, picks the stake and length, and shows the QR code. Everyone scans it (or types the 6-letter code). The host taps Start; there are 15 seconds to lock phones and put them face down. After that, the first person to unlock pays. Lighting up the screen for a notification, or answering a call, doesn't count; unlocking does. If there's no signal, the unlock time is saved on the phone and sent as soon as it's back online, so the result is still right. Anyone can end it early when the bill arrives. You need Friends turned on, and the pill running.
+</details>
+
+<details>
 <summary><b>Does it need the internet?</b></summary>
 
 Only for Friends, and only after you turn it on. Everything else works offline. Your friends never see which apps you use.
@@ -570,6 +580,17 @@ Not yet. Roasts are in Tenglish, the way most people text. Telugu script could b
 ---
 
 ## 📜 Version history
+
+<details>
+<summary><b>v0.7</b> · leaderboard, nudges, goal alerts, dinner challenge</summary>
+
+- Leaderboard on the Friends screen: today and this week (average per day), least screen time wins, last place roasted; Sunday-night results notification
+- Daily totals shared with friends a few times a day (numbers only, never app names), with yesterday's final number at midnight
+- Push notifications: nudge a friend, "crossed my goal" alerts with on/off switches; sent through a Cloudflare worker that checks friendship and limits nudges to 5 per friend per day
+- Dinner challenge: host or join by QR code, stake and length, 15-second countdown, live standings, works offline, result notifications and a shareable result
+- 240 new roasts (80 per language)
+- Backend: 76 security-rule checks, deployed automatically along with the worker
+</details>
 
 <details>
 <summary><b>v0.7a</b> · friends, part 1 (online, optional)</summary>

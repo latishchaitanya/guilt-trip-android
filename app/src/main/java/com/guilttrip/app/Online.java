@@ -19,14 +19,16 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Friends, online. Off until the user turns it on. Only a nickname and a friend code are
- * stored (daily totals from v0.7b). App names never leave the phone.
+ * Friends, online. Off until the user turns it on. Stores a nickname, a friend code, the
+ * friends list and daily totals. App names never leave the phone.
  *
  * Database layout (see backend/firestore.rules):
  *   codes/{CODE}                 → { uid }
  *   users/{uid}                  → { nick, code, lang, created, updated }
  *   users/{uid}/friends/{fid}    → { code, since }   saved on both sides
- *   users/{uid}/days/{yyyy-mm-dd}→ totals (v0.7b)
+ *   users/{uid}/days/{yyyy-mm-dd}→ totals, read by friends (v0.7b)
+ *   users/{uid}/private/push     → push token, read only by the push server (v0.7c)
+ *   challenges/{ID}/players/{uid}→ dinner challenges (v0.7d)
  */
 public final class Online {
     private Online() {}
@@ -95,6 +97,8 @@ public final class Online {
                     Prefs.setNick(c, nick);
                     Prefs.setMyCode(c, code);
                     Prefs.setFriendCount(c, 0);
+                    Push.saveToken(c);
+                    Social.syncSoon(c, 0);
                     done.ok(code);
                 })
                 .addOnFailureListener(e -> {
@@ -255,10 +259,15 @@ public final class Online {
                         b.delete(db().collection("users").document(f.getId()).collection("friends").document(me));
                     }
                     for (DocumentSnapshot d : days) b.delete(d.getReference());
+                    b.delete(user.collection("private").document("push"));
+                    for (String cid : Prefs.dinnersJoined(app)) {
+                        if (FriendCode.valid(cid)) b.delete(db().collection("challenges").document(cid).collection("players").document(me));
+                    }
                     String code = Prefs.myCode(app);
                     if (FriendCode.valid(code)) b.delete(db().collection("codes").document(code));
                     b.delete(user);
                     b.commit().addOnSuccessListener(v -> {
+                        Push.forgetToken();
                         FirebaseUser u = FirebaseAuth.getInstance().getCurrentUser();
                         Runnable finish = () -> { Prefs.clearOnline(app); done.ok(null); };
                         if (u == null) { finish.run(); return; }

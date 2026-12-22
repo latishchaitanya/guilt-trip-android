@@ -29,6 +29,7 @@ public class FriendsActivity extends Activity {
     private FriendsScreen screen;
     private final FriendsScreen.State st = new FriendsScreen.State();
     private List<Online.Friend> friends = new ArrayList<>();
+    private List<Board.Entry> boardEntries = new ArrayList<>();
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -38,13 +39,84 @@ public class FriendsActivity extends Activity {
         st.on = Online.on(this);
         st.emptyRoast = Guilt.friendLine(this, "friends_empty", null);
         render();
-        if (st.on) reload();
+        if (st.on) {
+            Social.syncSoon(this, 10 * 60_000L);   // your latest numbers, before reading everyone's
+            Push.saveToken(this);
+            reload();
+        }
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (st.on) render();   // dinner status may have changed
     }
 
     private void render() {
         st.nick = Prefs.nick(this);
         st.code = FriendCode.pretty(Prefs.myCode(this));
+        st.shareGoal = Prefs.shareGoalAlerts(this);
+        st.friendAlerts = Prefs.friendAlerts(this);
+        st.dinnerLine = Prefs.dinnerId(this).isEmpty() ? null : "You're in one right now · tap to open";
         screen.bind(st);
+    }
+
+    private void loadBoard() {
+        st.boardLoading = true;
+        Social.loadBoard(this, new Online.Done<List<Board.Entry>>() {
+            @Override public void ok(List<Board.Entry> all) {
+                if (isFinishing()) return;
+                boardEntries = all;
+                st.boardLoading = false;
+                fillBoard();
+                render();
+            }
+            @Override public void fail(String why) {
+                if (isFinishing()) return;
+                st.boardLoading = false;
+                boardEntries = new ArrayList<>();
+                fillBoard();
+                render();
+            }
+        });
+    }
+
+    private void fillBoard() {
+        boolean week = st.boardMode == 1;
+        List<Board.Entry> ranked = week ? Board.week(boardEntries) : Board.today(boardEntries);
+        int n = Board.ranked(ranked, week);
+        st.board = new ArrayList<>();
+        for (int i = 0; i < ranked.size(); i++) {
+            Board.Entry e = ranked.get(i);
+            boolean has = i < n;
+            String value, sub;
+            int color;
+            if (!has) {
+                value = "–";
+                sub = "No numbers yet";
+                color = Ui.FAINT;
+            } else if (week) {
+                long avg = e.weekAvg();
+                value = ScreenTime.format(avg);
+                sub = "avg a day · " + e.weekDays + (e.weekDays == 1 ? " day" : " days");
+                color = Guilt.TIER_COLORS[Guilt.tier(avg, e.goal)];
+            } else {
+                value = ScreenTime.format(e.today);
+                if (e.goal <= 0) sub = "Goal: zero";
+                else if (e.today <= e.goal) sub = "Under goal";
+                else sub = "Over goal by " + ScreenTime.format(e.today - e.goal);
+                if (e.streak >= 2) sub += " · 🔥 " + e.streak + " days";
+                color = Guilt.TIER_COLORS[Math.max(0, Math.min(4, e.tier))];
+            }
+            st.board.add(new FriendsScreen.Row(has ? i + 1 : 0, e.nick, e.me, value, sub, color));
+        }
+        st.boardRoast = null;
+        if (n >= 2) {
+            Board.Entry last = ranked.get(n - 1);
+            st.boardRoast = last.me ? Guilt.friendLine(this, "board_me_last", null)
+                    : Guilt.friendLine(this, "board_last", last.nick);
+        } else if (n == 1 && friends.size() > 0) {
+            st.boardRoast = "Your friends haven't shared any numbers yet. They need this version of the app.";
+        }
     }
 
     private void say(String msg, boolean bad) {
@@ -62,11 +134,13 @@ public class FriendsActivity extends Activity {
                 st.loading = false;
                 fillList();
                 render();
+                loadBoard();
                 OverlayService.poke(FriendsActivity.this);
             }
             @Override public void fail(String why) {
                 if (isFinishing()) return;
                 st.loading = false;
+                st.boardLoading = false;
                 say(why, true);
                 render();
             }
@@ -86,6 +160,12 @@ public class FriendsActivity extends Activity {
     private final FriendsScreen.Actions actions = new FriendsScreen.Actions() {
         @Override public void onBack() { finish(); }
 
+        @Override public void onBoardMode(int mode) { st.boardMode = mode; fillBoard(); render(); }
+        @Override public void onNudge(int i) { nudge(i); }
+        @Override public void onShareGoal(boolean on) { Prefs.setShareGoalAlerts(FriendsActivity.this, on); }
+        @Override public void onFriendAlerts(boolean on) { Prefs.setFriendAlerts(FriendsActivity.this, on); }
+        @Override public void onDinner() { startActivity(new Intent(FriendsActivity.this, DinnerActivity.class)); }
+
         @Override public void onTurnOn(String nick) {
             if (FriendCode.cleanNick(nick).isEmpty()) {
                 say("Pick a nickname first. Your friends will see it.", true);
@@ -103,6 +183,7 @@ public class FriendsActivity extends Activity {
                     fillList();
                     say("You're in. Share your code so friends can add you.", false);
                     render();
+                    loadBoard();
                     OverlayService.poke(FriendsActivity.this);
                 }
                 @Override public void fail(String why) {
@@ -150,6 +231,7 @@ public class FriendsActivity extends Activity {
                     screen.clearCode();
                     say(Guilt.friendLine(FriendsActivity.this, "friend_added", f.nick), false);
                     render();
+                    loadBoard();
                     OverlayService.poke(FriendsActivity.this);
                 }
                 @Override public void fail(String why) {
@@ -169,6 +251,7 @@ public class FriendsActivity extends Activity {
                         @Override public void ok(Void v) {
                             friends.remove(f);
                             fillList();
+                            loadBoard();
                             say(f.nick + " removed.", false);
                             render();
                             OverlayService.poke(FriendsActivity.this);
@@ -227,6 +310,17 @@ public class FriendsActivity extends Activity {
                     .setNegativeButton("Cancel", null).show();
         }
     };
+
+    private void nudge(int i) {
+        if (i < 0 || i >= friends.size()) return;
+        Online.Friend f = friends.get(i);
+        say("Nudging " + f.nick + "…", false);
+        render();
+        Push.send(this, "nudge", f.uid, new Online.Done<String>() {
+            @Override public void ok(String m) { say("Nudged " + f.nick + ". They'll get a roast from you 👉", false); render(); }
+            @Override public void fail(String why) { say(why, true); render(); }
+        });
+    }
 
     private AlertDialog.Builder dialog() {
         return new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert);

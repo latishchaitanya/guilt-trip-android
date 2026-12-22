@@ -217,7 +217,55 @@ public final class Prefs {
     public static int friendCount(Context c) { return p(c).getInt("friend_count", 0); }
     public static void setFriendCount(Context c, int v) { p(c).edit().putInt("friend_count", v).apply(); }
 
+    // v0.7b: daily totals sync
+    public static String syncDay(Context c) { return p(c).getString("sync_day", ""); }
+    public static long syncAt(Context c) { return p(c).getLong("sync_at", 0); }
+    public static int syncTier(Context c) { return p(c).getInt("sync_tier", -1); }
+    public static void setSynced(Context c, String day, long at, int tier) {
+        p(c).edit().putString("sync_day", day).putLong("sync_at", at).putInt("sync_tier", tier).apply();
+    }
+
+    // v0.7c: push
+    public static boolean shareGoalAlerts(Context c) { return p(c).getBoolean("share_goal", true); }
+    public static void setShareGoalAlerts(Context c, boolean v) { p(c).edit().putBoolean("share_goal", v).apply(); }
+    public static boolean friendAlerts(Context c) { return p(c).getBoolean("friend_alerts", true); }
+    public static void setFriendAlerts(Context c, boolean v) { p(c).edit().putBoolean("friend_alerts", v).apply(); }
+    public static String goalAlertDay(Context c) { return p(c).getString("goal_alert_day", ""); }
+    public static void setGoalAlertDay(Context c, String v) { p(c).edit().putString("goal_alert_day", v).apply(); }
+    public static String savedToken(Context c) { return p(c).getString("push_token", ""); }
+    public static void setSavedToken(Context c, String v) { p(c).edit().putString("push_token", v).apply(); }
+    public static long boardWeekDay(Context c) { return p(c).getLong("board_week_day", 0); }
+    public static void setBoardWeekDay(Context c, long v) { p(c).edit().putLong("board_week_day", v).apply(); }
+
+    // v0.7d: dinner challenge (the one this phone is in, if any)
+    public static String dinnerId(Context c) { return p(c).getString("dinner_id", ""); }
+    public static long dinnerStart(Context c) { return p(c).getLong("dinner_start", 0); }
+    public static long dinnerEnd(Context c) { return p(c).getLong("dinner_end", 0); }
+    public static long dinnerLost(Context c) { return p(c).getLong("dinner_lost", 0); }
+    public static String dinnerStake(Context c) { return p(c).getString("dinner_stake", ""); }
+    public static void setDinner(Context c, String id, String stake) {
+        java.util.Set<String> all = new java.util.HashSet<>(p(c).getStringSet("dinner_all", new java.util.HashSet<>()));
+        all.add(id);
+        p(c).edit().putString("dinner_id", id).putString("dinner_stake", stake).putLong("dinner_start", 0)
+                .putLong("dinner_end", 0).putLong("dinner_lost", 0).putStringSet("dinner_all", all).apply();
+    }
+    public static void setDinnerTimes(Context c, long start, long end) {
+        p(c).edit().putLong("dinner_start", start).putLong("dinner_end", end).apply();
+    }
+    public static void setDinnerLost(Context c, long t) { p(c).edit().putLong("dinner_lost", t).apply(); }
+    public static void clearDinner(Context c) {
+        p(c).edit().remove("dinner_id").remove("dinner_stake").remove("dinner_start").remove("dinner_end")
+                .remove("dinner_lost").apply();
+    }
+    /** Every challenge this phone joined, so "delete my data" can remove you from them. */
+    public static java.util.Set<String> dinnersJoined(Context c) {
+        return new java.util.HashSet<>(p(c).getStringSet("dinner_all", new java.util.HashSet<>()));
+    }
+
     public static void clearOnline(Context c) {
-        p(c).edit().remove("online").remove("nick").remove("my_code").remove("friend_count").apply();
+        p(c).edit().remove("online").remove("nick").remove("my_code").remove("friend_count")
+                .remove("sync_day").remove("sync_at").remove("sync_tier").remove("goal_alert_day")
+                .remove("push_token").remove("dinner_all").apply();
+        clearDinner(c);
     }
 }

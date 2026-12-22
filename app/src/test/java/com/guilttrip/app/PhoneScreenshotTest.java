@@ -7,6 +7,7 @@ import android.graphics.drawable.GradientDrawable;
 import com.android.ide.common.rendering.api.SessionParams;
 import com.guilttrip.app.ui.AllowListScreen;
 import com.guilttrip.app.ui.DashboardScreen;
+import com.guilttrip.app.ui.DinnerScreen;
 import com.guilttrip.app.ui.FriendsScreen;
 import com.guilttrip.app.ui.SetupScreen;
 
@@ -134,6 +135,8 @@ public class PhoneScreenshotTest {
             public void onBack() {} public void onTurnOn(String n) {} public void onShareCode() {}
             public void onNewCode() {} public void onAdd(String c) {} public void onRemove(int i) {}
             public void onEditNick() {} public void onPrivacy() {} public void onDelete() {}
+            public void onBoardMode(int m) {} public void onNudge(int i) {} public void onShareGoal(boolean b) {}
+            public void onFriendAlerts(boolean b) {} public void onDinner() {}
         };
     }
 
@@ -153,6 +156,13 @@ public class PhoneScreenshotTest {
         s.names = new ArrayList<>(Arrays.asList("Priya", "Ravi", "Sai"));
         s.since = new ArrayList<>(Arrays.asList("Friends since 22 Dec 2026", "Friends since 22 Dec 2026", "Friends since 23 Dec 2026"));
         s.message = "Added Sai. Hope they're worse than you.";
+        s.boardLoading = false;
+        s.board = new ArrayList<>(Arrays.asList(
+                new FriendsScreen.Row(1, "Priya", false, "1h 05m", "Under goal · 🔥 4 days", Guilt.TIER_COLORS[1]),
+                new FriendsScreen.Row(2, "Latish", true, "2h 40m", "Over goal by 40m", Guilt.TIER_COLORS[2]),
+                new FriendsScreen.Row(3, "Sai", false, "3h 10m", "Over goal by 1h 10m", Guilt.TIER_COLORS[3]),
+                new FriendsScreen.Row(4, "Ravi", false, "5h 25m", "Over goal by 3h 25m", Guilt.TIER_COLORS[4])));
+        s.boardRoast = "Ravi, that's not a ranking, that's a cry for help.";
         f.bind(s);
         paparazzi.snapshot(f.view(), "friends_on", 0L);
     }
@@ -166,6 +176,71 @@ public class PhoneScreenshotTest {
         s.emptyRoast = "Zero friends added. Your phone is your only friend, and it's tired.";
         f.bind(s);
         paparazzi.snapshot(f.view(), "friends_empty", 0L);
+    }
+
+    // ---- v0.7d: dinner challenge ----
+
+    private static DinnerScreen.Actions dinnerNoop() {
+        return new DinnerScreen.Actions() {
+            public void onBack() {} public void onOpenFriends() {} public void onOpenApp() {} public void onStake(int i) {}
+            public void onLength(int i) {} public void onCreate(String s) {} public void onJoin(String c) {} public void onScan() {}
+            public void onStart() {} public void onLeave() {} public void onEnd() {} public void onShare() {} public void onDone() {}
+        };
+    }
+
+    private static android.graphics.Bitmap qr(String text) {
+        io.nayuki.qrcodegen.QrCode q = io.nayuki.qrcodegen.QrCode.encodeText(text, io.nayuki.qrcodegen.QrCode.Ecc.MEDIUM);
+        int n = q.size, sc = 600 / n;
+        android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(n * sc, n * sc, android.graphics.Bitmap.Config.ARGB_8888);
+        for (int y = 0; y < n * sc; y++) for (int x = 0; x < n * sc; x++) b.setPixel(x, y, q.getModule(x / sc, y / sc) ? 0xFF111114 : 0xFFFFFFFF);
+        return b;
+    }
+
+    @Test public void dinnerStart() {
+        DinnerScreen d = new DinnerScreen(paparazzi.getContext(), dinnerNoop());
+        d.bind(new DinnerScreen.State());
+        paparazzi.snapshot(d.view(), "dinner_start", 0L);
+    }
+
+    @Test public void dinnerLobby() {
+        DinnerScreen d = new DinnerScreen(paparazzi.getContext(), dinnerNoop());
+        DinnerScreen.State s = new DinnerScreen.State();
+        s.mode = "lobby";
+        s.amHost = true;
+        s.code = "QF7 K2M";
+        s.stakeText = "Pays the bill";
+        s.subline = "1 hour";
+        s.qr = qr(Dinner.QR_PREFIX + "QF7K2M");
+        s.players = new ArrayList<>(Arrays.asList(new String[]{"Latish (you)", "ready", "🙂"},
+                new String[]{"Priya", "ready", "🙂"}, new String[]{"Ravi", "ready", "🙂"}, new String[]{"Sai", "ready", "🙂"}));
+        d.bind(s);
+        paparazzi.snapshot(d.view(), "dinner_lobby", 0L);
+    }
+
+    @Test public void dinnerLive() {
+        DinnerScreen d = new DinnerScreen(paparazzi.getContext(), dinnerNoop());
+        DinnerScreen.State s = new DinnerScreen.State();
+        s.mode = "live";
+        s.headline = "3 still holding out";
+        s.subline = "Ends at 9:40 pm · 37m to go";
+        s.players = new ArrayList<>(Arrays.asList(new String[]{"Latish (you)", "holding", "✅"},
+                new String[]{"Priya", "holding", "✅"}, new String[]{"Ravi", "touched it after 23m · pays", "💸"},
+                new String[]{"Sai", "holding", "✅"}));
+        d.bind(s);
+        paparazzi.snapshot(d.view(), "dinner_live", 0L);
+    }
+
+    @Test public void dinnerEnded() {
+        DinnerScreen d = new DinnerScreen(paparazzi.getContext(), dinnerNoop());
+        DinnerScreen.State s = new DinnerScreen.State();
+        s.mode = "ended";
+        s.banner = "Ravi pays the bill";
+        s.roast = "Ravi lasted 23m. That phone is their real dinner date.";
+        s.players = new ArrayList<>(Arrays.asList(new String[]{"Latish (you)", "held out 🏆", "🏆"},
+                new String[]{"Priya", "held out 🏆", "🏆"}, new String[]{"Sai", "lasted 41m", "💀"},
+                new String[]{"Ravi", "lasted 23m · pays", "💸"}));
+        d.bind(s);
+        paparazzi.snapshot(d.view(), "dinner_ended", 0L);
     }
 
     /** A stand-in app icon: rounded tile in the app's colour with its first letter. */

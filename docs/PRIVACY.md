@@ -1,6 +1,6 @@
 # Guilt Trip privacy policy
 
-*Last updated: 22 December 2026 (v0.7a)*
+*Last updated: 22 December 2026 (v0.7)*
 
 Guilt Trip is an open-source Android app that shows your own screen time in a small pill at the top of your screen and roasts you about it. This page says what the app stores, where, and who can see it.
 
@@ -27,8 +27,15 @@ Friends lets you add people with a 6-letter friend code. When you turn it on, th
 | Your friend code | So people you give it to can add you | Anyone who has the code can look up the account it belongs to and add you |
 | Your language setting | For roasts in the right language (later versions) | You and your friends |
 | Your friends list, with the date you became friends | So friendships work both ways | You and that friend |
+| Each day's **total screen time, unlock count, roast tier, goal and streak** (numbers only) | For the leaderboard. Sent a few times a day, and when your level changes | You and your friends |
+| A push notification address for this phone | So friends' nudges and alerts reach you | Only you and the push server |
+| Dinner challenges you join: your nickname and, if you unlock during the game, the time you did | To run the game and show who lost | The people in that challenge |
 
-From the next update (v0.7b) the app will also share **your daily total screen time, unlock count, roast tier, goal and streak** with your friends. It will never share which apps you used.
+**Which apps you used is never sent,** not even to the leaderboard.
+
+### Push notifications
+
+Nudges and "crossed my goal" alerts go through a small server program, the *push worker*, run on **Cloudflare Workers**. Its code is [public](../backend/worker/src/index.js). For each request it checks that you are signed in and that you and the other person are friends, counts how many nudges you've sent today (to limit spam), and asks Firebase Cloud Messaging to deliver a short message containing only the type of alert and your nickname. It does not keep any other record. The "Tell friends when I cross my goal" and "Alerts from friends" switches on the Friends screen turn these off.
 
 ### Who you share with
 
@@ -41,15 +48,18 @@ Data is sent over encrypted connections (HTTPS) and stored by Google Firebase (C
 - only you can change your own data;
 - only your friends can read your nickname and totals;
 - no one can list users or friend codes;
+- only the people in a dinner challenge can see who's in it;
 - app names and anything not in the list above are refused by the server.
 
 ### Deleting your data
 
-On the Friends screen, tap **Turn off and delete my data**. This immediately deletes your nickname, friend code, friendships (on both sides), any daily totals and your anonymous account. Uninstalling the app without doing this leaves your nickname and friendships on the server; to have them removed, open an issue (below) with your friend code.
+On the Friends screen, tap **Turn off and delete my data**. This immediately deletes your nickname, friend code, friendships (on both sides), daily totals, push address, your entries in dinner challenges you joined from this phone, and your anonymous account. (Daily nudge counters kept by the push server hold only an account ID and a number, and are not tied to anything once your account is gone.) Uninstalling the app without doing this leaves your nickname and friendships on the server; to have them removed, open an issue (below) with your friend code.
 
 ## Services used
 
-- **Google Firebase** (Authentication and Cloud Firestore), only while Friends is on. See [Firebase's privacy information](https://firebase.google.com/support/privacy).
+- **Google Firebase** (Authentication, Cloud Firestore and Cloud Messaging), only while Friends is on. See [Firebase's privacy information](https://firebase.google.com/support/privacy).
+- **Cloudflare Workers**, for the push worker described above. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
+- **Google's code scanner** (Google Play services), only when you tap "Scan the host's QR code". It runs on your phone; the app gets only the scanned text.
 
 ## Children
 

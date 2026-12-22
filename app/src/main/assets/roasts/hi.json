@@ -733,5 +733,133 @@
       "Tum aur %N, saath mein. Do phone, zero self-control.",
       "%N join ho gaye. Ab chhupna mana hai."
     ]
+  },
+  "nudge": {
+    "mild": [
+      "%N keh rahe hain: phone neeche rakho. %N sahi hain.",
+      "%N ne nudge kiya. Ye ek ishaara hai.",
+      "%N ka nudge. Upar dekho, duniya abhi bhi hai.",
+      "%N ne notice kiya. App band karo.",
+      "%N chahte hain tum real life mein wapas aao."
+    ],
+    "harsh": [
+      "%N ne nudge kiya. Ab dost bhi thak gaye hain.",
+      "%N keh rahe hain: rakho. Abhi.",
+      "%N ne tumhe phir se scroll karte pakda.",
+      "%N ka nudge. Tumhare thumbs ki shikayat hui hai.",
+      "%N dekh rahe hain. Sharminda hone se pehle rakh do."
+    ]
+  },
+  "friend_goal": {
+    "mild": [
+      "%N abhi apna goal cross kar gaye. Agle tum mat banna.",
+      "%N ne aaj line paar kar di. Doori banaye rakho.",
+      "%N ka goal ab itihaas hai. Tumhara?",
+      "%N phisal gaye. Support bhejo. Ya roast.",
+      "%N goal ke paar. Ek gaya."
+    ],
+    "harsh": [
+      "%N goal ko udaa ke nikal gaye. Unhe batao.",
+      "%N ka goal aaj nahi bacha. Roast karo.",
+      "%N officially over. Nudge karo, tumhara farz hai.",
+      "%N ne goal cross kiya. Koi unka phone le lo.",
+      "%N gir gaye. Agle tum, ya tum behtar ho?"
+    ]
+  },
+  "board_last": {
+    "mild": [
+      "%N aaj last hain. Pyaar se yaad dilao.",
+      "%N leaderboard ko neeche se sambhaal rahe hain.",
+      "Board mein sabse neeche: %N. Abhi time hai.",
+      "%N, phone kal bhi yahin rahega.",
+      "%N last hain. Kisi ko toh hona tha."
+    ],
+    "harsh": [
+      "%N last hain. Leaderboard ne faisla suna diya.",
+      "%N, ye ranking nahi, madad ki pukaar hai.",
+      "%N poore group ka screen time utha rahe hain.",
+      "Last place: %N. Phone jeet raha hai.",
+      "%N, tumhari battery ko bhi break chahiye."
+    ]
+  },
+  "board_me_last": {
+    "mild": [
+      "Board mein tum last ho. Theek karne ko poora din baaki hai.",
+      "Board mein sabse neeche. Dost tameez se chup hain.",
+      "Last place. Ab bas upar jaana hai.",
+      "Tum last ho. Dost pyaar se dekh rahe hain.",
+      "Aaj last. Kal naya board."
+    ],
+    "harsh": [
+      "Tum last ho. Waise, dost ye dekh sakte hain.",
+      "Board mein sabse neeche. Phone tumhari wafadari ka shukriya karta hai.",
+      "Last place. Baaki sabko aaj zindagi mil gayi.",
+      "Tum last ho. Screenshot le lo. Yaad rakhna.",
+      "Ekdum last. Leaderboard mein koi muqabla hi nahi."
+    ]
+  },
+  "weekly_board": {
+    "mild": [
+      "%N ne hafta last khatam kiya. Pyaar se. Ya nahi.",
+      "Is hafte ki aakhri jagah %N ki.",
+      "%N ka hafta lamba tha. Zyada phone ke saath.",
+      "%N is hafte last. Agla hafta nayi shuruaat.",
+      "%N is hafte last. Unke saath phone-free dinner rakho."
+    ],
+    "harsh": [
+      "%N is hafte last. Dinner ka bill unka.",
+      "%N ne poora hafta phone ke saath bitaya. Tumhare saath nahi.",
+      "Hafta khatam. %N haar gaye. Phone se.",
+      "%N last aaye. Frame karwa lo.",
+      "Is hafte last: %N. Dinner challenge, abhi."
+    ]
+  },
+  "dinner_lost": {
+    "mild": [
+      "%N %w tak tike. Khaana kam se kam garam hai.",
+      "%N ruk nahi paaye. %w, bas.",
+      "%N ne %w baad phone chhua. Deal: %S.",
+      "%N ne %w baad pehle palak jhapki.",
+      "%N %w pe toot gaye. Bill unhe pakdao."
+    ],
+    "harsh": [
+      "%N sirf %w. Wo phone hi unki asli dinner date hai.",
+      "%w. Bas itni der %N phone ko ignore kar paaye. Dukhad.",
+      "%N ne %w baad chhua. Deal: %S. Refund nahi.",
+      "%N %w mein haar gaye. Menu bhi le lo, just in case.",
+      "%N, %w. Waiter tumse zyada sabar wala nikla."
+    ]
+  },
+  "dinner_you_lost": {
+    "mild": [
+      "Tum %w tak tike. Ye round phone ka.",
+      "%w. Bas thoda sa reh gaya.",
+      "Tumne %w baad chhua. Deal: %S.",
+      "Tum pehle toote. Agli dinner pe bag mein rakhna.",
+      "%w baad haar maan li. Hota hai."
+    ],
+    "harsh": [
+      "Tum sirf %w tike. Dost ye yaad rakhenge.",
+      "%w. Bas itna laga. Wallet nikalo.",
+      "Tumne %w baad chhua. Deal: %S. Bharo.",
+      "Dinner challenge haar gaye. Shayad ek notification se.",
+      "%w mein toot gaye. Phone tumhara maalik hai."
+    ]
+  },
+  "dinner_win": {
+    "mild": [
+      "Tumne chhua nahi. Sahi dinner, sahi company.",
+      "Poora time tike rahe. Aajkal kam hota hai.",
+      "Phone neeche, dinner upar. Badhiya.",
+      "%N ne chhua. Tumne nahi. Free khaane ke maze lo.",
+      "Tum jeete. %N nahi."
+    ],
+    "harsh": [
+      "Tumne chhua nahi. Aaj thoda akadna allowed hai.",
+      "Tike rahe. Tumhara phone kahin rooth ke baitha hai.",
+      "%N toot gaye. Tum nahi. Dessert unke kharche pe.",
+      "Winner. %N, wallet nikaalo.",
+      "Ek hi dinner mein phone ko aur %N ko haraya."
+    ]
   }
 }

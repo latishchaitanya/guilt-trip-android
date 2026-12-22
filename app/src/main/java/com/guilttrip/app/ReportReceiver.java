@@ -23,6 +23,9 @@ public class ReportReceiver extends BroadcastReceiver {
             post(c);
             try { HabitsRunner.maybeWeekly(c); } catch (Exception ignored) {} // Sundays
             schedule(c);
+            // v0.7: Sundays, how you did against your friends (goes online, so finish asynchronously)
+            PendingResult pr = goAsync();
+            try { Social.maybeWeeklyBoard(c, pr::finish); } catch (Exception e) { pr.finish(); }
         }
     }
 

@@ -125,6 +125,7 @@ public class OverlayService extends Service {
             if (ev != null && !"armed".equals(ev)) speak(Guilt.challengeLine(c, ev));
         }
         try { HabitsRunner.maybeRecap(c); } catch (Exception ignored) {}
+        try { if (dinner != null) dinner.onUnlock(); } catch (Exception ignored) {}
     }
 
     public static void start(Context c) {
@@ -153,6 +154,8 @@ public class OverlayService extends Service {
         super.onCreate();
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         pill = buildPill();
+        dinner = new Dinner.Watcher(this, () -> buzz(new long[]{0, 120, 80, 120, 80, 240}));
+        dinner.sync();
         fullscreenDetector = buildFullscreenDetector();
         landscape = getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
 
@@ -166,6 +169,7 @@ public class OverlayService extends Service {
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
         goForeground();
+        if (dinner != null) dinner.sync();
 
         String action = intent == null ? null : intent.getAction();
         if (ACTION_STOP.equals(action)) {
@@ -194,6 +198,7 @@ public class OverlayService extends Service {
     }
 
     @Override public void onDestroy() {
+        if (dinner != null) dinner.shutdown();
         Speaker.shutdown();
         stopTicking();
         try { unregisterReceiver(screenReceiver); } catch (Exception ignored) {}
@@ -238,6 +243,7 @@ public class OverlayService extends Service {
     }
 
     private boolean underGoal;
+    private Dinner.Watcher dinner;   // v0.7d
 
     private void refresh() {
         if (!ScreenTime.hasUsageAccess(this) || !Settings.canDrawOverlays(this)) {
@@ -282,6 +288,7 @@ public class OverlayService extends Service {
         if (doom >= 2 && doom != lastDoomSaid) { lastDoomSaid = doom; speak(msg); }
         if (doom < 0) lastDoomSaid = -1;
         long now = System.currentTimeMillis();
+        try { Social.tick(this, r, tier); } catch (Exception ignored) {}  // v0.7: share totals with friends
         if (now - lastAchCheck > 5 * 60_000L) {
             lastAchCheck = now;
             try { HabitsRunner.checkAchievements(this, r); } catch (Exception ignored) {}

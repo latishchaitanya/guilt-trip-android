@@ -136,6 +136,12 @@ public final class Guilt {
         return f;
     }
 
+    /** A dinner-challenge line. %N name, %w how long they lasted, %S the stake. Nulls skip lines that need them. */
+    public static synchronized String dinnerLine(Context ctx, String key, String name, String lasted, String stake) {
+        java.util.List<String> l = book(ctx, Prefs.lang(ctx)).extra(key, Prefs.tone(ctx) <= 1);
+        return RoastPicker.dinnerLine(l, name, lasted, stake, new Random());
+    }
+
     /** A line for the Friends screen: "friends_empty", or "friend_added" with %N = their nickname. */
     public static synchronized String friendLine(Context ctx, String key, String name) {
         java.util.List<String> l = book(ctx, Prefs.lang(ctx)).extra(key, Prefs.tone(ctx) <= 1);
@@ -181,7 +187,8 @@ public final class Guilt {
         }
         for (String k : new String[]{"clean", "night", "morning", "unlocks", "equiv", "streak", "streak_broken",
                 "doom", "limit", "challenge_armed", "challenge_fail", "challenge_win", "gate",
-                "bedtime", "recap", "achievement", "social", "friends_empty", "friend_added"}) {
+                "bedtime", "recap", "achievement", "social", "friends_empty", "friend_added", "nudge", "friend_goal", "board_last", "board_me_last",
+                "weekly_board", "dinner_lost", "dinner_you_lost", "dinner_win"}) {
             if (o.has(k)) b.extras.put(k, mildHarsh(o.getJSONObject(k)));
         }
         JSONObject doomApps = o.optJSONObject("doom_apps");
